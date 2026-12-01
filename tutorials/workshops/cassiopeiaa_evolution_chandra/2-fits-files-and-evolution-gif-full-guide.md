@@ -17,7 +17,7 @@ authors:
   affiliations: [The Catholic University of America, 'HEASARC, NASA Goddard']
   orcid: 0000-0002-7762-3172
   website: https://science.gsfc.nasa.gov/sci/bio/michael.f.corcoran
-date: '2026-11-24'
+date: '2026-12-01'
 execution:
   cal-files:
     xmm-ccf: false
@@ -45,13 +45,13 @@ title: Full Guide 2 - Watching a supernova remnant evolve!
 
 By the end of this tutorial, you will be able to:
 
-- Make image cutouts of the different data over the 20+ years of the available Chandra data.
+- Make cutout images of Cas A from 20+ years of available Chandra observations.
 - Put the images together to create a movie.
 
 ## Introduction
 
-This notebook follows the `1-data-acquisition-full-guide` notebook, which downloads publicly available Chandra
-observations of **Cas A** and _must be run first for this notebook to work_.
+This notebook follows the `1-data-acquisition-full-guide` tutorial, which downloaded publicly available Chandra
+observations of **Cas A**. The previous tutorial _must be run first or this notebook will not work_.
 
 Throughout this notebook we will rely heavily on the `astropy` module (think of it as the core library for
 astronomy/astrophysics in Python) to handle coordinates, tables, FITS files, and image visualization.
@@ -1305,7 +1305,7 @@ Author: Tess Jaffe, HEASARC Chief Archive Scientist.
 
 Author: Mike Corcoran, Associate Research Professor.
 
-Updated On: 2026-11-24
+Updated On: 2026-12-01
 
 +++
 
