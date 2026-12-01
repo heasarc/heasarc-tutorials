@@ -6,7 +6,7 @@ authors:
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
 - name: NICER Team
-date: '2026-10-07'
+date: '2026-12-01'
 execution:
   cal-files:
     xmm-ccf: false
@@ -761,6 +761,7 @@ catalog_name = "nicermastr"
 *We query the catalog for observations within the default search radius of our target coordinates, sorting the results by time. We store the relevant Observation IDs in a dictionary (`TARGET_LIST`), limiting the number of observations per target to keep runtime manageable.*
 
 ```{code-cell} python
+# Set up dictionaries to store the search results for the various sources in
 search_results = {}
 rel_obsids = {}
 
@@ -1116,7 +1117,7 @@ Author: David Turner, HEASARC Staff Scientist
 
 Author: NICER Team
 
-Updated On: 2026-10-07
+Updated On: 2026-12-01
 
 +++
 
