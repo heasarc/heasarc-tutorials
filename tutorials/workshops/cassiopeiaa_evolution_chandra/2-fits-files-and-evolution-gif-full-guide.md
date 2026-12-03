@@ -17,7 +17,7 @@ authors:
   affiliations: [The Catholic University of America, 'HEASARC, NASA Goddard']
   orcid: 0000-0002-7762-3172
   website: https://science.gsfc.nasa.gov/sci/bio/michael.f.corcoran
-date: '2026-12-01'
+date: '2026-12-03'
 execution:
   cal-files:
     xmm-ccf: false
@@ -160,14 +160,14 @@ significantly above or below the flat disk of our galaxy.
 In '{doc}`Full Guide 1 – Identifying and downloading Chandra observations <1-data-acquisition-full-guide>`', we saved
 information about selected Chandra observations to a CSV file, including:
 - **obsid** - Unique identifier of the Chandra observation described by the table row.
-- **ra/dec** - The right-ascension and declination of the observations aim point.
+- **ra/dec** - The right-ascension and declination of the observation's aim point.
 - **detector** - Which Chandra instrument was used for the observation.
 - **exposure** - How long Chandra was observing.
 - **img_file_name** - A column we added in the last notebook, giving the name of the image file we downloaded.
 
-This file is loaded in using Astropy's `Table.read(...)` function (we used the `Table.write()` counterpart to create
-this file in the last notebook). We pass the path to the information file, and also tell the `Table.read(...)` function
-that `obsid` column entries should be read in as string values, and `year_best` entries should be read in as boolean
+This file is loaded using Astropy's `Table.read(...)` function (we used its `Table.write()` counterpart to create
+this file in the last notebook). We pass the file path and tell the `Table.read(...)` function that `obsid` column
+entries should be loaded as strings and `year_best` entries should be loaded as boolean
 (True/False) values:
 
 ```{code-cell} python
@@ -181,14 +181,15 @@ obs_table[:5]
 
 ```{admonition} Extra Task
 :class: seealso
-You could quickly test what happens if you remove the `converters={"obsid": str}` in the `read(...)` call above - see
-if you can spot the difference in the ObsID column.
+You could test what happens if you remove the `converters={"obsid": str}` in the `read(...)` call above - see
+if you can spot the difference in the ObsID column. Just make sure to put it back to what it was and re-run
+before proceeding with this demonstration!
 ```
 
-### 2.1 Make sure observations are ordered by start time
+### 2.1 Ordering observations by start time
 
-Now we sort the table by time, since we want the images  to be time-ordered images for our movie to see how Cas A's
-X-ray emissions change as the years go by. Using the `Table.sort('time')` method will sort the whole table into
+Since our end goal is to take our Chandra images and make a movie of Cassiopeia A's expansion, we should ensure
+that those images are _time ordered_. Using the `Table.sort('time')` method will sort the whole table into
 the ascending order of the _time_ column (you could call `Table.sort('time', reverse=True)` if you wanted _descending_
 order):
 
@@ -1305,7 +1306,7 @@ Author: Tess Jaffe, HEASARC Chief Archive Scientist.
 
 Author: Mike Corcoran, Associate Research Professor.
 
-Updated On: 2026-12-01
+Updated On: 2026-12-03
 
 +++
 
