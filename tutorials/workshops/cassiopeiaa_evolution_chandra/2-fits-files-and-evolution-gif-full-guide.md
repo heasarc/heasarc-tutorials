@@ -17,7 +17,7 @@ authors:
   affiliations: [The Catholic University of America, 'HEASARC, NASA Goddard']
   orcid: 0000-0002-7762-3172
   website: https://science.gsfc.nasa.gov/sci/bio/michael.f.corcoran
-date: '2026-12-03'
+date: '2026-12-04'
 execution:
   cal-files:
     xmm-ccf: false
@@ -202,39 +202,38 @@ obs_table[:10]
 
 ```{admonition} Extra Task
 :class: seealso
-You could quickly test what happens if you sort the table by a column other than _time_. **Don't forgot to re-sort
-by _time_ afterwards though, otherwise your GIF will not be showing the evolution of Cas A correctly!**
+You could test what happens if you sort the table by a column other than _time_. Don't forgot to re-sort
+by _time_ afterwards though, otherwise your GIF will not be showing the evolution of Cas A correctly!
 ```
 
-## 3. Loading the Chandra FITS images into memory
+## 3. Loading the Chandra FITS images
 
-FITS is a very versatile format, used almost ubiquitously in the astronomy community. It can be used to
-store anything from **images**, to spectra, to tables of catalog information, to **event lists** (restricted to
-high-energy missions, and one of the things that makes archival X-ray and Gamma-ray data so flexible and useful for
-serendipitous science).
+FITS (or 'Flexible Image Transport System') is a very versatile file format, used almost ubiquitously in the astronomy
+community. It can be used to store anything from **images**, to spectra, to tables of catalog information, to
+**event lists** (restricted to high-energy missions, and one of the things that makes archival X-ray and Gamma-ray
+data so flexible and useful for serendipitous science).
 
-As our goal for this notebook is to examine how Chandra's view of Cas A has changed over ~2 decades worth of
-observations, we will want to make nice image visualizations for us to look at. To do that we could use a piece of
-software running with a graphical user interface (GUI), [such as SAOImage DS9](https://sites.google.com/cfa.harvard.edu/saoimageds9), which is probably the most commonly
-used FITS image viewer - **however**, we are in a Python environment, and if we load the data here we will not only be
-able to make visualizations of the images that look just as good as DS9's, but we can perform a lot of analysis that
-is simply not possible in GUI software (it is also **much easier to scale to multiple observations** when working in
-a coding environment than in a GUI tool).
+Our goal for this notebook is to examine how Chandra's view of Cas A has changed over ~2-decades worth of
+observations - we need to make nice-looking visualizations of the images.
 
-
+```{seealso}
+Many astronomers use a tool called [SAOImage DS9](https://sites.google.com/cfa.harvard.edu/saoimageds9), which has a
+graphical user interface (GUI), to quickly look at FITS images outside of a Python environment. In Python, however, we
+can perform a lot of analysis that is not possible through DS9.
+```
 
 ### 3.1 Opening a FITS file in Python using `astropy`
 
-The `astropy` module contains a powerful submodule for interacting with FITS files - "_interacting_", in this case,
-covers everything from reading data from the various storage structures that FITS files can contain, to making
-completely new files, to modifying existing ones.
+The `astropy` module contains a powerful submodule (`astropy.io.fits`) for interacting with FITS files - "_interacting_",
+in this case, covers everything from reading data from the various storage structures that FITS files can contain, to
+making completely new files, to modifying existing ones.
 
-Specifically, we will use the `astropy.io.fits` submodule.
+To illustrate the use of `astropy.io.fits`, we will load a small number of files from the two full observation
+data directories we downloaded as a demonstration in {doc}`Full Guide 1 <1-data-acquisition-full-guide>` of this
+workshop.
 
-Before we get to loading in all the images we'll use to explore the X-ray evolution of Cassiopeia A, we will read a
-couple of files from the whole-observation-data-directories we downloaded as a demonstration of the 'easiest' way to
-acquire Chandra data in the first notebook. First, we will scan the directory we stored full-observations in, and
-dynamically choose the first ObsID in the list for our demonstration:
+First, we will scan the directory we stored full-observations in, and dynamically choose the first ObsID in the list
+for our demonstration:
 
 ```{code-cell} python
 demo_obs_id = [
@@ -250,6 +249,8 @@ demo_dir = os.path.join(OBS_ROOT_DATA_DIR, demo_obs_id)
 ```
 
 ### 3.2 Let's look at an **event list**
+
+The first type of file we will load is called an **event list**.
 
 Event lists are the foundation of observational high-energy astrophysics. They contain information like the time,
 position, and energy of *every* photon that makes it to the detector. Therefore, these datasets contain the most
@@ -1306,7 +1307,7 @@ Author: Tess Jaffe, HEASARC Chief Archive Scientist.
 
 Author: Mike Corcoran, Associate Research Professor.
 
-Updated On: 2026-12-03
+Updated On: 2026-12-04
 
 +++
 
