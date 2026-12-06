@@ -555,7 +555,11 @@ print(SkyCoord.from_pixel(600, 600, wcs=demo_wcs))
 Now we've discussed the contents of a FITS file, and how to access them through `astropy`, we will load images for all
 the entries in our table of selected observations (`obs_table`). We've already discussed that we don't want to leave
 file handler connections open any longer than we have to, so we make sure to store all the information we need from the
-image headers and data arrays in a Python dictionary `all_loaded_img_info` for easy access later in the notebook:
+image headers and data arrays in a Python dictionary `all_loaded_img_info` for easy access later in the notebook.
+
+Note two extra details in the loop below:
+- As well as indexing HDUs by their string name (e.g. `cur_imgo["PRIMARY"]`), you can index them with integers — because the primary HDU is always the first entry in a FITS file, `cur_imgo[0]` is equivalent to `cur_imgo["PRIMARY"]`.
+- Alongside the image data, WCS, exposure time, and observation date, we include a `"count_rate": False` entry for each observation. The loaded images are currently in raw photon counts; later in [Section 4.3](#how-do-we-normalize-the-images-by-their-exposure-time) we will divide the image arrays in-place by their exposure times to convert them to count-rate, and this boolean flag will stop us from accidentally dividing by the exposure time more than once if that cell is re-run:
 
 ```{code-cell} python
 all_loaded_img_info = {}
