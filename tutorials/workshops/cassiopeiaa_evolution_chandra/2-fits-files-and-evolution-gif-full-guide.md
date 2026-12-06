@@ -987,16 +987,19 @@ filt_obs_table = obs_table[~np.isin(obs_table["obsid"], to_exclude_obs_ids)]
 ```{admonition} Extra Task
 :class: seealso
 While looking through ~30 images and recording the ObsIDs you want to exclude is perfectly feasible, what if you had
-to look at _1000_? **Try to come up with a way of using the information in the cutout image data arrays to find the
-'thin strip' images automatically.**
+to look at _1000_? As an extra task you could **try to come up with a way of using the information in the cutout image
+data arrays to find the 'thin strip' images automatically.**
 ```
 
 ### 5.2 Flagging the 'best' (longest exposure) observation made each year
 
-If you think back to the histogram we made in the first notebook, that showed us the distribution of how many Chandra
-observations were made of Cas A each year, you will recall that, for some years, we selected more than one observation. While
-in many cases, more observations are better, when we make a movie of the evolution of Cas A's X-ray emission, we might
-want to restrict ourselves to just **one** observation per year.
+If you think back to {doc}`Full Guide 1`, we made a histogram that showed the distribution of Cas A Chandra observations
+per year - that histogram showed that in some years there were multiple valid observations. When we make the movie showing
+Cas A's X-ray evolution, however, we might want to restrict ourselves to just **one** observation per year - that way
+each 'step' in the animation shows approximately one year's worth of change.
+
+Naturally, if we have to choose one observation in a year when there were multiple, we would like to select the _best_
+observation.
 
 A simple proxy for observation quality is the **exposure time** - how long Chandra was looking at the target during a
 particular observation. Longer exposure times result in what we call 'deeper' data, meaning that we collect more photons
@@ -1016,8 +1019,8 @@ filt_obs_table["year_best"] = False
 
 Next, we have to be able to tell which year each observation was taken in - once again we use the `Time` class from
 `astropy`, passing the whole _time_ column and specifying that the times are currently in the MJD format. We can then
-use the `.decimalyear` function included in the `Time` class to retrieve the year, which we then convert to an integer,
-and assign to **another** new column in `filt_obs_table`:
+use the `.decimalyear` function included in the `Time` class to retrieve the year, convert it to an integer,
+and assign it to a new column in `filt_obs_table`:
 
 ```{code-cell} python
 filt_obs_table["year"] = Time(filt_obs_table["time"], format="mjd").decimalyear.astype(
@@ -1042,10 +1045,12 @@ filt_obs_table['exposure'].argmax()
 
 would return the index of the row with the highest exposure value (try these commands out if you like).
 
-So, we need some way of splitting up the table of selected exposures into a bunch of sub-tables, one per year. Thankfully,
-we can quite easily do that by "grouping" the table by the values of the _year_ column, using the `.group_by(...)`
-function of the `Table` class - the return is yet another table, which looks very similar to `filt_obs_table` on the
-surface (other than that the order of the rows has changed), but now contains new information that defines groups of
+So, we need some way of splitting up the table of selected exposures into a bunch of sub-tables, one per year. We do
+that by "grouping" the table by the values of the _year_ column, using the `.group_by(...)` function of the `Table`
+class.
+
+Calling `.group_by(...)` returns _another_ table that, on the surface, looks very similar to `filt_obs_table` (other than
+that the order of the rows has changed). However, the new table contains information that defines groups of
 rows. At the end of the cell we display a representation of the `groups` property of our new table, which prints the
 start and end index of each group of rows in the `filt_obs_table` table:
 
@@ -1059,11 +1064,11 @@ to make it easy to analyze and interact with the grouped rows.
 
 Here we will use the `aggregate(...)` function, which will apply a passed function (in this case `np.argmax`) to each
 of the groups individually - when we aggregate-run `argmax` on the exposure column of each of our groups (again, think
-of them as sub-tables) the return will be the index **within each group/sub-table** of the highest-exposure observation.
+of them as sub-tables) the return will be the index of the highest-exposure observation **within each group/sub-table**.
 
 If only one observation was taken in the year 2002, for instance, then the group for that year will contain **one**
 row, so the index of the maximum exposure observation within that group will be **0**. That _doesn't_ tell us where
-that particular row is in the overall `filt_obs_table` table, however, which we need to know because we want to modify
+that particular row is in the overall `filt_obs_table` table, however, which we do need to know because we want to set
 its _year\_best_ entry to be `True`!
 
 Thankfully, as we saw in the output of the cell above, we know the indexes at which each group starts in the overall
@@ -1092,6 +1097,12 @@ filt_obs_table[filt_obs_table["year_best"]][:3]
 
 ## 6. Examining the evolution of Cas A's X-ray emission as a movie
 
+Finally, we reach the part we've been building up to - creating a GIF showing the evolution/expansion of Cas A!
+
+This process involves stitching together visualizations of each separate observation's image, and will bring
+build on what you've already learned about how to make a montage of X-ray images that are all identically scaled,
+and whose color's map to identical count rate values.
+
 ### 6.1 Setting up for the evolution GIF
 
 First, we define the file path where we'll save the completed GIF of Cassiopeia A's X-ray evolution:
@@ -1102,7 +1113,7 @@ gif_out_path = os.path.join(
 )
 ```
 
-Now, the GIF's 'frames per second' (FPS) - i.e. the number of observations that are shown per second. Increasing
+Now, we set the GIF's 'frames per second' (FPS) - i.e. the number of observations that are shown per second. Increasing
 this will make the observations go by faster and the GIF shorter, and vice versa:
 
 ```{code-cell} python
@@ -1124,7 +1135,7 @@ gif_obs_ids = filt_obs_table[filt_obs_table["year_best"]]["obsid"]
 ```
 
 As we've chosen a subset of the available observations to use to create a 'data product' (in this case an animation
-of the expansion of Cas A's X-ray emission), we may want to keep a record of exactly which data went into that
+of the expansion of Cas A's X-ray emission), we should keep a record of exactly which data went into that
 product. We could add another boolean column to the "CasA-selected-chandra-observations.csv" file we created in the
 first notebook (and loaded in earlier in this one), but sometimes it's just easier to make a new file with only those
 relevant entries in.
@@ -1178,10 +1189,10 @@ def update_frame(frame_obs_id):
 
 ### 6.3 Creating and watching our evolution animation!
 
-Finally, we set up a count-rate map visualization (essentially as we've done in the other parts of this notebook where
-we've visualized images), and overlay observation date, ObsID, and a fixed circle. The `animation.FuncAnimation(...)`
-imported from `matplotlib` then takes the list of observations, and iterates through them, passing each to our
-`update_frame` in turn.
+Finally, we set up a count-rate map visualization (essentially the same as we did in
+[Section 4.5](#45-producing-the-side-by-side-comparison-figure)), and overlay observation date, ObsID, and a fixed
+circle. The `animation.FuncAnimation(...)` imported from `matplotlib` then takes the list of observations, and iterates
+through them, passing each to our `update_frame` in turn.
 
 Note that in order to make the GIF pause slightly at the first and last observations, we duplicate the initial and final
 frame several times.
