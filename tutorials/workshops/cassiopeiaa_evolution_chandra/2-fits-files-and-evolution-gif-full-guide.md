@@ -167,15 +167,14 @@ information about selected Chandra observations to a CSV file, including:
 
 This file is loaded using Astropy's `Table.read(...)` function (we used its `Table.write()` counterpart to create
 this file in the last notebook). We pass the file path and tell the `Table.read(...)` function that `obsid` column
-entries should be loaded as strings and `year_best` entries should be loaded as boolean
-(True/False) values:
+entries should be loaded as strings:
 
 ```{code-cell} python
 obs_table_path = os.path.join(
     ROOT_OUT_PATH, f"{SRC_NAME.replace(' ', '')}-selected-chandra-observations.csv"
 )
 
-obs_table = Table.read(obs_table_path, converters={"obsid": str, "year_best": bool})
+obs_table = Table.read(obs_table_path, converters={"obsid": str})
 obs_table[:5]
 ```
 
@@ -707,10 +706,6 @@ degrees, arcminutes, etc.**):
 ```{code-cell} python
 demo_central_coord = SRC_COORD
 demo_img_side_length = 200
-
-cut_demo_obs_id = obs_table[-1][
-    "obsid"
-]  # Use the last (index = [-1]) observation from our observations table as reference
 ```
 
 Below, we use yet another `astropy` function to easily create our cutouts - `Cutout2D`. It requires both an image data array
@@ -785,15 +780,15 @@ for cur_obs_id in all_loaded_img_info:
 ```
 
 As an example of how to access the data, we show the minimum and maximum values of a
-count-rate data array (using the ObsID stored in the `cut_demo_obs_id` variable):
+count-rate data array (using the ObsID stored in the `demo_obs_id` variable):
 
 ```{code-cell} python
 # Show the demo ObsID for context
-print(cut_demo_obs_id)
+print(demo_obs_id)
 
 # Show the minimum and maximum values of the data array
-print(all_loaded_img_info[cut_demo_obs_id]["data"].min())
-print(all_loaded_img_info[cut_demo_obs_id]["data"].max())
+print(all_loaded_img_info[demo_obs_id]["data"].min())
+print(all_loaded_img_info[demo_obs_id]["data"].max())
 ```
 
 ### 4.4 Setting up for the side-by-side comparison figure
