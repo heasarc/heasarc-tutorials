@@ -509,10 +509,13 @@ Headers defining both of those WCSes are printed separately below. Focusing part
 - **CTYPE\<N\>** - In this case describes the type of projection (mapping) between RA-Dec and the pixel coordinates (which are cartesian) for one of the axes (this is why there are two sets of each of these headers, one for image x pixels and one for image y pixels).
 - **CRVAL\<N\>** - Gives us a 'reference' value for the RA or Dec axis of the coordinate system.
 - **CRPIX\<N\>** - Tells us the image pixel coordinate that corresponds to the RA-Dec reference value given in the last header.
-- **CRDELT\<N\>** - Defines the change in RA or Dec (in degrees) that comes from moving one pixel in the x or y image pixel directions.
+- **CDELT\<N\>** - Defines the change in RA or Dec (in degrees) that comes from moving one pixel in the x or y image pixel directions.
 
 ```{code-cell} python
 with fits.open(demo_img_path) as imgo:
+    # .header.index(...) finds the integer position of a key so we can slice out
+    #  just the two WCS blocks (bounded by MTYPE1, MTYPE2, and CUNIT2 in Chandra
+    #  headers)
     xy_wcs_start_ind = imgo["PRIMARY"].header.index("MTYPE1")
     xy_wcs_stop_ind = imgo["PRIMARY"].header.index("MTYPE2")
 
@@ -1147,8 +1150,6 @@ give some visual context to Cas A's expansion:
 
 ```{code-cell} python
 # Define the update function for the animation loop
-
-
 def update_frame(frame_obs_id):
     cur_cutout_data_arr = Cutout2D(
         all_loaded_img_info[frame_obs_id]["data"],
@@ -1167,7 +1168,7 @@ def update_frame(frame_obs_id):
 
     oi_annotation.set_text(frame_obs_id)
 
-    # Return both objects in a list so this updates both layers
+    # Return all objects in a list so this updates both layers
     return [img_frame, time_annotation, oi_annotation, circle]
 ```
 
@@ -1284,7 +1285,7 @@ Image(filename=gif_out_path)
 
 Some takeaways from our movie:
 1. We're seeing a very complex system of hot gas expanding outwards from a central point, perpendicular to our line of sight. This sort of movement, which is happening parallel to the plane of the sky, is called 'proper motion'.
-2. What we _aren't_ seeing is the movement of hot gas ejecta directly _towards or away from us_ (line of sight, or radial, motion); we can only see _proper_ motion, and so we can't see any blobs of gas that have been ejected directly towards us, no matter how fast they are going.
+2. What we _aren't_ seeing is the movement of hot gas ejecta directly _towards or away from us_ (line of sight, or radial, motion); we can only see _proper_ motion, and so we can't see the movement of any gas that's been ejected directly towards us, no matter how fast it's going.
 3. It is really remarkable to see such a dramatic change over the course of only a few decades; few astrophysical sources change like this on such a human timescale, and fewer still are close enough for us to notice them.
 
 ```{admonition} Extra Task
