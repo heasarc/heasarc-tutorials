@@ -202,7 +202,7 @@ obs_table[:10]
 
 ```{admonition} Extra Task
 :class: seealso
-You could test what happens if you sort the table by a column other than _time_. Don't forgot to re-sort
+You could test what happens if you sort the table by a column other than _time_. Don't forget to re-sort
 by _time_ afterwards though, otherwise your GIF will not be showing the evolution of Cas A correctly!
 ```
 
@@ -257,7 +257,7 @@ position, and energy of *every* photon that makes it to the detector. Therefore,
 complete information and can be organized and simplified to produce science data products like images, spectra and
 lightcurves.
 
-We set up a full path the events list file, dealing with the dynamic nature of Chandra archive file names (discussed in
+We set up a full path to the events list file, dealing with the dynamic nature of Chandra archive file names (discussed in
 the first notebook) by modifying the image file name we already stored in the observation table:
 
 ```{code-cell} python
@@ -267,12 +267,12 @@ demo_evt_name = obs_table[obs_table["obsid"] == demo_obs_id]["img_file_name"][
 demo_evt_path = os.path.join(demo_dir, "primary", demo_evt_name)
 ```
 
-The first thing to know is that FITS files are made up various _Header Data Units_ - there are different types of
-HDU that store images and tables, and a 'primary' HDU (an image HDU) which is always the first entry, and contains
-information about the contents of the rest of the FITS file. We can see below that our demonstration event list has
-three different `BinTableHDU`s (they store table data).
+The first thing to know is that FITS files are made up of various _Header Data Units_ - there are different types of
+HDU that store images and tables, and a 'primary' HDU (_always_ an image HDU, though it doesn't have to contain any
+image data) which is always the first entry, and contains information about the contents of the rest of the FITS file. We
+can see below that our demonstration event list has three different `BinTableHDU`s (they store table data).
 
-Additionally, each HDU is in a FITS file assigned a name, which usually informs you of the contents:
+Additionally, each HDU in a FITS file assigned a name, which usually informs you of the contents:
 
 ```{code-cell} python
 with fits.open(demo_evt_path) as evto:
@@ -356,7 +356,7 @@ high-energy photon (in a perfect world). The reality is a little different, and 
 represent high energy particles like cosmic rays, multiple detections of the same photon/particle, or multiple photons
 combined into one detection. We have various techniques for cleaning event lists so that the vast majority of
 non-photon-events are removed however, and we are then left with a dataset that tells us:
-1) The **arrival time** of each individual; the _time_ column.
+1) The **arrival time** of each individual event; the _time_ column.
 2) **Where on the detector each photon landed**; _detx_ and _dety_ columns. For missions that _focus_ the light using X-ray optics (as opposed to just gathering light from a big chunk of the sky and lumping it together - non-imaging missions) we can map the detector positions of photons to locations on the sky; the _x_ and _y_ columns give event positions in a coordinate position that can be transformed to RA-Dec coordinates, as the _detx_ and _dety_ coordinate system has been rotated to align with the RA-Dec coordinate system orientation.
 3) The **energy of the incident photon**; the _energy_ column in Chandra-ACIS event lists (though in other mission's event lists it is more common to only see the _pha_ or _pi_ columns, which are detector measurements of the 'strength' of each photon's detection signal that map to energy), and have to do the conversion yourself.
 
@@ -386,7 +386,7 @@ longer-wavelength telescopes. The optics in a focusing X-ray telescope look noth
 ```{admonition} Extra Task
 :class: seealso
 **As an extension to this notebook** - attempt to make and plot your own images, lightcurves, and spectra from this
-event list. You should an idea of how to extract columns of data from an `astropy` `Table` from both this and the
+event list. You should have an idea of how to extract columns of data from an `astropy` `Table` from both this and the
 first notebook of the workshop. The `numpy` module provides both **1D** ([`np.histogram(...)`](https://numpy.org/doc/stable/reference/generated/numpy.histogram.html)) and **2D** ([`np.histogram2d(...)`](https://numpy.org/doc/stable/reference/generated/numpy.histogram2d.html)) binning functions, and you can use `matplotlib` to plot the resulting data products.
 ```
 
@@ -418,7 +418,7 @@ information about what events, data, or filtering operations were used to genera
 
 The two tables in this image file contain "good time interval" (GTI) information, which describes the time periods of
 the observation that the events used to make the image were extracted from. Sometimes we need to filter out large
-chunks of an observation because they were too noisy, or negatively effected in some way - we do that by defining
+chunks of an observation because they were too noisy, or negatively affected in some way - we do that by defining
 these GTIs:
 
 ```{code-cell} python
@@ -1015,7 +1015,7 @@ filt_obs_table["year_best"] = False
 Next, we have to be able to tell which year each observation was taken in - once again we use the `Time` class from
 `astropy`, passing the whole _time_ column and specifying that the times are currently in the MJD format. We can then
 use the `.decimalyear` function included in the `Time` class to retrieve the year, which we then convert to an integer,
-and assign to **another** new column in `selected_obs`:
+and assign to **another** new column in `filt_obs_table`:
 
 ```{code-cell} python
 filt_obs_table["year"] = Time(filt_obs_table["time"], format="mjd").decimalyear.astype(
@@ -1197,7 +1197,7 @@ ax.axis("off")
 #  limitations of .gif files
 chosen_cmap = plt.get_cmap(fig_color_map, 96)
 
-# Set up the initial frame frame
+# Set up the initial frame
 # We use the first image to establish the display object
 first_img_obs_id = gif_obs_ids[0]
 first_img_cutout = Cutout2D(
