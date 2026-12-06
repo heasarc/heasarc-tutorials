@@ -645,6 +645,7 @@ We can see a few features in the image above, but there isn't much contrast, and
 features to see. Though most of the pixels have relatively low values, some pixels have much higher values:
 
 ```{code-cell} python
+# Calculate mean value of every pixel that _isn't_ zero
 demo_im_mean_cnt = np.mean(demo_img_arr, where=(demo_img_arr != 0)).astype(int)
 
 print(f"The mean pixel value (excluding zeros) is {demo_im_mean_cnt}")
