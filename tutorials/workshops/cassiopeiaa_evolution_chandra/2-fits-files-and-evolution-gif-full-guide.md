@@ -1076,11 +1076,11 @@ Then we use those values to index the relevant rows of the `filt_obs_table` tabl
 filt_obs_table["year_best"][year_best_obs_inds] = True
 ```
 
-Now, if we quickly take a look at the first few entries of the subset of the `year_grouped_obs` table that has
+Now, if we quickly take a look at the first few entries of the subset of the `filt_obs_table` table that has
 _year\_best_ set to True, we should see one entry per year:
 
 ```{code-cell} python
-filt_obs_table[filt_obs_table["year_best"] is True][:3]
+filt_obs_table[filt_obs_table["year_best"]][:3]
 ```
 
 ## 6. Examining the evolution of Cas A's X-ray emission as a movie
