@@ -56,6 +56,21 @@ observations of **Cas A**. The previous tutorial _must be run first or this note
 Throughout this notebook we will rely heavily on the `astropy` module (think of it as the core library for
 astronomy/astrophysics in Python) to handle coordinates, tables, FITS files, and image visualization.
 
+### Inputs
+
+- The name of the target source, in this case **Cas A**.
+- Chandra images downloaded by the previous full guide.
+
+### Outputs
+
+- Visualizations of individual Chandra images.
+- A GIF (shown in the notebook, and saved to disk) of Cas A's X-ray evolution.
+
+### Runtime
+
+As of 6th December 2026, this notebook takes ~2 minutes to run to completion on Fornax using the 'small' server with 8GB RAM/ 2 cores.
+
+
 ## Imports
 
 ```{code-cell} python
