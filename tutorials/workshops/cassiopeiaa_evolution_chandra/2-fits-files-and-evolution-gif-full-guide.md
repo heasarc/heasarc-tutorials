@@ -641,8 +641,7 @@ This is a common issue when examining X-ray observations of extended sources, an
 of some X-ray emission mechanisms (we won't go into that in this workshop). The solution is to change the scaling, or
 stretch, of the mapping between pixel values and colors. The easiest way to stretch the image in Python is to use a
 few features of the `astropy.visualization` submodule ([see this documentation for a more detailed explanation of what
-`astropy` can do with respect to image stretching](https://docs.astropy.org/en/stable/visualization/normalization.html)) - alternatively, you could apply the `numpy` function
-`np.log(...)` to the data array before passing it to `plt.imshow(...)`.
+`astropy` can do with respect to image stretching](https://docs.astropy.org/en/stable/visualization/normalization.html)).
 
 Here we define an `astropy` `ImageNormalize` object (which was designed to be compatible with `plt.imshow(...)`'s
 `norm=` argument) - once set up it will take an input value and normalizes it so that it has a value between **0** and
