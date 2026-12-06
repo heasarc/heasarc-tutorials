@@ -17,7 +17,7 @@ authors:
   affiliations: [The Catholic University of America, 'HEASARC, NASA Goddard']
   orcid: 0000-0002-7762-3172
   website: https://science.gsfc.nasa.gov/sci/bio/michael.f.corcoran
-date: '2026-12-04'
+date: '2026-12-06'
 execution:
   cal-files:
     xmm-ccf: false
@@ -205,7 +205,7 @@ You could test what happens if you sort the table by a column other than _time_.
 by _time_ afterwards though, otherwise your GIF will not be showing the evolution of Cas A correctly!
 ```
 
-## 3. Loading the Chandra FITS images
+## 3. Loading Chandra FITS images
 
 FITS (or 'Flexible Image Transport System') is a very versatile file format, used almost ubiquitously in the astronomy
 community. It can be used to store anything from **images**, to spectra, to tables of catalog information, to
@@ -231,8 +231,8 @@ To illustrate the use of `astropy.io.fits`, we will load a small number of files
 data directories we downloaded as a demonstration in {doc}`Full Guide 1 <1-data-acquisition-full-guide>` of this
 workshop.
 
-First, we will scan the directory we stored full-observations in, and dynamically choose the first ObsID in the list
-for our demonstration:
+First, we will scan the full observations directory to list directory names (which should be Chandra ObsIDs) and
+dynamically choose the first ObsID in the list for our demonstration:
 
 ```{code-cell} python
 demo_obs_id = [
@@ -266,12 +266,12 @@ demo_evt_name = obs_table[obs_table["obsid"] == demo_obs_id]["img_file_name"][
 demo_evt_path = os.path.join(demo_dir, "primary", demo_evt_name)
 ```
 
-The first thing to know is that FITS files are made up of various _Header Data Units_ - there are different types of
+FITS files are made up of several _Header Data Units_ - there are different types of
 HDU that store images and tables, and a 'primary' HDU (_always_ an image HDU, though it doesn't have to contain any
 image data) which is always the first entry, and contains information about the contents of the rest of the FITS file. We
 can see below that our demonstration event list has three different `BinTableHDU`s (they store table data).
 
-Additionally, each HDU in a FITS file assigned a name, which usually informs you of the contents:
+Additionally, each HDU in a FITS file is assigned a name:
 
 ```{code-cell} python
 with fits.open(demo_evt_path) as evto:
@@ -287,22 +287,29 @@ You'll notice we have used a `with` statement - this is a **"context manager"**.
 'file handler' set up by `fits.open(...)` to read data from the FITS file is closed when we reach the end of the
 code block indented in the `with`.
 
-Leaving file handler connections open means that you can read more stored information from the file - for example first
-loading the header that describes a FITS image's properties, then later reading in the data. If the file handler had
-closed, you would have to re-open the file using the fits.open(...) call again.
+Leaving file handler connections open means that you can fetch information from the file multiple times without
+re-reading it (which takes time) - for example first loading the header that describes a FITS image's properties, then
+later reading in the data. If the file handler had closed, you would have to re-open the file using the `fits.open(...)`
+call again.
 
-**However**, there are significant caveats to leaving them open (which is why the context manager is considered best practise):
-1) If you leave a lot of connections to different files **open** (and it is common to want to read from many 10s of files, sometimes significantly more, during an analysis) then that can negatively impact the performance of your file system (reading and writing files will get slower).
+**However**, there are significant caveats to leaving FITS files open (which is why the `with` context manager is considered best practise):
+1) If you leave a lot of connections to different files **open** (and it is common to want to read from many 10s of files, sometimes significantly more, during an analysis) then that can negatively impact the performance of your file system (reading and writing all files will get slower).
 2) Operating systems impose hard limits on how many files can be 'open' at once (though the number is normally quite large, so unlikely to be a problem for a notebook like this).
-3) Every connection will use up some of your RAM, which is a finite resource, particularly on smaller Fornax server instances.
+3) Every connection will use up some of your RAM (system memory), which is a finite resource, particularly on smaller Fornax server instances.
 
 
-The information about the detected photons that we're interested in is given in the EVENTS HDU, so let's take a quick
-look at that. The two most important properties of an `astropy` HDU are generally `.header` and `.data` (though it is
-important to note that `PrimaryHDU`s _don't always_ have data associated, just a header). First, lets look at a small
-slice of this `BinTableHDU`'s header (sliced because otherwise this header is over 500 rows long).
+Returning to our event list FITS file; the time, energy, position, and more, of each detected photon is stored in the
+"EVENTS" HDU, so we'll focus on that for our demonstration.
 
-Exactly what a header contains depends on the type of HDU it belongs to, and on the software that created it, and the
+The two most important properties of an `astropy` HDU are `.header` and `.data`; the header typically contains
+metadata, like what the FITS file's ObsID is or which telescope was used to make it. All HDUs have a header, and most
+will have data associated; the first HDU in a FITS file (a `PrimaryHDU` in Astropy), however, _won't always_ have data
+associated.
+
+
+Let's take a look at a small slice of this `BinTableHDU`'s header (sliced because its over 500 rows long).
+
+Exactly what a header contains depends on the type of HDU it belongs to, the software that created it, and the
 mission it was created for (though there is a FITS _standard_ that the structure of each file, header, etc. must follow
 to be considered a valid FITS file). In our slice we can see the beginnings of table column definitions that define the
 names, data types, and minimum/maximum values of columns in this HDU's data.
@@ -334,7 +341,7 @@ Now, onto the `.data` property. While the _contents_ of a header will change dep
 of, the _form_ of the header will not. That is not true for the `.data` property, as different types of HDU represent
 fundamentally different kinds of data - an events list takes the form of a table, with named columns, potentially with
 different data types (strings, integers, floats, etc.); an image, as we'll see very soon, takes the form of an array,
-with no named columns or rows, and a uniform data type.
+with no named columns or rows, and a uniform, numerical, data type.
 
 Below, we wrap the `.data` property of the `BinTableHDU` in a `Table`, as they are nicer to work with. We also include
 a `print` of the `.data` property of the `PrimaryHDU`, to show that in this case there is no data associated:
@@ -356,7 +363,7 @@ represent high energy particles like cosmic rays, multiple detections of the sam
 combined into one detection. We have various techniques for cleaning event lists so that the vast majority of
 non-photon-events are removed however, and we are then left with a dataset that tells us:
 1) The **arrival time** of each individual event; the _time_ column.
-2) **Where on the detector each photon landed**; _detx_ and _dety_ columns. For missions that _focus_ the light using X-ray optics (as opposed to just gathering light from a big chunk of the sky and lumping it together - non-imaging missions) we can map the detector positions of photons to locations on the sky; the _x_ and _y_ columns give event positions in a coordinate position that can be transformed to RA-Dec coordinates, as the _detx_ and _dety_ coordinate system has been rotated to align with the RA-Dec coordinate system orientation.
+2) **Where on the detector each photon landed**; _detx_ and _dety_ columns. For missions that _focus_ the light using X-ray optics (as opposed to just gathering light from a swathe of the sky and lumping it together - non-imaging missions) we can map the detector positions of photons to locations on the sky; the _x_ and _y_ columns give event positions in a coordinate position that can be transformed to RA-Dec coordinates, as the _detx_ and _dety_ coordinate system has been rotated to align with the RA-Dec coordinate system orientation.
 3) The **energy of the incident photon**; the _energy_ column in Chandra-ACIS event lists (though in other mission's event lists it is more common to only see the _pha_ or _pi_ columns, which are detector measurements of the 'strength' of each photon's detection signal that map to energy), and have to do the conversion yourself.
 
 With all that information, you can see why X-ray and Gamma-ray observations are so powerful for archival work - by binning
@@ -382,24 +389,13 @@ they are so high-energy, it is actually very difficult to **focus** these photon
 observations cannot attain the high level of spatial (also described as "angular") resolution possible for
 longer-wavelength telescopes. The optics in a focusing X-ray telescope look nothing like those of an optical telescope.
 
-```{admonition} Extra Task
-:class: seealso
-**As an extension to this notebook** - attempt to make and plot your own images, lightcurves, and spectra from this
-event list. You should have an idea of how to extract columns of data from an `astropy` `Table` from both this and the
-first notebook of the workshop. The `numpy` module provides both **1D** ([`np.histogram(...)`](https://numpy.org/doc/stable/reference/generated/numpy.histogram.html)) and **2D** ([`np.histogram2d(...)`](https://numpy.org/doc/stable/reference/generated/numpy.histogram2d.html)) binning functions, and you can use `matplotlib` to plot the resulting data products.
-```
-
 ### 3.3 The anatomy of a FITS image
 
-You'll recall from our first notebook that we downloaded pre-generated images for all our selected Chandra observations -
-those are what we'll be using to examine the evolution of **Cas A**.
-
-As such, we'll quickly demonstrate what it looks like when we use `astropy` to read a FITS _image_ file in, as opposed
+Our goal is to use the Chandra FITS images downloaded in {doc}`Full Guide 1<1-data-acquisition-full-guide>` to
+make a GIF of Cas A's evolution. Now we'll learn how to use `astropy` to read a FITS _image_ file in, as opposed
 to the event list table file we loaded above.
 
-First of all, we set up the `demo_img_path` variable - the path to the image file stored in the whole-observation
-directory we're using for these current demonstrations (we could just as easily have made it a path to the individual
-image files we downloaded for all our selected observations):
+First of all, we set up the `demo_img_path` variable - the path to an image file we previously downloaded:
 
 ```{code-cell} python
 demo_img_path = os.path.join(
@@ -409,14 +405,12 @@ demo_img_path = os.path.join(
 )
 ```
 
-Below, we follow the exact same process as before to read the file using `astropy` - we also `print` the same
-information as when we first demonstrated loading an event list. This shows that our image file contains **three**
-HDUs - the first, _primary_, HDU contains the image data array we want to use, but you'll also notice that **two tables**
-are stored in this file as well! This is common for high-energy mission data files, as we sometimes wish to keep
-information about what events, data, or filtering operations were used to generate an image, alongside it, in the same file.
+Our image file contains **three** HDUs:
+- The first, _primary_, HDU contains the image data array we want to use.
+- Then there are **two table HDUs**. This is common for high-energy mission data files, as we sometimes wish to keep information about what events, data, or filtering operations were used to generate an image, alongside it, in the same file.
 
-The two tables in this image file contain "good time interval" (GTI) information, which describes the time periods of
-the observation that the events used to make the image were extracted from. Sometimes we need to filter out large
+Both tables contain "good time interval" (GTI) information, which specifies which time periods of
+the observation the events used to make the image were extracted from. Sometimes we need to filter out large
 chunks of an observation because they were too noisy, or negatively affected in some way - we do that by defining
 these GTIs:
 
@@ -437,10 +431,9 @@ large images, remote files, etc. - wading in to all those options is outside the
 
 #### 3.3.1 Data
 
-Looking at the `.data` property of the image file's `PrimaryHDU`, you'll note that we get the data returned as a
-standard numpy array. We've shown a 2D slice of values around the center of the image (as this image is 1024x1024
-pixels, the center is at [512, 512]) - each of those numbers is the 'count' of events within that spatial bin (or pixel
-of the image):
+The `.data` property of the image's `PrimaryHDU` returns a standard `numpy` array, providing the integer number of
+_counts_ (photons) detected in each pixel. Below we show a 2D slice of values around the center of the image (as this
+image is 1024x1024 pixels, the center is at [512, 512]):
 
 ```{code-cell} python
 with fits.open(demo_img_path) as imgo:
@@ -455,17 +448,15 @@ with fits.open(demo_img_path) as imgo:
 
 #### 3.3.2 Header
 
-Looking at the image header, we show a 20-long slice of entries (as the whole header is much longer). If you
+Now looking at the image's header, we show a 20-long slice of entries (the whole header is much longer). If you
 compare this to the event list _table_ header, you'll likely notice some differences - for instance, the first entry of
 the events list table header was `XTENSION` (with the value set to "BINTABLE"), whereas that entry is missing entirely
 here because this is the _primary_ HDU, which according to the FITS standard can **only** contain image (or N-dimensional
 array) data, or no data at all.
 
-Note that the NAXIS1 and NAXIS2 values (describing the dimensions of the data array stored in the HDU) give the shape
-of the array we retrieved in the last step.
-
-Image headers also include information to help identify the telescope, instrument, ObsID, etc. (many _table_ headers
-also include this information):
+The NAXIS1 and NAXIS2 values (describing the dimensions of the data array stored in the HDU) give the shape of the image
+data array. Image headers also include information to help identify the telescope, instrument, ObsID, etc. (many _table_
+headers also include this information):
 
 ```{code-cell} python
 with fits.open(demo_img_path) as imgo:
@@ -483,29 +474,27 @@ with fits.open(demo_img_path) as imgo:
 
 #### 3.3.3 World Coordinate System (WCS) - constructed from header
 
-Think back to the quick look we took at an events list, and you'll remember we highlighted two sets of column pairs
-that provided spatial information in different coordinate systems (_x_/_y_ and _detx_/_dety_), and mentioned a third
-coordinate system RA-Dec (generally the coordinate system we ultimately want to end up in, as it describes positions
-on the actual sky).
+When we examined an [event list in a previous subsection](#32-lets-look-at-an-event-list) we highlighted two sets of
+column pairs that provided spatial information in different coordinate systems (_x_/_y_ and _detx_/_dety_). We also
+mentioned RA-Dec coordinates a third, which is often the coordinate system we ultimately want to end up in, as it
+describes positions on the actual sky.
 
-When it comes to images, we have at least one more to think about - the _image pixel_ coordinate system, which is likely
+When it comes to images, we have at least one more to think about - the _image pixel_ coordinate system, which is often
 a binned version of the _x_-_y_ system. **We clearly need to be able to convert between all these coordinate systems**.
 
-Describing the mapping between different coordinate systems is one of the primary purposes of a "World Coordinate
-System" (or WCS) - a concept used throughout astronomy, represented in specific ways in FITS files, following the
-FITS standard, and with a nice interface in `astropy`. WCSes can account for different **projections** - think how the
-spherical surface of the Earth is 'projected' into just two-dimensions for maps; astronomy has the same problem, but
-we're _inside_ the sphere, rather than outside - the rotation of spacecraft and instruments relative to the definition
-of _north_ in different sky coordinate systems, and a bunch of other effects.
+In astronomy, a "World Coordinate System" (or WCS) describes the mapping between two coordinate systems. They can be
+stored in FITS files, and `astropy` provides a nice interface to them.
 
-We won't be diving deep into the fundamentals of WCSes, as they are far too complicated for this workshop, and even
-professional astronomers have trouble with them sometimes. Instead, we will
-quickly demonstrate how the WCS information is stored inside a FITS header. Multiple WCSes can be (and often are) stored
-in high-energy mission image headers. Our Chandra images contain:
+We won't be diving deep into the fundamentals of WCSes in this workshop, as they are far too complicated, and even
+professional astronomers can have trouble with them. Instead, we'll show how WCS information is stored inside the
+header of a FITS file (our image, specifically).
+
+A FITS header can (and often does) contain multiple WCSes. Our Chandra images contain:
 1. A WCS that can convert between the X-Y (what we saw in the event list, similar to detector coordinates but rotated to be aligned with RA-Dec's definition of north) and image pixels.
 2. Another WCS that can convert between _RA-Dec_ and image pixels.
 
-Headers defining both of those WCSes are printed separately below. Focusing particularly on the second block of headers (for the RA-Dec ↔ image pixel WCS), we can see (for each axis of the coordinate systems):
+Headers defining both of those WCSes are printed separately below. Focusing particularly on the second block of headers
+(for the RA-Dec ↔ image pixel WCS), we can see (for each axis of the coordinate systems):
 - **CTYPE\<N\>** - In this case describes the type of projection (mapping) between RA-Dec and the pixel coordinates (which are cartesian) for one of the axes (this is why there are two sets of each of these headers, one for image x pixels and one for image y pixels).
 - **CRVAL\<N\>** - Gives us a 'reference' value for the RA or Dec axis of the coordinate system.
 - **CRPIX\<N\>** - Tells us the image pixel coordinate that corresponds to the RA-Dec reference value given in the last header.
@@ -552,14 +541,14 @@ print(SkyCoord.from_pixel(600, 600, wcs=demo_wcs))
 
 ### 3.4 Extracting relevant information from our Chandra image files
 
-Now we've discussed the contents of a FITS file, and how to access them through `astropy`, we will load images for all
-the entries in our table of selected observations (`obs_table`). We've already discussed that we don't want to leave
-file handler connections open any longer than we have to, so we make sure to store all the information we need from the
-image headers and data arrays in a Python dictionary `all_loaded_img_info` for easy access later in the notebook.
+Now that we've discussed the contents of a FITS file, we will load images for all the entries in our table of selected
+observations (`obs_table`). Relevant information from image headers, and the image data arrays, will be stored in a
+Python dictionary `all_loaded_img_info` for easy access later in the notebook.
 
-Note two extra details in the loop below:
-- As well as indexing HDUs by their string name (e.g. `cur_imgo["PRIMARY"]`), you can index them with integers — because the primary HDU is always the first entry in a FITS file, `cur_imgo[0]` is equivalent to `cur_imgo["PRIMARY"]`.
-- Alongside the image data, WCS, exposure time, and observation date, we include a `"count_rate": False` entry for each observation. The loaded images are currently in raw photon counts; later in [Section 4.3](#how-do-we-normalize-the-images-by-their-exposure-time) we will divide the image arrays in-place by their exposure times to convert them to count-rate, and this boolean flag will stop us from accidentally dividing by the exposure time more than once if that cell is re-run:
+Alongside the image data, WCS, exposure time, and observation date, we include a `"count_rate": False` entry for each
+observation. Later in [Section 4.3](#how-do-we-normalize-the-images-by-their-exposure-time) we will divide the image
+arrays by their exposure times to convert them to count-rate, and this boolean flag will stop us from accidentally
+dividing by the exposure time more than once if that cell is re-run:
 
 ```{code-cell} python
 all_loaded_img_info = {}
@@ -592,11 +581,9 @@ with tqdm(desc="Loading Chandra images into memory", total=len(obs_table)) as on
         onwards.update(1)
 ```
 
-```{important}
-We've already touched on the ways in which leaving a file handler connection open can be detrimental to performance, but
- you must also understand that reading and writing files ('I/O') is **almost always an 'expensive' operation**. That
- means that we generally want to read files as few times as possible - so if we have enough RAM to keep the images in
- memory (which we do, in this case) then we should!
+```{note}
+As well as indexing HDUs by their string name (e.g. `cur_imgo["PRIMARY"]`), you can index them with integers — because
+the primary HDU is always the first entry in a FITS file, `cur_imgo[0]` is equivalent to `cur_imgo["PRIMARY"]`.
 ```
 
 ## 4. Visualizing the images side-by-side
@@ -1304,9 +1291,9 @@ Author: Antara Basu-Zych, HEASARC Archive Scientist.
 
 Author: Tess Jaffe, HEASARC Chief Archive Scientist.
 
-Author: Mike Corcoran, Associate Research Professor.
+Author: Mike Corcoran, HEASARC Archive Scientist.
 
-Updated On: 2026-12-04
+Updated On: 2026-12-06
 
 +++
 
