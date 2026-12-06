@@ -648,7 +648,7 @@ features to see. Though most of the pixels have relatively low values, some pixe
 demo_im_mean_cnt = np.mean(demo_img_arr, where=(demo_img_arr != 0)).astype(int)
 
 print(f"The mean pixel value (excluding zeros) is {demo_im_mean_cnt}")
-print(f"The maximum pixel value is {max(demo_img_arr)}")
+print(f"The maximum pixel value is {np.max(demo_img_arr)}")
 ```
 
 Those pixels with high values are being assigned the high-contrast colors (pinks, oranges, and yellows in this
