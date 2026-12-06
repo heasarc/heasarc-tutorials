@@ -1009,7 +1009,7 @@ data arrays to find the 'thin strip' images automatically.**
 
 ### 5.2 Flagging the 'best' (longest exposure) observation made each year
 
-If you think back to {doc}`Full Guide 1`, we made a histogram that showed the distribution of Cas A Chandra observations
+If you think back to {doc}`Full Guide 1<1-data-acquisition-full-guide>`, we made a histogram that showed the distribution of Cas A Chandra observations
 per year - that histogram showed that in some years there were multiple valid observations. When we make the movie showing
 Cas A's X-ray evolution, however, we might want to restrict ourselves to just **one** observation per year - that way
 each 'step' in the animation shows approximately one year's worth of change.
@@ -1039,9 +1039,8 @@ use the `.decimalyear` function included in the `Time` class to retrieve the yea
 and assign it to a new column in `filt_obs_table`:
 
 ```{code-cell} python
-filt_obs_table["year"] = Time(filt_obs_table["time"], format="mjd").decimalyear.astype(
-    int
-)
+dec_year = Time(filt_obs_table["time"], format="mjd").decimalyear.astype(int)
+filt_obs_table["year"] = dec_year
 ```
 
 At this point we need to find the observation with the maximum value in the _exposure_ column for each separate
