@@ -588,18 +588,23 @@ the primary HDU is always the first entry in a FITS file, `cur_imgo[0]` is equiv
 
 ## 4. Visualizing the images side-by-side
 
-We've now loaded the image data for all of our selected observations - we want to start looking at it for signs of
-Cas A's evolution! Eventually we're going to visualize that evolution with an animation showing the changes over the
-~2-decades worth of Chandra observations, but before that we just want to look at stationary images. In this section
-we will demonstrate how you display nice-looking X-ray images using `matplotlib` (the very commonly used Python
-plotting module) and some `astropy` features, as well as introduce you to the idea of 'stretching' or 'scaling' your
-data using mathematical functions to visually highlight certain features.
+We can now start looking at the Chandra images for signs of Cas A's evolution!
+
+Eventually we're going to visualize that evolution with an animation, showing the changes over ~2-decades worth of Chandra
+observations. Before that, however, we want to look at the images individually.
+
+This section will demonstrate how to display nice-looking X-ray images using `matplotlib` (very commonly used Python
+plotting module) and `astropy`. This will include learning about 'stretching' or 'scaling' your data using mathematical
+functions to visually highlight certain features.
 
 ### 4.1 Visualizing image arrays using matplotlib
 
 Using `matplotlib` (or more specifically `pyplot`, usually imported as `from matplotlib import pyplot as plt`), makes
-it very easy to visualize images stored as `numpy` arrays - we can just set up a figure, use the `plt.imshow(...)`
-function, add a colorbar with the `plt.colorbar(...)` function, and show the figure.
+it very easy to visualize images stored as `numpy` arrays. This involves:
+1. Setting up a figure
+2. Using the `plt.imshow(...)`function to plot the array.
+3. Adding a colorbar with `plt.colorbar(...)`to illustrate how colors correspond to pixel values.
+4. Displaying the figure with `plt.show()`
 
 When calling `plt.imshow(...)` we set `origin='lower'` so that our image is shown the right way up - this argument
 places the [0, 0] index of the `numpy` array in the _bottom left_ corner of the displayed image, which is how arrays
@@ -621,21 +626,28 @@ plt.tight_layout()
 plt.show()
 ```
 
-You'll probably find that it's quite hard to pick out many features looking at the image above, there is very little
-contrast. That is because, though most of the pixels have relatively low values (the mean pixel value, excluding
-zero-values, of the demonstration array we're using is ~15), there are a few pixels with much higher values. Those
-pixels with high values are being assigned the high-contrast colors (pinks, oranges, and yellows in this colormap), and
-all the pixels that show the interesting detail and spatial structure of the supernova remnant are consigned to the
-low-contrast blues.
+We can see a few features in the image above, but there isn't much contrast, and there are a lot more low-brightness
+features to see. Though most of the pixels have relatively low values, some pixels have much higher values:
+
+```{code-cell} python
+demo_im_mean_cnt = np.mean(demo_img_arr, where=(demo_img_arr != 0)).astype(int)
+
+print(f"The mean pixel value (excluding zeros) is {demo_im_mean_cnt}")
+print(f"The maximum pixel value is {max(demo_img_arr)}")
+```
+
+Those pixels with high values are being assigned the high-contrast colors (pinks, oranges, and yellows in this
+colormap). That means that many of the pixels that show the interesting detail and spatial structure of this supernova
+remnant are consigned to the low-contrast blues.
 
 This is a common issue when examining X-ray observations of extended sources, and actually has its root in the physics
 of some X-ray emission mechanisms (we won't go into that in this workshop). The solution is to change the scaling, or
-stretch, of the mapping between pixel values and colors. The easiest way to stretch the image in Python is to use a
-few features of the `astropy.visualization` submodule ([see this documentation for a more detailed explanation of what
-`astropy` can do with respect to image stretching](https://docs.astropy.org/en/stable/visualization/normalization.html)).
+stretch, of the mapping between pixel values and colors. The easiest way to stretch the image in Python is to use the
+`astropy.visualization` submodule ([see this documentation for a more detailed explanation of what `astropy` can do
+with respect to image stretching](https://docs.astropy.org/en/stable/visualization/normalization.html)).
 
 Here we define an `astropy` `ImageNormalize` object (which was designed to be compatible with `plt.imshow(...)`'s
-`norm=` argument) - once set up it will take an input value and normalizes it so that it has a value between **0** and
+`norm=` argument) - once set up it will take an input and normalizes it so that it has a value between **0** and
 **1**. Exactly how it does that is defined by how it is configured; i.e. how the lower and upper _input values_ that
 map to **0** and **1** are defined, and whether the relationship between input values and **0-1** output values is
 linear. We configure it by passing the following:
@@ -656,10 +668,9 @@ print(demo_norm(600))
 ```
 
 Now we use much the same plotting commands as before, but this time include the `norm=demo_norm` argument in the call
-to `plt.imshow()`. It becomes much easier to see the various X-ray emission features of
-Cas A. If you look at the colorbar on this plot, and compare it to the one above,
-you'll see the difference that our log stretch has made to the mapping between color and
-pixel value:
+to `plt.imshow()`. It becomes much easier to see the various X-ray emission features of Cas A. If you look at the
+colorbar on this plot, and compare it to the one above, you'll see the difference that our log stretch has made to the
+mapping between color and pixel value:
 
 ```{code-cell} python
 plt.figure(figsize=(6, 4.5))
@@ -691,25 +702,24 @@ any evidence of Cas A's expansion would likely be obscured by the misalignment t
 oriented or pointed in slightly different directions.
 
 To solve that problem, we're going to choose a single coordinate to center every image on, as well as setting up to cut
-out only a section of each image - that way we can zoom-in on the more interesting parts of the observations, if we
-want. To demonstrate, we'll set the central coordinate of our cutouts to `SRC_COORD` and specify that the side-lengths
-of the cutout should be _200 pixels_ (**note that we'll also be able to specify the side-length in _angular units_ -
-degrees, arcminutes, etc.**):
+out only a section of each image - that way we can zoom-in on the more interesting parts of the observations. To demonstrate,
+we'll set the central coordinate of our cutouts to `SRC_COORD` and specify that the side-lengths of the cutout should be
+_200 pixels_ (**note that we'll also be able to specify the side-length in _angular units_ - degrees, arcminutes, etc.**):
 
 ```{code-cell} python
 demo_central_coord = SRC_COORD
 demo_img_side_length = 200
 ```
 
-Below, we use yet another `astropy` function to easily create our cutouts - `Cutout2D`. It requires both an image data array
-and the corresponding WCS (which we discussed in [an earlier section](#world-coordinate-system-wcs-constructed-from-header)
-of the notebook), so it can automatically convert between image pixel and RA-Dec coordinate systems. Some other
-arguments are also passed to fine tune its behavior:
+Below, we use yet another `astropy` function to create the cutouts - `Cutout2D`. It requires both an image data array
+and the corresponding WCS (which we discussed in [an earlier section](#world-coordinate-system-wcs-constructed-from-header) of the notebook), so it can automatically
+convert between image pixel and RA-Dec coordinate systems.
+
+Some other arguments are also passed to fine tune its behavior:
 - `mode='partial'` - This tells the function how to deal with a requested cutout that goes off the edge of actual size of the full image. The 'partial' option means that if _some_ of the requested cutout goes off the edge of the image, `Cutout2D` will make an array of the requested size, and fill any part of it that is off of the original image with the specified `fill_value`.
 - `fill_value=0` -  This tells the function to use zero as the fill value in 'partial mode'.
 
-We use our python dictionary `all_loaded_img_info` to access the data and WCS information for the `demo_obs_id`
-dataset:
+We use our Python dictionary `all_loaded_img_info` to access the data and WCS information for the `demo_obs_id` dataset:
 
 ```{code-cell} python
 demo_img_data = all_loaded_img_info[demo_obs_id]["data"]
@@ -727,14 +737,13 @@ demo_cutout = Cutout2D(
 ```
 
 ```{caution}
-As with everything in science, a WCS' mapping between pixel and sky coordinates has
-uncertainties involved. In some cases, particularly if you need to align different
-observations with the highest possible precision, those WCS uncertainties have to be
-investigated. This is often achieved by choosing a set of small, bright, sources that
-are present in both observations and adjusting the WCSes to produce the best alignment.
+As with everything in science, a WCS' mapping between pixel and sky coordinates has uncertainties involved. In some
+cases, particularly if you need to align different observations with the highest possible precision, those WCS
+uncertainties have to be investigated. This is often achieved by choosing a set of small, bright, sources that are
+present in both observations and adjusting the WCSes to produce the best alignment.
 
-An 'astrometry correction' isn't necessary for this demonstration, but if you were
-performing real research on the expansion of Cas A, you would probably want to do it.
+An 'astrometry correction' isn't necessary for this demonstration, but if you were performing real research on the
+expansion of Cas A, you would probably want to do it.
 ```
 
 The cutout's data array can be accessed using the `.data` property:
@@ -751,13 +760,19 @@ make a nice figure out of our demonstration cutout.
 
 ### 4.3 How do we normalize the images by their exposure time?
 
-These images have different exposure times, so to show an apples-to-apples comparison we want to have the images scaled
-to similar flux which is proportional to count rate. Since the pure images are in counts we need to divide the image
-values by the exposure times. The 'proper' way to turn a counts image into a rate image is to divide by an exposure
-map, which accounts for variations across the detector, though here we'll just divide the counts images by the total
-exposure time in the FITS header as a simple approximation.
+All the Chandra images of Cas A have different exposure times - a longer exposure time means the telescope collects
+more photons, and the image pixel values are larger than a shorter exposure observation's at the same position. To make
+an apples-to-apples comparison between observations we want a measurement of _flux_, in this case the number of photons
+that were detected per second.
 
-To avoid setting up a new array per observation, and thus using up more memory than we have to, we're going to modify
+That way we can compare the same part of Cas A across different observations and see if it actually got brighter or
+dimmer, without worrying that the change is just because the images were exposed for different times.
+
+Since the images are in _counts_ we need to divide them by their exposure times. The 'proper' way to turn a counts image
+into a rate image is to divide by an exposure map, which accounts for variations across the detector, though here
+we'll just divide the counts images by the total exposure time in the FITS header as a simple approximation.
+
+To avoid setting up a new array per observation, and thus using up more memory (RAM) than we have to, we're going to modify
 the existing data arrays we stored in `all_loaded_img_info`. To make sure that we don't divide by exposure again
 if we accidentally re-run this cell, we put a boolean variable in `all_loaded_img_info` that is False initially, and
 set to True when the modification is made:
@@ -772,8 +787,8 @@ for cur_obs_id in all_loaded_img_info:
         all_loaded_img_info[cur_obs_id]["count_rate"] = True
 ```
 
-As an example of how to access the data, we show the minimum and maximum values of a
-count-rate data array (using the ObsID stored in the `demo_obs_id` variable):
+As an example of how to access the data, we show the minimum and maximum values of a count-rate data array (using the
+ObsID stored in the `demo_obs_id` variable):
 
 ```{code-cell} python
 # Show the demo ObsID for context
@@ -789,7 +804,7 @@ print(all_loaded_img_info[demo_obs_id]["data"].max())
 We're nearly ready to produce a figure that will compare images from all selected observations - we just
 need to set up some variables to configure it. First of all, how large each image's panel will be (`fig_side_size`),
 how many columns the comparison figure will have (`fig_num_cols`), the colormap to use (`fig_color_map`), and where
-the saved output image will be stored on disk:
+the output image should be saved on disk:
 
 ```{code-cell} python
 fig_side_size = 4
@@ -824,8 +839,7 @@ below the true maximum - that then de-emphasizes the brightest pixels (which are
 sources), and allows the slightly-less-bright _structure_ of the supernova remnant to be shown in higher contrast
 colors - making them more visually obvious.
 
-Anyway, we do still find the maximum value of each count-rate array, but we then calculate the 95th percentile value
-to use as the upper limit:
+We find the maximum value of each count-rate array and then calculate the 95th percentile value to use as the upper limit:
 
 ```{code-cell} python
 # Get a list of the maximum count rate in each of the images in the set
