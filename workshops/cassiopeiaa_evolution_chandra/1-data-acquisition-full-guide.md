@@ -17,7 +17,7 @@ authors:
   affiliations: ['The Catholic University of America', 'HEASARC, NASA Goddard']
   orcid: 0000-0002-7762-3172
   website: https://science.gsfc.nasa.gov/sci/bio/michael.f.corcoran
-date: '2026-12-06'
+date: '2026-12-07'
 execution:
   cal-files:
     xmm-ccf: false
@@ -165,7 +165,7 @@ It would be a very **fragile** (in this context meaning easy to break, or to mis
 
 Luckily, as we've already mentioned, Cas A is a very famous and recognizable object - that means it's coordinates will be stored in one or more of the major astronomical object databases, and we can look up its position very easily. The most significant of those databases are:
 - [NASA/IPAC Extragalactic Database (NED)](https://ned.ipac.caltech.edu/) - meant mostly, but not exclusively, for objects outside our galaxy (Cassiopeia A is within the Milky Way, but has an entry).
-- [SIMBAD Astronomical Database](https://simbad.u-strasbg.fr/simbad/) - for objects outside of our solar system.
+- [SIMBAD Astronomical Database](https://simbad.cfa.harvard.edu/simbad/) - for objects outside of our solar system.
 - [VizieR Catalogue Service](https://vizier.unistra.fr/) - a database of _many_ published catalogs.
 
 
@@ -794,7 +794,6 @@ The full path to that file, and the path we want to move it to, are set up by jo
 specific_img_file_names = []
 
 for cur_obs in selected_obs:
-
     cur_obs_id = cur_obs["obsid"]
 
     file_name_ind = np.argwhere(
@@ -849,7 +848,7 @@ Author: Tess Jaffe, HEASARC Chief Archive Scientist.
 
 Author: Mike Corcoran, HEASARC Archive Scientist.
 
-Updated On: 2026-12-06
+Updated On: 2026-12-07
 
 +++
 
