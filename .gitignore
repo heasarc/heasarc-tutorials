@@ -26,6 +26,7 @@ CLAUDE.md
 htmlcov/
 .tox/
 .pytest_cache/
+.lycheecache
 .cache
 *no_upload*
 *noupload*

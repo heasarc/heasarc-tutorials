@@ -62,7 +62,7 @@ We're going to use a particularly notable pulsar in a low-mass X-ray binary (LMX
 
 Though it actually rotates quite slowly for a pulsar ("only" ~11 times per second), it displays a number of very interesting behaviors; these include 'bursts' of emission caused by infalling gas from its binary companion, and X-ray emission caused by sustained thermonuclear reactions from a large build-up of material possible because of the high accretion rate from its companion.
 
-This behavior had been predicted and modeled, but the first real example was identified in RXTE observations of T5X2, see [M. Linares et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract) for full analysis and results.
+This behavior had been predicted and modeled, but the first real example was identified in RXTE observations of T5X2, see [M. Linares et al. (2012)](https://scixplorer.org/abs/2012ApJ...748...82L/abstract) for full analysis and results.
 
 
 ### Inputs
@@ -1237,7 +1237,7 @@ demo_agg_lc.get_data()
 
 This part of the demonstration will show you how to access data within specific
 time intervals of interest - we define the following start and stop times based
-on an interesting time window discussed in [M. Linares et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract):
+on an interesting time window discussed in [M. Linares et al. (2012)](https://scixplorer.org/abs/2012ApJ...748...82L/abstract):
 
 ```{code-cell} python
 demo_agg_wind_start = Time("2010-10-16 09:00:00")
@@ -1323,7 +1323,7 @@ The time bin size of archived RXTE light curves is relatively coarse, particular
 that the PCA and HEXTE instruments can achieve. Given the type of object we are investigating, we might reasonably
 expect that significant emission variations might be happening at smaller time scales than our time bin size.
 
-Our inspiration for this demonstration, the work by [M. Linares et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract),
+Our inspiration for this demonstration, the work by [M. Linares et al. (2012)](https://scixplorer.org/abs/2012ApJ...748...82L/abstract),
 generated RXTE-PCA light curves with different time bin sizes (2-second and 1-second bins) to search for different features.
 
 Also, while light curves generated within several different energy bands are included in the RXTE archive, many
@@ -1853,7 +1853,7 @@ Addressing our other reason for generating new light curves, we can now use the
 'Standard-1' data mode to achieve a much finer temporal resolution than the 'Standard-2' mode.
 
 We select a time bin size of 2 seconds to match the temporal resolution of the
-RXTE-PCA light curves that [M. Linares et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract)
+RXTE-PCA light curves that [M. Linares et al. (2012)](https://scixplorer.org/abs/2012ApJ...748...82L/abstract)
 used to identify T5X2 bursts:
 
 ```{code-cell} python
@@ -2136,7 +2136,7 @@ plt.show()
 ## 5. Experimenting with an automated method to identify bursts
 
 For the final step of this demonstration, we will experiment with automated ways to
-identify when T5X2 bursts occur. The work by [M. Linares et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract)
+identify when T5X2 bursts occur. The work by [M. Linares et al. (2012)](https://scixplorer.org/abs/2012ApJ...748...82L/abstract)
 that inspired this tutorial identified bursts by manual inspection of light curves with
 two-second time resolution.
 
@@ -2154,7 +2154,7 @@ just generated, we will attempt the same task algorithmically.
 
 
 We match the light curves used for burst identification by
-[M. Linares et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract),
+[M. Linares et al. (2012)](https://scixplorer.org/abs/2012ApJ...748...82L/abstract),
 choosing our new two-second time bin light curves to experiment with. An individual
 light curve from that aggregated light curve is also selected for testing purposes:
 
@@ -2381,7 +2381,7 @@ time period of an observation).
 Our first step is to examine the distribution of count rates (within the 2–60 keV band that the
 high-time-resolution light curves were generated within) at the times identified by the peak-finding method.
 
-T5X2 is a complex X-ray emitter, and work by [M. Linares et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract) found
+T5X2 is a complex X-ray emitter, and work by [M. Linares et al. (2012)](https://scixplorer.org/abs/2012ApJ...748...82L/abstract) found
 that the bursting caused by accretion of material onto the neutron star evolved over the course of their RXTE observations. One of
 the most significant effects (and a key finding of their study) was that the persistent X-ray emission (the 'base'
 count rate when a burst is not occurring) increases as the bursts become more frequent.
@@ -2395,7 +2395,7 @@ in T5X2's accretion?
 
 Looking at this distribution, we can see that there appear to be at least two distinct populations of bursts, at
 least when considering the burst-count-rates. This could represent two different modes of accretion and bursting,
-just as was seen by [M. Linares et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract).
+just as was seen by [M. Linares et al. (2012)](https://scixplorer.org/abs/2012ApJ...748...82L/abstract).
 
 ```{code-cell} python
 ---
@@ -3162,6 +3162,6 @@ Updated On: 2026-02-03
 
 ### References
 
-[M. Linares et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract) - _Millihertz Quasi-periodic Oscillations and Thermonuclear Bursts from Terzan 5: A Showcase of Burning Regimes_
+[M. Linares et al. (2012)](https://scixplorer.org/abs/2012ApJ...748...82L/abstract) - _Millihertz Quasi-periodic Oscillations and Thermonuclear Bursts from Terzan 5: A Showcase of Burning Regimes_
 
 [M. Maier et al. (2024)](https://www.tandfonline.com/doi/full/10.1080/17437199.2025.2513916) - _Systematic review of the effects of decision fatigue in healthcare professionals on medical decision-making_

@@ -165,7 +165,7 @@ It would be a very **fragile** (in this context meaning easy to break, or to mis
 
 Luckily, as we've already mentioned, Cas A is a very famous and recognizable object - that means it's coordinates will be stored in one or more of the major astronomical object databases, and we can look up its position very easily. The most significant of those databases are:
 - [NASA/IPAC Extragalactic Database (NED)](https://ned.ipac.caltech.edu/) - meant mostly, but not exclusively, for objects outside our galaxy (Cassiopeia A is within the Milky Way, but has an entry).
-- [SIMBAD Astronomical Database](https://simbad.u-strasbg.fr/simbad/) - for objects outside of our solar system.
+- [SIMBAD Astronomical Database](https://simbad.cfa.harvard.edu/simbad/) - for objects outside of our solar system.
 - [VizieR Catalogue Service](https://vizier.unistra.fr/) - a database of _many_ published catalogs.
 
 

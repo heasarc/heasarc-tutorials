@@ -69,7 +69,7 @@ under 0.01 ct s$^{-1}$ to ~300 ct s$^{-1}$.
 
 Using a recurrent nova as an example, we will take you, from first principles, through the process of identifying
 Swift-XRT observations of an object of interest, downloading and processing the data, generating common X-ray data
-products, and performing a simple spectral analysis. Work undertaken by [Chomiuk et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract) inspired many
+products, and performing a simple spectral analysis. Work undertaken by [Chomiuk et al. (2014)](https://scixplorer.org/abs/2014ApJ...788..130C/abstract) inspired many
 of the demonstrations in this notebook.
 
 We will use the Python interface to HEASoft (HEASoftPy) throughout this notebook.
@@ -1107,15 +1107,15 @@ xs.AllData.ignore("bad")
 
 ### Fitting a model to all spectra individually
 
-Somewhat following the example of [Chomiuk et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract), we will fit
+Somewhat following the example of [Chomiuk et al. (2014)](https://scixplorer.org/abs/2014ApJ...788..130C/abstract), we will fit
 a model with two additive components, a blackbody and a bremsstrahlung continuum, and
-an absorption component. Unlike [Chomiuk et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract), we do
+an absorption component. Unlike [Chomiuk et al. (2014)](https://scixplorer.org/abs/2014ApJ...788..130C/abstract), we do
 not include a Gaussian component to model the O VIII emission line.
 
 Another model difference is that they used the `tbnew` plasma absorption model, whereas
 we use `tbabs`.
 
-Our approach is not entirely comparable to that of [Chomiuk et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract), as they
+Our approach is not entirely comparable to that of [Chomiuk et al. (2014)](https://scixplorer.org/abs/2014ApJ...788..130C/abstract), as they
 generated week-averaged Swift-XRT spectra, not spectra from individual
 observations; creating combined Swift-XRT spectra is outside the scope of this demonstration,
 however.
@@ -1438,7 +1438,7 @@ Though we found some success in the previous approach of fitting all spectra
 individually, it is clear that the individual observations may not have the
 constraining power necessary to fit our chosen model.
 
-[Chomiuk et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract) also came to the conclusion
+[Chomiuk et al. (2014)](https://scixplorer.org/abs/2014ApJ...788..130C/abstract) also came to the conclusion
 that individual observations were insufficient, and decided to combine Swift-XRT observations
 within week-long bins. The generation of combined Swift products is beyond the scope of
 this demonstration, so we will attempt something similar by fitting a single model to
@@ -1516,7 +1516,7 @@ for par_id, par_name in local_pars.items():
 From this we can see that the temperature of the black body component is significantly
 lower than the bremsstrahlung temperature. This finding, and the values of the
 temperatures that we measure, are broadly consistent with the results for the
-day 142-149 period results presented by [Chomiuk et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract).
+day 142-149 period results presented by [Chomiuk et al. (2014)](https://scixplorer.org/abs/2014ApJ...788..130C/abstract).
 
 ## About this notebook
 
@@ -1537,4 +1537,4 @@ of his favourite Swift-XRT sources for this demonstration.
 
 ### References
 
-[Chomiuk et al. (2014) - THE 2011 OUTBURST OF RECURRENT NOVA T Pyx: X-RAY OBSERVATIONS EXPOSE THE WHITE DWARF MASS AND EJECTION DYNAMICS](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract)
+[Chomiuk et al. (2014) - THE 2011 OUTBURST OF RECURRENT NOVA T Pyx: X-RAY OBSERVATIONS EXPOSE THE WHITE DWARF MASS AND EJECTION DYNAMICS](https://scixplorer.org/abs/2014ApJ...788..130C/abstract)
