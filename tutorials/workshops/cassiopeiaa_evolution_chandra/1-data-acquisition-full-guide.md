@@ -17,7 +17,7 @@ authors:
   affiliations: ['The Catholic University of America', 'HEASARC, NASA Goddard']
   orcid: 0000-0002-7762-3172
   website: https://science.gsfc.nasa.gov/sci/bio/michael.f.corcoran
-date: '2026-12-06'
+date: '2026-12-07'
 execution:
   cal-files:
     xmm-ccf: false
@@ -794,7 +794,6 @@ The full path to that file, and the path we want to move it to, are set up by jo
 specific_img_file_names = []
 
 for cur_obs in selected_obs:
-
     cur_obs_id = cur_obs["obsid"]
 
     file_name_ind = np.argwhere(
@@ -849,7 +848,7 @@ Author: Tess Jaffe, HEASARC Chief Archive Scientist.
 
 Author: Mike Corcoran, HEASARC Archive Scientist.
 
-Updated On: 2026-12-06
+Updated On: 2026-12-07
 
 +++
 
