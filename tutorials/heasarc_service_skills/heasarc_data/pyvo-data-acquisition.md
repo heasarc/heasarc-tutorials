@@ -301,4 +301,4 @@ Contact the [HEASARC helpdesk](https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback) f
 
 ### References
 
-[Taghizadeh-Popp M.,  Kim J. W., Lemson G. et al. (2020)](https://ui.adsabs.harvard.edu/abs/2020A%26C....3300412T/abstract) - _SciServer: A science platform for astronomy and beyond_
+[Taghizadeh-Popp M.,  Kim J. W., Lemson G. et al. (2020)](https://scixplorer.org/abs/2020A%26C....3300412T/abstract) - _SciServer: A science platform for astronomy and beyond_

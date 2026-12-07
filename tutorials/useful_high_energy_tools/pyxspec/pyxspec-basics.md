@@ -50,7 +50,7 @@ The data in question is a 20 ks EXOSAT 'Medium-Energy' (ME) observation of the
 
 In this example, we'll conduct a general investigation of the spectrum from the
 Medium Energy instrument, i.e. follow the same sort of steps as the original
-investigators ([Seward F. D., Charles P. A., Smale A. P. 1986](https://ui.adsabs.harvard.edu/abs/1986ApJ...305..814S/abstract)).
+investigators ([Seward F. D., Charles P. A., Smale A. P. 1986](https://scixplorer.org/abs/1986ApJ...305..814S/abstract)).
 
 The ME spectrum and corresponding response matrix were obtained from the HEASARC and
 are available either as part of a [large collection of example data](https://heasarc.gsfc.nasa.gov/FTP/software/xspec/walkthrough.tar.gz) or directly
@@ -1894,4 +1894,4 @@ Support: [XSPEC Helpdesk](https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback?selecte
 
 ### References
 
-[Seward F. D., Charles P. A., Smale A. P. (1986)](https://ui.adsabs.harvard.edu/abs/1986ApJ...305..814S/abstract) - _A 6 Second Periodic X-Ray Source in Carina_
+[Seward F. D., Charles P. A., Smale A. P. (1986)](https://scixplorer.org/abs/1986ApJ...305..814S/abstract) - _A 6 Second Periodic X-Ray Source in Carina_

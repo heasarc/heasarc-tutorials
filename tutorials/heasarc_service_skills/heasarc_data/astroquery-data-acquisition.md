@@ -271,4 +271,4 @@ We provide several bite-sized tutorials on accessing HEASARC catalogs using Pyth
 
 ### References
 
-[Ginsburg, Sipőcz, Brasseur et al. (2019)](https://ui.adsabs.harvard.edu/abs/2019AJ....157...98G/abstract) – _astroquery: An Astronomical Web-querying Package in Python_
+[Ginsburg, Sipőcz, Brasseur et al. (2019)](https://scixplorer.org/abs/2019AJ....157...98G/abstract) – _astroquery: An Astronomical Web-querying Package in Python_

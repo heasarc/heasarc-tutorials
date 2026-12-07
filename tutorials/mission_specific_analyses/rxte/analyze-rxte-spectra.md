@@ -731,7 +731,7 @@ two-dimensional (in our case) space.
 UMAP in particular is mathematically complex (compared to the other two techniques
 we're using) - a full explanation [by the UMAP Contributors](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html) is included in the documentation.
 
-The original paper describing UMAP ([McInnes et al. 2018](https://ui.adsabs.harvard.edu/link_gateway/2018arXiv180203426M/doi:10.48550/arXiv.1802.03426)) may also be useful.
+The original paper describing UMAP ([McInnes et al. 2018](https://scixplorer.org/link_gateway/2018arXiv180203426M/doi:10.48550/arXiv.1802.03426)) may also be useful.
 
 ```{code-cell} python
 um = UMAP(random_state=1, n_jobs=1)
@@ -998,6 +998,6 @@ Documents:
 
 [UMAP Contributors - 'How UMAP Works' [ACCESSED 19-JAN-2026]](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html)
 
-[McInnes et al. (2018) - 'UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction'](https://ui.adsabs.harvard.edu/link_gateway/2018arXiv180203426M/doi:10.48550/arXiv.1802.03426)
+[McInnes et al. (2018) - 'UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction'](https://scixplorer.org/link_gateway/2018arXiv180203426M/doi:10.48550/arXiv.1802.03426)
 
 [Scikit-learn Contributors - Comparing different clustering algorithms on toy datasets [ACCESSED 19-JAN-2026]](https://scikit-learn.org/stable/auto_examples/cluster/plot_cluster_comparison.html)

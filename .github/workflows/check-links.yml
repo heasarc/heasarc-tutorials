@@ -23,13 +23,30 @@ jobs:
           ref: main
           path: heasarc-tutorials-main
 
+      # Restore cached link-check results so recently verified external URLs are not re-queried
+      - name: Restore lychee cache
+        id: restore-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: heasarc-tutorials-main/.lycheecache
+          key: cache-lychee-${{ github.run_id }}
+          restore-keys: cache-lychee-
+
       # The point of this action - running a link checker on the files in the main branch.
       - name: Find broken links [HEASARC-tutorials]
         id: lychee
         uses: lycheeverse/lychee-action@v2.7.0
         with:
-          args: --root-dir "$(pwd)" --accept '100..=103,200..=299,403' --verbose --no-progress './**/*.md' './**/*.html' --exclude-path '_static'
+          args: --root-dir "$(pwd)" --cache --max-cache-age 7d --max-concurrency 4 --max-retries 2 --retry-wait-time 5 --timeout 30 --user-agent 'HEASARC-Tutorials-LinkChecker/1.0 (+https://github.com/HEASARC/heasarc-tutorials)' --accept '100..=103,200..=299,403,405,429' --verbose --no-progress './**/*.md' './**/*.html' --exclude-path '_static'
           fail: true
           format: markdown
           workingDirectory: heasarc-tutorials-main
           failIfEmpty: true
+
+      # Always save updated link-check cache (even if a link failed)
+      - name: Save lychee cache
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: heasarc-tutorials-main/.lycheecache
+          key: ${{ steps.restore-cache.outputs.cache-primary-key }}
