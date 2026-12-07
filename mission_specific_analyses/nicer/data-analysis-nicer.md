@@ -1,7 +1,7 @@
 ---
 authors:
 - name: Mike Corcoran
-  affiliations: [The Catholic University of America, 'HEASARC, NASA Goddard']
+  affiliations: ['The Catholic University of America', 'HEASARC, NASA Goddard']
   orcid: 0000-0002-7762-3172
   website: https://science.gsfc.nasa.gov/sci/bio/michael.f.corcoran
 - name: Abdu Zoghbi
@@ -13,7 +13,7 @@ authors:
   email: djturner@umbc.edu
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
-date: '2026-07-28'
+date: '2026-12-06'
 file_format: mystnb
 jupytext:
   text_representation:
@@ -733,13 +733,13 @@ plt.show()
 
 ## About this notebook
 
-Author: Mike Corcoran, Associate Research Professor
+Author: Mike Corcoran, HEASARC Archive Scientist
 
 Author: Abdu Zoghbi, HEASARC Staff Scientist
 
 Author: David Turner, HEASARC Staff Scientist
 
-Updated On: 2026-07-28
+Updated On: 2026-12-06
 
 +++
 

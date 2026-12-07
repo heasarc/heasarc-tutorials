@@ -14,10 +14,10 @@ authors:
   orcid: 0000-0003-2645-1339
   website: https://science.gsfc.nasa.gov/sci/bio/tess.jaffe
 - name: Mike Corcoran
-  affiliations: [The Catholic University of America, 'HEASARC, NASA Goddard']
+  affiliations: ['The Catholic University of America', 'HEASARC, NASA Goddard']
   orcid: 0000-0002-7762-3172
   website: https://science.gsfc.nasa.gov/sci/bio/michael.f.corcoran
-date: '2026-11-24'
+date: '2026-12-06'
 execution:
   cal-files:
     xmm-ccf: false
@@ -847,9 +847,9 @@ Author: Antara Basu-Zych, HEASARC Archive Scientist.
 
 Author: Tess Jaffe, HEASARC Chief Archive Scientist.
 
-Author: Mike Corcoran, Associate Research Professor.
+Author: Mike Corcoran, HEASARC Archive Scientist.
 
-Updated On: 2026-11-24
+Updated On: 2026-12-06
 
 +++
 
