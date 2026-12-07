@@ -9,7 +9,7 @@ authors:
   affiliations: ['The Catholic University of America', 'HEASARC, NASA Goddard']
   orcid: 0000-0002-7762-3172
   website: https://science.gsfc.nasa.gov/sci/bio/michael.f.corcoran
-date: '2026-12-06'
+date: '2026-12-07'
 execution:
   cal-files:
     xmm-ccf: false
@@ -76,7 +76,7 @@ built from multiple slewing observations.
 This tutorial will give you the skills required to start using RASS observations to
 measure X-ray properties of a set of sources. To demonstrate, we will be using a sample
 of over 700 **M dwarf** stars from the 'CARMENES input catalogue of M
-dwarfs' ([Alonso-Floriano F. J. et al. 2015](https://ui.adsabs.harvard.edu/abs/2015A%26A...577A.128A/abstract)).
+dwarfs' ([Alonso-Floriano F. J. et al. 2015](https://scixplorer.org/abs/2015A%26A...577A.128A/abstract)).
 We won't be analyzing the entire dataset. However, there will still be a substantial number
 of sources to work with, which will give you an idea of how to use RASS data for large
 samples (one of the best use cases).
@@ -89,13 +89,13 @@ spectral/spatial resolution.
 
 On the other hand, the ROSAT All-Sky Survey is still (as of early 2026), the only
 publicly available all-sky X-ray imaging dataset, with over 1.35e+5 sources in the 'Second ROSAT all-sky survey' source
-catalog (2RXS; [Boller T. et al. 2016](https://ui.adsabs.harvard.edu/abs/2016A%26A...588A.103B/abstract)). The
+catalog (2RXS; [Boller T. et al. 2016](https://scixplorer.org/abs/2016A%26A...588A.103B/abstract)). The
 scientific potential of the RASS archive is still very great, and being able to directly
 analyze the data, rather than rely solely on catalogs, may help you with your own research interests.
 
 ### Inputs
 
-- The CARMENES input catalogue of M dwarfs ([Alonso-Floriano F. J. et al. 2015](https://ui.adsabs.harvard.edu/abs/2015A%26A...577A.128A/abstract)).
+- The CARMENES input catalogue of M dwarfs ([Alonso-Floriano F. J. et al. 2015](https://scixplorer.org/abs/2015A%26A...577A.128A/abstract)).
 
 ### Outputs
 
@@ -589,7 +589,7 @@ show you how to approach RASS data analysis for a _sample_ of sources.
 
 To use the catalog, we're going to need to acquire it from somewhere. In this case,
 that somewhere is the VizieR service ([DOI:10.26093/cds/vizier](https://doi.org/10.26093/cds/vizier)), which
-we will access using the Astroquery Python module ([Ginsburg et al. 2019](https://ui.adsabs.harvard.edu/abs/2019AJ....157...98G/abstract)).
+we will access using the Astroquery Python module ([Ginsburg et al. 2019](https://scixplorer.org/abs/2019AJ....157...98G/abstract)).
 
 ### Getting the CARMENES catalog from VizieR
 
@@ -657,7 +657,7 @@ RASS analyses we perform later in this tutorial.
 However, to simplify this demonstration, we would rather deal only with sources that
 have been _detected_ in the ROSAT All-Sky Survey. To that end, we will perform a simple
 spatial cross-match between the CARMENES catalog and the
-2RXS ([Boller T. et al. 2016](https://ui.adsabs.harvard.edu/abs/2016A%26A...588A.103B/abstract)) catalog
+2RXS ([Boller T. et al. 2016](https://scixplorer.org/abs/2016A%26A...588A.103B/abstract)) catalog
 of RASS sources.
 
 We will use the HEASARC Table Access Protocol (TAP) service to perform the
@@ -1594,7 +1594,7 @@ number of photons arriving at each point.
 Weighted ARF calculation is particularly important for scanning-mode observations such
 as those that comprise the ROSAT All-Sky Survey, as the X-ray sky is
 drifting through the PSPC**C** FoV, see
-[Belloni T., et al. (1994)](https://ui.adsabs.harvard.edu/abs/1994A%26A...283.1037B/abstract)
+[Belloni T., et al. (1994)](https://scixplorer.org/abs/1994A%26A...283.1037B/abstract)
 for a discussion. Using the WMAP in ARF generation is meant to help account for this
 movement across the instrument, but its efficacy has not been well explored.
 
@@ -1975,12 +1975,14 @@ import xspec as xs  # noqa: E402
 # Limits the amount of output from XSPEC that PyXspec will display
 xs.Xset.chatter = 0
 
-# Other xspec settings
+# Other XSPEC settings
 xs.Plot.area = True
 xs.Plot.xAxis = "keV"
 xs.Plot.background = True
 xs.Fit.statMethod = "cstat"
+# Stops XSPEC waiting for yes/no in some circumstances
 xs.Fit.query = "no"
+# Maximum number of iterations for each fit
 xs.Fit.nIterations = 500
 ```
 
@@ -2332,7 +2334,7 @@ temperature of around 0.15 keV (~1.7 million Kelvin).
 
 That is consistent with the range of temperatures considered for M dwarfs stars in a
 recent census of local M dwarfs by
-[Caramazza M. et al. (2023)](https://ui.adsabs.harvard.edu/abs/2023A%26A...676A..14C/abstract).
+[Caramazza M. et al. (2023)](https://scixplorer.org/abs/2023A%26A...676A..14C/abstract).
 
 There may also be another collection of M dwarfs with slightly (but only slightly)
 cooler outer atmospheres, peaking around 0.12 keV (~1.4 million Kelvin):
@@ -2434,7 +2436,7 @@ Author: David Turner, HEASARC Staff Scientist
 
 Author: Mike Corcoran, HEASARC Archive Scientist
 
-Updated On: 2026-12-06
+Updated On: 2026-12-07
 
 +++
 
@@ -2461,14 +2463,14 @@ Support: [HEASARC Helpdesk](https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback?selec
 
 ### References
 
-[Alonso-Floriano F. J., Morales J. C., Caballero J. A., Montes D. et al. (2015)](https://ui.adsabs.harvard.edu/abs/2015A%26A...577A.128A/abstract) - _CARMENES input catalogue of M dwarfs. I. Low-resolution spectroscopy with CAFOS_
+[Alonso-Floriano F. J., Morales J. C., Caballero J. A., Montes D. et al. (2015)](https://scixplorer.org/abs/2015A%26A...577A.128A/abstract) - _CARMENES input catalogue of M dwarfs. I. Low-resolution spectroscopy with CAFOS_
 
-[Boller T., Freyberg M.J., Trümper J. et al. (2016)](https://ui.adsabs.harvard.edu/abs/2016A%26A...588A.103B/abstract) - _Second ROSAT all-sky survey (2RXS) source catalogue_
+[Boller T., Freyberg M.J., Trümper J. et al. (2016)](https://scixplorer.org/abs/2016A%26A...588A.103B/abstract) - _Second ROSAT all-sky survey (2RXS) source catalogue_
 
 [The VizieR service DOI: 10.26093/cds/vizier](https://doi.org/10.26093/cds/vizier)
 
-[Ginsburg, Sipőcz, Brasseur et al. (2019)](https://ui.adsabs.harvard.edu/abs/2019AJ....157...98G/abstract) - _astroquery: An Astronomical Web-querying Package in Python_
+[Ginsburg, Sipőcz, Brasseur et al. (2019)](https://scixplorer.org/abs/2019AJ....157...98G/abstract) - _astroquery: An Astronomical Web-querying Package in Python_
 
-[Belloni T., Hasinger G., Izzo C. (1994)](https://ui.adsabs.harvard.edu/abs/1994A%26A...283.1037B/abstract) - _Procedures for the interactive analysis of point sources from the ROSAT XRT/PSPC all-sky survey_
+[Belloni T., Hasinger G., Izzo C. (1994)](https://scixplorer.org/abs/1994A%26A...283.1037B/abstract) - _Procedures for the interactive analysis of point sources from the ROSAT XRT/PSPC all-sky survey_
 
-[Caramazza M., Stelzer B., Magaudda E., Raetz St., Güdel M., Orlando S., Poppenhäger K. (2023)](https://ui.adsabs.harvard.edu/abs/2023A%26A...676A..14C/abstract) - _Complete X-ray census of M dwarfs in the solar neighborhood. I. GJ 745 AB: Coronal-hole stars in the 10 pc sample_
+[Caramazza M., Stelzer B., Magaudda E., Raetz St., Güdel M., Orlando S., Poppenhäger K. (2023)](https://scixplorer.org/abs/2023A%26A...676A..14C/abstract) - _Complete X-ray census of M dwarfs in the solar neighborhood. I. GJ 745 AB: Coronal-hole stars in the 10 pc sample_
