@@ -309,6 +309,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/cassiopeiaa_evolution_chandra_index.html">X-ray evolution of Cassiopeia A</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/0-python-intro-full-guide.html">Full Guide 0 – Python for this workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/1-data-acquisition-full-guide.html">Full Guide 1 – Identifying and downloading Chandra observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/2-fits-files-and-evolution-gif-full-guide.html">Full Guide 2 – Watching a supernova remnant evolve!</a></li>
 </ul>
 </details></li>
 </ul>
@@ -830,7 +831,7 @@ Note: you may need to restart the kernel to use updated packages.
 </section>
 <hr class="docutils" />
 <section id="downloading-the-nicer-data-files-for-4020180445">
-<h2>1. Downloading the NICER data files for 4020180445<a class="headerlink" href="#downloading-the-nicer-data-files-for-4020180445" title="Link to this heading">#</a></h2>
+<span id="1-downloading-the-nicer-data-files-for-4020180445"></span><h2>1. Downloading the NICER data files for 4020180445<a class="headerlink" href="#downloading-the-nicer-data-files-for-4020180445" title="Link to this heading">#</a></h2>
 <p>We’ve already decided on the NICER observation we’re going to use for this example - as such we don’t need an
 explorative stage where we use the name of our target, and its coordinates, to find an appropriate observation.</p>
 <p>What we do need to know is where the data are stored, and to retrieve a link that we can use to download them - we
@@ -1076,7 +1077,7 @@ Here we specify <code class="docutils literal notranslate"><span class="pre">hos
 </section>
 </section>
 <section id="preparing-the-nicer-observation">
-<h2>2. Preparing the NICER observation<a class="headerlink" href="#preparing-the-nicer-observation" title="Link to this heading">#</a></h2>
+<span id="2-preparing-the-nicer-observation"></span><h2>2. Preparing the NICER observation<a class="headerlink" href="#preparing-the-nicer-observation" title="Link to this heading">#</a></h2>
 <section id="heasoft-and-heasoftpy-versions">
 <h3>HEASoft and HEASoftPy versions<a class="headerlink" href="#heasoft-and-heasoftpy-versions" title="Link to this heading">#</a></h3>
 <div class="admonition warning">
@@ -1197,7 +1198,7 @@ this notebook.</p>
 </section>
 </section>
 <section id="extracting-a-spectrum-from-the-processed-data">
-<h2>3. Extracting a spectrum from the processed data<a class="headerlink" href="#extracting-a-spectrum-from-the-processed-data" title="Link to this heading">#</a></h2>
+<span id="3-extracting-a-spectrum-from-the-processed-data"></span><h2>3. Extracting a spectrum from the processed data<a class="headerlink" href="#extracting-a-spectrum-from-the-processed-data" title="Link to this heading">#</a></h2>
 <p>Now that the raw data are processed into “level 2” products and are ready for scientific use, we will use the
 <code class="docutils literal notranslate"><span class="pre">nicerl3-spect</span></code> pipeline (part of HEASoft, and available for use through HEASoftPy) to extract a spectrum of our source.</p>
 <div class="admonition important">
@@ -1243,7 +1244,7 @@ HEASoftPy; <code class="docutils literal notranslate"><span class="pre">nicerl3-
 </div>
 </section>
 <section id="extracting-a-light-curve-from-the-processed-data">
-<h2>4. Extracting a light curve from the processed data<a class="headerlink" href="#extracting-a-light-curve-from-the-processed-data" title="Link to this heading">#</a></h2>
+<span id="4-extracting-a-light-curve-from-the-processed-data"></span><h2>4. Extracting a light curve from the processed data<a class="headerlink" href="#extracting-a-light-curve-from-the-processed-data" title="Link to this heading">#</a></h2>
 <p>We also might want to see how the intensity of our source changes with time (something that NICER is particularly well suited for).</p>
 <p>As such, we use the <code class="docutils literal notranslate"><span class="pre">nicerl3-lc</span></code> (again only available in HEASoft v6.31 or later) tool to extract a light curve for our source (though this process <strong>does not</strong> extract an accompanying background light curve).</p>
 <div class="cell config_scroll_outputs docutils container">
@@ -1266,7 +1267,7 @@ HEASoftPy; <code class="docutils literal notranslate"><span class="pre">nicerl3-
 </div>
 </section>
 <section id="visualization-and-analysis-of-freshly-generated-data-products">
-<h2>5. Visualization and analysis of freshly-generated data products<a class="headerlink" href="#visualization-and-analysis-of-freshly-generated-data-products" title="Link to this heading">#</a></h2>
+<span id="5-visualization-and-analysis-of-freshly-generated-data-products"></span><h2>5. Visualization and analysis of freshly-generated data products<a class="headerlink" href="#visualization-and-analysis-of-freshly-generated-data-products" title="Link to this heading">#</a></h2>
 <p>Now we can put our recently extracted spectrum and light curve to use!</p>
 <section id="spectral-analysis">
 <h3>Spectral analysis<a class="headerlink" href="#spectral-analysis" title="Link to this heading">#</a></h3>

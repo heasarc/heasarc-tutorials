@@ -309,6 +309,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/cassiopeiaa_evolution_chandra_index.html">X-ray evolution of Cassiopeia A</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/0-python-intro-full-guide.html">Full Guide 0 – Python for this workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/1-data-acquisition-full-guide.html">Full Guide 1 – Identifying and downloading Chandra observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/2-fits-files-and-evolution-gif-full-guide.html">Full Guide 2 – Watching a supernova remnant evolve!</a></li>
 </ul>
 </details></li>
 </ul>
@@ -640,7 +641,7 @@
 </section>
 </section>
 <section id="imports-environments">
-<h2>Imports &amp; Environments<a class="headerlink" href="#imports-environments" title="Link to this heading">#</a></h2>
+<span id="imports--environments"></span><h2>Imports &amp; Environments<a class="headerlink" href="#imports-environments" title="Link to this heading">#</a></h2>
 <p>We need the following Python modules:</p>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
@@ -727,7 +728,7 @@
 </section>
 <hr class="docutils" />
 <section id="finding-the-data">
-<h2>1. Finding the data<a class="headerlink" href="#finding-the-data" title="Link to this heading">#</a></h2>
+<span id="1-finding-the-data"></span><h2>1. Finding the data<a class="headerlink" href="#finding-the-data" title="Link to this heading">#</a></h2>
 <p>To identify the relevant RXTE data, we could use <a class="reference external" href="https://heasarc.gsfc.nasa.gov/xamin/">Xamin</a>, the HEASARC web portal, the Virtual Observatory (VO) python client <code class="docutils literal notranslate"><span class="pre">pyvo</span></code>, or <strong>the Astroquery module</strong> (our choice for this demonstration).</p>
 <section id="using-astroquery-to-find-the-heasarc-table-that-lists-all-of-rxtes-observations">
 <h3>Using Astroquery to find the HEASARC table that lists all of RXTE’s observations<a class="headerlink" href="#using-astroquery-to-find-the-heasarc-table-that-lists-all-of-rxtes-observations" title="Link to this heading">#</a></h3>
@@ -911,7 +912,7 @@ containing all of HEASARC’s data holdings.</p>
 </section>
 </section>
 <section id="acquiring-the-data">
-<h2>2. Acquiring the data<a class="headerlink" href="#acquiring-the-data" title="Link to this heading">#</a></h2>
+<span id="2-acquiring-the-data"></span><h2>2. Acquiring the data<a class="headerlink" href="#acquiring-the-data" title="Link to this heading">#</a></h2>
 <p>We now know where the relevant RXTE-PCA spectra are stored in the HEASARC S3 bucket and will proceed to download
 them for local use.</p>
 <div class="admonition caution">
@@ -1020,7 +1021,7 @@ generated, for instance, the slewing periods before/after the telescope was alig
 </section>
 </section>
 <section id="reading-the-data-into-pyxspec">
-<h2>3. Reading the data into PyXspec<a class="headerlink" href="#reading-the-data-into-pyxspec" title="Link to this heading">#</a></h2>
+<span id="3-reading-the-data-into-pyxspec"></span><h2>3. Reading the data into PyXspec<a class="headerlink" href="#reading-the-data-into-pyxspec" title="Link to this heading">#</a></h2>
 <p>We have acquired the spectra and their supporting files and will perform very basic visualizations and model fitting
 using the Python wrapper to the ubiquitous X-ray spectral fitting code, XSPEC. To learn more advanced uses of
 PyXspec, please refer to the <a class="reference external" href="https://heasarc.gsfc.nasa.gov/docs/software/xspec/python/html/index.html">documentation</a>
@@ -1187,7 +1188,7 @@ process, we will still automatically return to the original working directory.</
 </section>
 </section>
 <section id="exploring-model-fit-results">
-<h2>4. Exploring model fit results<a class="headerlink" href="#exploring-model-fit-results" title="Link to this heading">#</a></h2>
+<span id="4-exploring-model-fit-results"></span><h2>4. Exploring model fit results<a class="headerlink" href="#exploring-model-fit-results" title="Link to this heading">#</a></h2>
 <p>As we have fit models to all these spectra and retrieved the parameter’s values, we should take a look at them!</p>
 <p>Exactly what you do at this point will depend entirely upon your science case and the type of object you’ve been
 analyzing. However, any analysis will benefit from an initial examination of the fitted parameter values (particularly if
@@ -1321,7 +1322,7 @@ strong indication of time varying X-ray emission from Eta Car:</p>
 </section>
 </section>
 <section id="applying-simple-unsupervised-machine-learning-to-the-spectra">
-<h2>5. Applying simple unsupervised machine learning to the spectra<a class="headerlink" href="#applying-simple-unsupervised-machine-learning-to-the-spectra" title="Link to this heading">#</a></h2>
+<span id="5-applying-simple-unsupervised-machine-learning-to-the-spectra"></span><h2>5. Applying simple unsupervised machine learning to the spectra<a class="headerlink" href="#applying-simple-unsupervised-machine-learning-to-the-spectra" title="Link to this heading">#</a></h2>
 <p>From our previous analysis, fitting a simple power-law model to the spectra and plotting the parameters against
 the time of their observation, we can see that some quite interesting spectral changes occur over the course of
 RXTE’s survey visits to Eta Car.</p>

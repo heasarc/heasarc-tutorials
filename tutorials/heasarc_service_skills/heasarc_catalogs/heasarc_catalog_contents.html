@@ -309,6 +309,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/cassiopeiaa_evolution_chandra_index.html">X-ray evolution of Cassiopeia A</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/0-python-intro-full-guide.html">Full Guide 0 – Python for this workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/1-data-acquisition-full-guide.html">Full Guide 1 – Identifying and downloading Chandra observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/2-fits-files-and-evolution-gif-full-guide.html">Full Guide 2 – Watching a supernova remnant evolve!</a></li>
 </ul>
 </details></li>
 </ul>
@@ -689,7 +690,7 @@ Note: you may need to restart the kernel to use updated packages.
 </section>
 <hr class="docutils" />
 <section id="listing-a-heasarc-catalogs-columns">
-<h2>1. Listing a HEASARC catalog’s columns<a class="headerlink" href="#listing-a-heasarc-catalogs-columns" title="Link to this heading">#</a></h2>
+<span id="1-listing-a-heasarc-catalogs-columns"></span><h2>1. Listing a HEASARC catalog’s columns<a class="headerlink" href="#listing-a-heasarc-catalogs-columns" title="Link to this heading">#</a></h2>
 <p>For this demonstration, we’re assuming that you already have a HEASARC-hosted catalog
 in mind; if not, you might find the
 ‘<a class="reference internal" href="finding_relevant_heasarc_catalog.html"><span class="doc">Find specific HEASARC catalogs using Python</span></a>’
@@ -867,7 +868,7 @@ bf_100k_entropy_4_error                                       Uncertainty in Bes
 </div>
 </section>
 <section id="retrieving-the-entire-contents-of-a-heasarc-catalog">
-<h2>2. Retrieving the entire contents of a HEASARC catalog<a class="headerlink" href="#retrieving-the-entire-contents-of-a-heasarc-catalog" title="Link to this heading">#</a></h2>
+<span id="2-retrieving-the-entire-contents-of-a-heasarc-catalog"></span><h2>2. Retrieving the entire contents of a HEASARC catalog<a class="headerlink" href="#retrieving-the-entire-contents-of-a-heasarc-catalog" title="Link to this heading">#</a></h2>
 <p>The simplest use case of a HEASARC catalog is that you want to retrieve the
 entire table.</p>
 <p>We can easily fetch an entire catalog using Astroquery’s HEASARC submodule, but
@@ -961,7 +962,7 @@ required:</p>
 </div>
 </section>
 <section id="retrieving-a-subset-of-a-heasarc-catalog">
-<h2>3. Retrieving a subset of a HEASARC catalog<a class="headerlink" href="#retrieving-a-subset-of-a-heasarc-catalog" title="Link to this heading">#</a></h2>
+<span id="3-retrieving-a-subset-of-a-heasarc-catalog"></span><h2>3. Retrieving a subset of a HEASARC catalog<a class="headerlink" href="#retrieving-a-subset-of-a-heasarc-catalog" title="Link to this heading">#</a></h2>
 <p>If you aren’t interested in the <em>entire</em> catalog, then we can also use Astroquery to
 impose some restrictions on the rows we retrieve, based on the values of certain columns.</p>
 <p>For example, perhaps we’re only interested in galaxy clusters with a <span class="math notranslate nohighlight">\(z&gt;0.4\)</span>. We saw in
@@ -1041,7 +1042,7 @@ higher-redshift, low-central-entropy, galaxy clusters to be returned:</p>
 </div>
 </section>
 <section id="interacting-with-heasarc-catalog-contents">
-<h2>4. Interacting with HEASARC catalog contents<a class="headerlink" href="#interacting-with-heasarc-catalog-contents" title="Link to this heading">#</a></h2>
+<span id="4-interacting-with-heasarc-catalog-contents"></span><h2>4. Interacting with HEASARC catalog contents<a class="headerlink" href="#interacting-with-heasarc-catalog-contents" title="Link to this heading">#</a></h2>
 <p>The returns from our calls to the <code class="docutils literal notranslate"><span class="pre">Heasarc.query_region</span></code> method are Astropy
 <code class="docutils literal notranslate"><span class="pre">Table</span></code> objects:</p>
 <div class="cell config_scroll_outputs docutils container">

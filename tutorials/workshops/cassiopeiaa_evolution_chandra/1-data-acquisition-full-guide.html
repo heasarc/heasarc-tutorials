@@ -75,6 +75,7 @@
     <link rel="icon" href="../../../_static/heasarc_favicon.ico"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Full Guide 2 – Watching a supernova remnant evolve!" href="2-fits-files-and-evolution-gif-full-guide.html" />
     <link rel="prev" title="Full Guide 0 – Python for this workshop" href="0-python-intro-full-guide.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -308,6 +309,7 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="cassiopeiaa_evolution_chandra_index.html">X-ray evolution of Cassiopeia A</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="0-python-intro-full-guide.html">Full Guide 0 – Python for this workshop</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Full Guide 1 – Identifying and downloading Chandra observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2-fits-files-and-evolution-gif-full-guide.html">Full Guide 2 – Watching a supernova remnant evolve!</a></li>
 </ul>
 </details></li>
 </ul>
@@ -541,29 +543,29 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-chandra-observations-of-cas-a">1. Identifying Chandra observations of Cas A</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-the-name-and-position-of-our-target">Setting up the name and position of our target</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-to-search-the-chandra-data-archive">Preparing to search the Chandra data archive</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-search-for-chandra-observations">Running the search for Chandra observations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-the-name-and-position-of-our-target">1.1 Setting up the name and position of our target</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-to-search-the-chandra-data-archive">1.2 Preparing to search the Chandra data archive</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-search-for-chandra-observations">1.3 Running the search for Chandra observations</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deciding-which-chandra-observations-we-want-to-download">2. Deciding which Chandra observations we want to download</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#filtering-out-future-and-proprietary-observations">Filtering out <em>future</em> and <em>proprietary</em> observations</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#specifying-which-of-chandras-instruments-we-want-to-use">Specifying which of Chandra’s instruments we want to use</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#excluding-observations-that-used-a-transmission-grating-spectrometer">Excluding observations that used a transmission grating spectrometer</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dropping-calibration-observations">Dropping calibration observations</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#temporal-distribution-of-chandra-observations">Temporal distribution of Chandra observations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#filtering-out-future-and-proprietary-observations">2.1 Filtering out <em>future</em> and <em>proprietary</em> observations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#specifying-which-of-chandras-instruments-we-want-to-use">2.2 Specifying which of Chandra’s instruments we want to use</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#excluding-observations-that-used-a-transmission-grating-spectrometer">2.3 Excluding observations that used a transmission grating spectrometer</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dropping-calibration-observations">2.4 Dropping calibration observations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#temporal-distribution-of-chandra-observations">2.5 Temporal distribution of Chandra observations</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-upper-and-lower-limits-of-the-histogram">Defining upper and lower limits of the histogram</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-histogram-bins">Setting up histogram bins</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-the-distribution-of-observations">Visualizing the distribution of observations</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reformatting-the-obsid-column-to-be-easier-to-work-with">Reformatting the ObsID column to be easier to work with</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reformatting-the-obsid-column-to-be-easier-to-work-with">2.6 Reformatting the ObsID column to be easier to work with</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#downloading-the-data">3. Downloading the data!</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#determining-where-the-observation-data-are-stored">Determining where the observation data are stored</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-easiest-way-to-download-chandra-data">The <strong>easiest</strong> way to download Chandra data</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#downloading-only-images-to-save-time-and-storage">Downloading <strong>only images</strong> to save time and storage</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#determining-where-the-observation-data-are-stored">3.1 Determining where the observation data are stored</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-easiest-way-to-download-chandra-data">3.2 The <strong>easiest</strong> way to download Chandra data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#downloading-only-images-to-save-time-and-storage">3.3 Downloading <strong>only images</strong> to save time and storage</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-full-file-names">Identifying the full file names</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fetching-the-files">Fetching the files</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#organizing-the-downloaded-files">Organizing the downloaded files</a></li>
@@ -572,7 +574,7 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-for-the-next-notebook">4. Preparing for the next notebook</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-the-modified-selected-observation-table">Saving the modified selected observation table</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-the-modified-selected-observation-table">4.1 Saving the modified selected observation table</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this notebook</a><ul class="nav section-nav flex-column">
@@ -593,7 +595,7 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="full-guide-1-identifying-and-downloading-chandra-observations">
-<h1>Full Guide 1 – Identifying and downloading Chandra observations<a class="headerlink" href="#full-guide-1-identifying-and-downloading-chandra-observations" title="Link to this heading">#</a></h1>
+<span id="full-guide-1--identifying-and-downloading-chandra-observations"></span><h1>Full Guide 1 – Identifying and downloading Chandra observations<a class="headerlink" href="#full-guide-1-identifying-and-downloading-chandra-observations" title="Link to this heading">#</a></h1>
 <section id="learning-goals">
 <h2>Learning Goals<a class="headerlink" href="#learning-goals" title="Link to this heading">#</a></h2>
 <p>By the end of this tutorial, you will be able to:</p>
@@ -691,11 +693,11 @@ from a <em>specific</em> high-energy mission observation table.</p>
 </section>
 <hr class="docutils" />
 <section id="identifying-chandra-observations-of-cas-a">
-<h2>1. Identifying Chandra observations of Cas A<a class="headerlink" href="#identifying-chandra-observations-of-cas-a" title="Link to this heading">#</a></h2>
+<span id="1-identifying-chandra-observations-of-cas-a"></span><h2>1. Identifying Chandra observations of Cas A<a class="headerlink" href="#identifying-chandra-observations-of-cas-a" title="Link to this heading">#</a></h2>
 <p>Our first task is to determine which of Chandra’s very large archive of observations are relevant to our target - this essentially involves searching a summary of all the Chandra observations ever taken for those that were aimed near to or at the target.</p>
 <p>To access and download the Chandra data relevant to the Cas A supernova remnant (SNR) we are going to make use of <a class="reference external" href="https://astroquery.readthedocs.io/en/latest/"><code class="docutils literal notranslate"><span class="pre">astroquery</span></code></a> - this is a popular (in observational astrophysics circles at least) Python module that provides interfaces to a good fraction of the many astronomical data archives that are publicly accessible.</p>
 <section id="setting-up-the-name-and-position-of-our-target">
-<h3>Setting up the name and position of our target<a class="headerlink" href="#setting-up-the-name-and-position-of-our-target" title="Link to this heading">#</a></h3>
+<span id="11-setting-up-the-name-and-position-of-our-target"></span><h3>1.1 Setting up the name and position of our target<a class="headerlink" href="#setting-up-the-name-and-position-of-our-target" title="Link to this heading">#</a></h3>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The name of the source of interest (variable name in ALL CAPS to</span>
@@ -758,7 +760,7 @@ exactly what coordinate has been returned.</p>
 </div>
 </section>
 <section id="preparing-to-search-the-chandra-data-archive">
-<h3>Preparing to search the Chandra data archive<a class="headerlink" href="#preparing-to-search-the-chandra-data-archive" title="Link to this heading">#</a></h3>
+<span id="12-preparing-to-search-the-chandra-data-archive"></span><h3>1.2 Preparing to search the Chandra data archive<a class="headerlink" href="#preparing-to-search-the-chandra-data-archive" title="Link to this heading">#</a></h3>
 <p>Now that we have retrieved Cas A’s coordinates, we can search for Chandra observations!</p>
 <p>For this data discovery part, we’ll use <code class="docutils literal notranslate"><span class="pre">astroquery</span></code>, the Python module we mentioned in the introduction to this section. As the main data archive for high-energy astrophysics observations, HEASARC maintains an <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> submodule (<code class="docutils literal notranslate"><span class="pre">astroquery.heasarc</span></code>) that provides an easy Python interface to our data and catalog holdings.</p>
 <p>Before we get to the data, we need to use a <strong>catalog</strong> – specifically one of HEASARC’s ‘master’ (or observation summary) catalogs. Each master catalog corresponds to a different high-energy mission, and are used to record the basic properties (observation ID, target coordinate, target name, exposure time, etc.) of every observation made by that mission. These observation summary catalogs are a very small subset of our catalog holdings, as we archive many catalogs containing the scientific outputs of different research projects.</p>
@@ -811,7 +813,7 @@ exactly what coordinate has been returned.</p>
 </div>
 </section>
 <section id="running-the-search-for-chandra-observations">
-<h3>Running the search for Chandra observations<a class="headerlink" href="#running-the-search-for-chandra-observations" title="Link to this heading">#</a></h3>
+<span id="13-running-the-search-for-chandra-observations"></span><h3>1.3 Running the search for Chandra observations<a class="headerlink" href="#running-the-search-for-chandra-observations" title="Link to this heading">#</a></h3>
 <p>Finally, we are ready to run the search! We use the <code class="docutils literal notranslate"><span class="pre">query_region</span></code> function of the <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> package’s HEASARC submodule, passing it Cas A’s coordinates (<code class="docutils literal notranslate"><span class="pre">SRC_POSITION</span></code>), the name of the catalog to search (<code class="docutils literal notranslate"><span class="pre">obs_catalog_name</span></code>, set to the name of the Chandra master catalog), and the matching radius (<code class="docutils literal notranslate"><span class="pre">match_radius</span></code>). We also pass <code class="docutils literal notranslate"><span class="pre">columns='*'</span></code>, which tells the function to include every column in the table in the return, rather than a standard subset of columns (defined separately for each HEASARC-hosted catalog):</p>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
@@ -832,30 +834,30 @@ exactly what coordinate has been returned.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html"><div><i>Table length=371</i>
-<table id="table139507449245392" class="table-striped table-bordered table-condensed">
+<div class="output text_html"><div><i>Table length=372</i>
+<table id="table134043524628016" class="table-striped table-bordered table-condensed">
 <thead><tr><th>__row</th><th>obsid</th><th>status</th><th>name</th><th>ra</th><th>dec</th><th>lii</th><th>bii</th><th>time</th><th>detector</th><th>grating</th><th>exposure</th><th>type</th><th>pi</th><th>cycle</th><th>proposal</th><th>public_date</th><th>sequence_number</th><th>data_mode</th><th>category</th><th>class</th><th>__x_ra_dec</th><th>__y_ra_dec</th><th>__z_ra_dec</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th>deg</th><th>deg</th><th>deg</th><th>deg</th><th>d</th><th></th><th></th><th>s</th><th></th><th></th><th></th><th></th><th>d</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead>
 <thead><tr><th>object</th><th>int32</th><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>object</th><th>object</th><th>float64</th><th>object</th><th>object</th><th>int16</th><th>object</th><th>int32</th><th>int32</th><th>object</th><th>object</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>27358</td><td>1038</td><td>archived</td><td>Cas A</td><td>350.86604</td><td>58.81169</td><td>111.74147</td><td>-2.13546</td><td>52171.2068981481</td><td>HRC-S</td><td>NONE</td><td>50400</td><td>GTO</td><td>Murray</td><td>2</td><td>02500086</td><td>52545</td><td>500104</td><td>S_TIMING</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0822056080074039</td><td>0.511286053518394</td><td>0.855469934883581</td></tr>
-<tr><td>27359</td><td>1857</td><td>archived</td><td>CAS A</td><td>350.86606</td><td>58.81169</td><td>111.74148</td><td>-2.13546</td><td>51821.9463888889</td><td>HRC-S</td><td>NONE</td><td>48880</td><td>GTO</td><td>Murray</td><td>1</td><td>01500136</td><td>52214</td><td>500124</td><td>SIMGLLD1</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.082205429534898</td><td>0.511286082213534</td><td>0.855469934883581</td></tr>
-<tr><td>27360</td><td>26655</td><td>archived</td><td>CXOU J232327.8+584842</td><td>350.86667</td><td>58.81178</td><td>111.74181</td><td>-2.13548</td><td>59943.1372106482</td><td>ACIS-S</td><td>NONE</td><td>30100</td><td>GO</td><td>Posselt</td><td>24</td><td>24500364</td><td>60141</td><td>503415</td><td>TE_00AD6</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821997728188163</td><td>0.511285630652487</td><td>0.855470748323298</td></tr>
-<tr><td>27361</td><td>27099</td><td>archived</td><td>CXOU J232327.8+584842</td><td>350.86667</td><td>58.81178</td><td>111.74181</td><td>-2.13548</td><td>59946.4267939815</td><td>ACIS-S</td><td>NONE</td><td>39100</td><td>GO</td><td>Posselt</td><td>24</td><td>24500364</td><td>60141</td><td>503415</td><td>TE_00AD6</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821997728188163</td><td>0.511285630652487</td><td>0.855470748323298</td></tr>
-<tr><td>27362</td><td>27100</td><td>archived</td><td>CXOU J232327.8+584842</td><td>350.86667</td><td>58.81178</td><td>111.74181</td><td>-2.13548</td><td>59959.8246180556</td><td>ACIS-S</td><td>NONE</td><td>28400</td><td>GO</td><td>Posselt</td><td>24</td><td>24500364</td><td>60141</td><td>503415</td><td>TE_00AD6</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821997728188163</td><td>0.511285630652487</td><td>0.855470748323298</td></tr>
-<tr><td>27363</td><td>23040</td><td>archived</td><td>Cassiopeia A</td><td>350.85000</td><td>58.81181</td><td>111.73368</td><td>-2.13258</td><td>58973.567337963</td><td>ACIS-S</td><td>HETG</td><td>25240</td><td>GTO</td><td>Canizares</td><td>20</td><td>20501019</td><td>59354</td><td>503145</td><td>TE_0088E</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0823484548155734</td><td>0.511261251061989</td><td>0.855471019469402</td></tr>
-<tr><td>27364</td><td>21691</td><td>archived</td><td>Cassiopeia A</td><td>350.85000</td><td>58.81181</td><td>111.73368</td><td>-2.13258</td><td>58976.3580092593</td><td>ACIS-S</td><td>HETG</td><td>22940</td><td>GTO</td><td>Canizares</td><td>20</td><td>20501019</td><td>59354</td><td>503145</td><td>TE_0088E</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0823484548155734</td><td>0.511261251061989</td><td>0.855471019469402</td></tr>
-<tr><td>27365</td><td>23241</td><td>archived</td><td>Cassiopeia A</td><td>350.85000</td><td>58.81181</td><td>111.73368</td><td>-2.13258</td><td>58976.9666666667</td><td>ACIS-S</td><td>HETG</td><td>23670</td><td>GTO</td><td>Canizares</td><td>20</td><td>20501019</td><td>59354</td><td>503145</td><td>TE_0088E</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0823484548155734</td><td>0.511261251061989</td><td>0.855471019469402</td></tr>
-<tr><td>27366</td><td>23245</td><td>archived</td><td>Cassiopeia A</td><td>350.85000</td><td>58.81181</td><td>111.73368</td><td>-2.13258</td><td>58974.3696875</td><td>ACIS-S</td><td>HETG</td><td>21700</td><td>GTO</td><td>Canizares</td><td>20</td><td>20501019</td><td>59354</td><td>503145</td><td>TE_0088E</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0823484548155734</td><td>0.511261251061989</td><td>0.855471019469402</td></tr>
+<tr><td>27540</td><td>1038</td><td>archived</td><td>Cas A</td><td>350.86604</td><td>58.81169</td><td>111.74147</td><td>-2.13546</td><td>52171.2068981481</td><td>HRC-S</td><td>NONE</td><td>50400</td><td>GTO</td><td>Murray</td><td>2</td><td>02500086</td><td>52545</td><td>500104</td><td>S_TIMING</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0822056080074039</td><td>0.511286053518394</td><td>0.855469934883581</td></tr>
+<tr><td>27541</td><td>1857</td><td>archived</td><td>CAS A</td><td>350.86606</td><td>58.81169</td><td>111.74148</td><td>-2.13546</td><td>51821.9463888889</td><td>HRC-S</td><td>NONE</td><td>48880</td><td>GTO</td><td>Murray</td><td>1</td><td>01500136</td><td>52214</td><td>500124</td><td>SIMGLLD1</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.082205429534898</td><td>0.511286082213534</td><td>0.855469934883581</td></tr>
+<tr><td>27542</td><td>26655</td><td>archived</td><td>CXOU J232327.8+584842</td><td>350.86667</td><td>58.81178</td><td>111.74181</td><td>-2.13548</td><td>59943.1372106482</td><td>ACIS-S</td><td>NONE</td><td>30100</td><td>GO</td><td>Posselt</td><td>24</td><td>24500364</td><td>60141</td><td>503415</td><td>TE_00AD6</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821997728188163</td><td>0.511285630652487</td><td>0.855470748323298</td></tr>
+<tr><td>27543</td><td>27099</td><td>archived</td><td>CXOU J232327.8+584842</td><td>350.86667</td><td>58.81178</td><td>111.74181</td><td>-2.13548</td><td>59946.4267939815</td><td>ACIS-S</td><td>NONE</td><td>39100</td><td>GO</td><td>Posselt</td><td>24</td><td>24500364</td><td>60141</td><td>503415</td><td>TE_00AD6</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821997728188163</td><td>0.511285630652487</td><td>0.855470748323298</td></tr>
+<tr><td>27544</td><td>27100</td><td>archived</td><td>CXOU J232327.8+584842</td><td>350.86667</td><td>58.81178</td><td>111.74181</td><td>-2.13548</td><td>59959.8246180556</td><td>ACIS-S</td><td>NONE</td><td>28400</td><td>GO</td><td>Posselt</td><td>24</td><td>24500364</td><td>60141</td><td>503415</td><td>TE_00AD6</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821997728188163</td><td>0.511285630652487</td><td>0.855470748323298</td></tr>
+<tr><td>27545</td><td>23040</td><td>archived</td><td>Cassiopeia A</td><td>350.85000</td><td>58.81181</td><td>111.73368</td><td>-2.13258</td><td>58973.567337963</td><td>ACIS-S</td><td>HETG</td><td>25240</td><td>GTO</td><td>Canizares</td><td>20</td><td>20501019</td><td>59354</td><td>503145</td><td>TE_0088E</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0823484548155734</td><td>0.511261251061989</td><td>0.855471019469402</td></tr>
+<tr><td>27546</td><td>21691</td><td>archived</td><td>Cassiopeia A</td><td>350.85000</td><td>58.81181</td><td>111.73368</td><td>-2.13258</td><td>58976.3580092593</td><td>ACIS-S</td><td>HETG</td><td>22940</td><td>GTO</td><td>Canizares</td><td>20</td><td>20501019</td><td>59354</td><td>503145</td><td>TE_0088E</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0823484548155734</td><td>0.511261251061989</td><td>0.855471019469402</td></tr>
+<tr><td>27547</td><td>23241</td><td>archived</td><td>Cassiopeia A</td><td>350.85000</td><td>58.81181</td><td>111.73368</td><td>-2.13258</td><td>58976.9666666667</td><td>ACIS-S</td><td>HETG</td><td>23670</td><td>GTO</td><td>Canizares</td><td>20</td><td>20501019</td><td>59354</td><td>503145</td><td>TE_0088E</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0823484548155734</td><td>0.511261251061989</td><td>0.855471019469402</td></tr>
+<tr><td>27548</td><td>23245</td><td>archived</td><td>Cassiopeia A</td><td>350.85000</td><td>58.81181</td><td>111.73368</td><td>-2.13258</td><td>58974.3696875</td><td>ACIS-S</td><td>HETG</td><td>21700</td><td>GTO</td><td>Canizares</td><td>20</td><td>20501019</td><td>59354</td><td>503145</td><td>TE_0088E</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0823484548155734</td><td>0.511261251061989</td><td>0.855471019469402</td></tr>
 <tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
-<tr><td>27721</td><td>31576</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>--</td><td>ACIS-S</td><td>NONE</td><td>30000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00DB0</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
-<tr><td>27722</td><td>31577</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>--</td><td>ACIS-S</td><td>NONE</td><td>30000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00DB0</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
-<tr><td>27723</td><td>31578</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>--</td><td>ACIS-S</td><td>NONE</td><td>30000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00DB0</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
-<tr><td>27724</td><td>31579</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>61346.0</td><td>ACIS-S</td><td>NONE</td><td>30000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00DB0</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
-<tr><td>27725</td><td>31580</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>--</td><td>ACIS-S</td><td>NONE</td><td>30000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00DB0</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
-<tr><td>27726</td><td>31581</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>--</td><td>ACIS-S</td><td>NONE</td><td>30000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00DB0</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
-<tr><td>27727</td><td>31582</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>--</td><td>ACIS-S</td><td>NONE</td><td>30000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00DB0</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
-<tr><td>27728</td><td>31583</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>--</td><td>ACIS-S</td><td>NONE</td><td>30000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00DB0</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
-<tr><td>27729</td><td>31124</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>--</td><td>ACIS-S</td><td>NONE</td><td>40000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00DB0</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
+<tr><td>27904</td><td>31577</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>61423.0</td><td>ACIS-S</td><td>NONE</td><td>31000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00972</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
+<tr><td>27905</td><td>31578</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>61402.0</td><td>ACIS-S</td><td>NONE</td><td>30000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00972</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
+<tr><td>27906</td><td>31579</td><td>archived</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>61352.3396296296</td><td>ACIS-S</td><td>NONE</td><td>28100</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>61353</td><td>503602</td><td>TE_00972</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
+<tr><td>27907</td><td>31580</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>61619.0</td><td>ACIS-S</td><td>NONE</td><td>30000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00972</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
+<tr><td>27908</td><td>31581</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>61402.0</td><td>ACIS-S</td><td>NONE</td><td>30000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00972</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
+<tr><td>27909</td><td>31582</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>61479.0</td><td>ACIS-S</td><td>NONE</td><td>30000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00972</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
+<tr><td>27910</td><td>31583</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>61465.0</td><td>ACIS-S</td><td>NONE</td><td>30000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00972</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
+<tr><td>27911</td><td>33642</td><td>scheduled</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>61385.6228935185</td><td>ACIS-S</td><td>NONE</td><td>23200</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00972</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
+<tr><td>27912</td><td>31124</td><td>unobserved</td><td>Cassiopeia A</td><td>350.86749</td><td>58.82030</td><td>111.74505</td><td>-2.12759</td><td>61500.0</td><td>ACIS-S</td><td>NONE</td><td>40000</td><td>GO</td><td>Patnaude</td><td>27</td><td>27500044</td><td>--</td><td>503602</td><td>TE_00972</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821722639388175</td><td>0.511161203639191</td><td>0.855547744391453</td></tr>
 </table></div></div></div>
 </div>
 <p>Though we can see the length of the table in the top left corner, we can also use a quick print statement to show how many entries the table has (found by using the built-in Python function <code class="docutils literal notranslate"><span class="pre">len(...)</span></code>, which returns the length of Python object, if applicable), and how many columns the table has (again using <code class="docutils literal notranslate"><span class="pre">len(...)</span></code>, but applied to the <code class="docutils literal notranslate"><span class="pre">.columns</span></code> attribute of the <code class="docutils literal notranslate"><span class="pre">search_result</span></code> table).</p>
@@ -870,7 +872,7 @@ exactly what coordinate has been returned.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>371 Chandra observations have been selected, and the results table has 24 columns.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>372 Chandra observations have been selected, and the results table has 24 columns.
 </pre></div>
 </div>
 </div>
@@ -884,9 +886,9 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </section>
 </section>
 <section id="deciding-which-chandra-observations-we-want-to-download">
-<h2>2. Deciding which Chandra observations we want to download<a class="headerlink" href="#deciding-which-chandra-observations-we-want-to-download" title="Link to this heading">#</a></h2>
+<span id="2-deciding-which-chandra-observations-we-want-to-download"></span><h2>2. Deciding which Chandra observations we want to download<a class="headerlink" href="#deciding-which-chandra-observations-we-want-to-download" title="Link to this heading">#</a></h2>
 <section id="filtering-out-future-and-proprietary-observations">
-<h3>Filtering out <em>future</em> and <em>proprietary</em> observations<a class="headerlink" href="#filtering-out-future-and-proprietary-observations" title="Link to this heading">#</a></h3>
+<span id="21-filtering-out-future-and-proprietary-observations"></span><h3>2.1 Filtering out <em>future</em> and <em>proprietary</em> observations<a class="headerlink" href="#filtering-out-future-and-proprietary-observations" title="Link to this heading">#</a></h3>
 <p>Chandra is an <strong>active mission</strong> – meaning that it is still operating and people are still proposing observation targets. This is relevant for two reasons:</p>
 <ol class="arabic simple">
 <li><p>The observation summary table (master catalog) for Chandra doesn’t <em>just</em> contain entries for observations that have already been made. It also contains an entry for each <strong>scheduled</strong> (but not yet completed) observation. So, if Chandra is planning on observing Cas A in the future (which is <strong>true</strong> at the time of writing, 16th August 2026), we have likely included those scheduled observations in our search results.</p></li>
@@ -906,7 +908,7 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>317 Chandra observations remain after excluding not-yet-taken and proprietary data.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>318 Chandra observations remain after excluding not-yet-taken and proprietary data.
 </pre></div>
 </div>
 </div>
@@ -922,7 +924,7 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html">&lt;MaskedColumn name=&apos;status&apos; dtype=&apos;object&apos; description=&apos;Status of Observation&apos; length=371&gt;
+<div class="output text_html">&lt;MaskedColumn name=&apos;status&apos; dtype=&apos;object&apos; description=&apos;Status of Observation&apos; length=372&gt;
 <table>
 <tr><td>archived</td></tr>
 <tr><td>archived</td></tr>
@@ -941,12 +943,12 @@ scripts - there you would have to use the <code class="docutils literal notransl
 <tr><td>unobserved</td></tr>
 <tr><td>unobserved</td></tr>
 <tr><td>unobserved</td></tr>
+<tr><td>archived</td></tr>
 <tr><td>unobserved</td></tr>
 <tr><td>unobserved</td></tr>
 <tr><td>unobserved</td></tr>
 <tr><td>unobserved</td></tr>
-<tr><td>unobserved</td></tr>
-<tr><td>unobserved</td></tr>
+<tr><td>scheduled</td></tr>
 <tr><td>unobserved</td></tr>
 </table></div></div>
 </div>
@@ -1007,8 +1009,8 @@ scripts - there you would have to use the <code class="docutils literal notransl
                    False, False, False, False, False, False, False, False,
                    False, False, False, False, False, False, False, False,
                    False, False, False, False, False, False, False, False,
-                   False, False, False, False, False, False, False, False,
-                   False, False, False],
+                   False, False, False, False, False,  True, False, False,
+                   False, False, False, False],
              mask=False,
        fill_value=True)
 </pre></div>
@@ -1018,7 +1020,7 @@ scripts - there you would have to use the <code class="docutils literal notransl
 <p>That boolean array can then itself be used to <strong>index</strong> the <code class="docutils literal notranslate"><span class="pre">astropy</span></code> <code class="docutils literal notranslate"><span class="pre">Table</span></code> - meaning that a new table, with only those rows that have a <code class="docutils literal notranslate"><span class="pre">True</span></code> entry in the array above, is created and returned. This returned Table is a subset of the original, and has been filtered to exclude any observation that does not have “archived” status.</p>
 </section>
 <section id="specifying-which-of-chandras-instruments-we-want-to-use">
-<h3>Specifying which of Chandra’s instruments we want to use<a class="headerlink" href="#specifying-which-of-chandras-instruments-we-want-to-use" title="Link to this heading">#</a></h3>
+<span id="22-specifying-which-of-chandras-instruments-we-want-to-use"></span><h3>2.2 Specifying which of Chandra’s instruments we want to use<a class="headerlink" href="#specifying-which-of-chandras-instruments-we-want-to-use" title="Link to this heading">#</a></h3>
 <p>We are going to restrict ourselves to using <em>one</em> of Chandra’s instruments - <strong>ACIS</strong>. This will make it easier for us to create our movie of Cas A’s evolution, later in the workshop, as the other instrument (<strong>HRC</strong>) has significantly different spatial resolution and sensitivity characteristics.</p>
 <p>The ACIS instrument consists of several separate charge-coupled-device (CCD) chips (the same technology used in most digital cameras), and can be run in a variety of different configurations, with different combinations of chips enabled and disabled to match the needs of the observer. There are two broad groupings, labelled ACIS-<strong>S</strong> and ACIS-<strong>I</strong> respectively - these labels are what appear in the <em>detector</em> column of the Chandra master catalog, and thus in our results table.</p>
 <p>A single Chandra observation will only ever make use of a single instrument (ACIS <em>or</em> HRC), as they have to be moved into the focal plane of the single X-ray telescope that Chandra possesses - this is in contrast to some other high-energy missions with multiple instruments, such as XMM-Newton, which has three separate sets of X-ray telescope optics, and generally observes with all of its instruments simultaneously.</p>
@@ -1135,14 +1137,14 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>276 Chandra observations remain after selecting data taken with the ACIS instrument.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>277 Chandra observations remain after selecting data taken with the ACIS instrument.
 </pre></div>
 </div>
 </div>
 </div>
 </section>
 <section id="excluding-observations-that-used-a-transmission-grating-spectrometer">
-<h3>Excluding observations that used a transmission grating spectrometer<a class="headerlink" href="#excluding-observations-that-used-a-transmission-grating-spectrometer" title="Link to this heading">#</a></h3>
+<span id="23-excluding-observations-that-used-a-transmission-grating-spectrometer"></span><h3>2.3 Excluding observations that used a transmission grating spectrometer<a class="headerlink" href="#excluding-observations-that-used-a-transmission-grating-spectrometer" title="Link to this heading">#</a></h3>
 <p>In addition to the <strong>ACIS</strong> and <strong>HRC</strong> instruments, Chandra can also place ‘transmission gratings’ (a type of diffraction grating) between the incoming photons and the currently selected instrument - this enables high resolution X-ray <em>spectroscopy</em> of a target using Chandra. However, the images produced by such observations are not well suited to our current task, so we want to exclude them.</p>
 <p>Thankfully, that is very easy! The grating used for a particular observation is stored in the <em>grating</em> column, with a string value of “NONE” meaning that no grating was deployed:</p>
 <div class="cell config_scroll_outputs docutils container">
@@ -1156,14 +1158,14 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>269 Chandra observations remain after excluding data taken with a grating deployed.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>270 Chandra observations remain after excluding data taken with a grating deployed.
 </pre></div>
 </div>
 </div>
 </div>
 </section>
 <section id="dropping-calibration-observations">
-<h3>Dropping calibration observations<a class="headerlink" href="#dropping-calibration-observations" title="Link to this heading">#</a></h3>
+<span id="24-dropping-calibration-observations"></span><h3>2.4 Dropping calibration observations<a class="headerlink" href="#dropping-calibration-observations" title="Link to this heading">#</a></h3>
 <p>Finally, we’re going to select only those Chandra observations that were intended for <strong>science</strong>, as opposed to any observations scheduled by the Chandra control team to take data used to calibrate the telescope and detectors.</p>
 <p>You shouldn’t necessarily take our exclusion of calibration observations as a statement that they <strong>can’t</strong> be utilized for scientific purposes - however, doing so requires more care and careful analysis than using observations intended for science, and we don’t want to get into that in an introductory workshop!</p>
 <div class="cell config_scroll_outputs docutils container">
@@ -1176,7 +1178,7 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>35 Chandra observations remain after excluding calibration data.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>36 Chandra observations remain after excluding calibration data.
 </pre></div>
 </div>
 </div>
@@ -1194,7 +1196,7 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 </section>
 <section id="temporal-distribution-of-chandra-observations">
-<h3>Temporal distribution of Chandra observations<a class="headerlink" href="#temporal-distribution-of-chandra-observations" title="Link to this heading">#</a></h3>
+<span id="25-temporal-distribution-of-chandra-observations"></span><h3>2.5 Temporal distribution of Chandra observations<a class="headerlink" href="#temporal-distribution-of-chandra-observations" title="Link to this heading">#</a></h3>
 <p>Our ultimate goal is to see how the supernova remnant changes with time, so we want to select images that span a reasonable time. Note that these times are given in <a class="reference external" href="https://scienceworld.wolfram.com/astronomy/ModifiedJulianDate.html">Modified Julian Dates (MJDs)</a>, which are essentially dates that start from November 17, 1858. For our general purposes, units of MJD are equivalent to days, so these data span from MJD = 51410 to 61217, roughly, which is ~27 years. Cas A is a popular and frequently observed source, so this spans the entire lifetime of the Chandra mission (from 1999 to 2026).</p>
 <p>So that we can get an idea of how our observations are distributed through the years of Chandra’s operation, we will construct a histogram that bins the observation dates into year-long chunks.</p>
 <section id="defining-upper-and-lower-limits-of-the-histogram">
@@ -1223,7 +1225,7 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(61307.830992400566)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(61380.99161294406)
 </pre></div>
 </div>
 </div>
@@ -1269,6 +1271,7 @@ scripts - there you would have to use the <code class="docutils literal notransl
 <span class="n">plt</span><span class="o">.</span><span class="n">minorticks_on</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">which</span><span class="o">=</span><span class="s2">"both"</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">"in"</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
+<span class="c1"># Pulling out the main current axis</span>
 <span class="n">main_ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span>
@@ -1314,7 +1317,7 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/0c80f7cf1a46b52e89a303d1473c460c3e610379e47aeeb700213b77c8afebcc.png" src="../../../_images/0c80f7cf1a46b52e89a303d1473c460c3e610379e47aeeb700213b77c8afebcc.png" />
+<img alt="../../../_images/29401956035f0e3fc3cb84ff94306966e6cf68021723720e84a0fa02b5287591.png" src="../../../_images/29401956035f0e3fc3cb84ff94306966e6cf68021723720e84a0fa02b5287591.png" />
 </div>
 </div>
 <div class="seealso admonition">
@@ -1324,7 +1327,7 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </section>
 </section>
 <section id="reformatting-the-obsid-column-to-be-easier-to-work-with">
-<h3>Reformatting the ObsID column to be easier to work with<a class="headerlink" href="#reformatting-the-obsid-column-to-be-easier-to-work-with" title="Link to this heading">#</a></h3>
+<span id="26-reformatting-the-obsid-column-to-be-easier-to-work-with"></span><h3>2.6 Reformatting the ObsID column to be easier to work with<a class="headerlink" href="#reformatting-the-obsid-column-to-be-easier-to-work-with" title="Link to this heading">#</a></h3>
 <p>Finally, before we move on to downloading the observation data, we make a small quality-of-life change to the ObsID column of our <code class="docutils literal notranslate"><span class="pre">selected_obs</span></code> table. Specifically, we make sure that the integer ObsID column is converted to a string datatype, and that each ObsID is <em>exactly</em> 5 characters long by adding “0” characters to the front of the string.</p>
 <p>So an ObsID of <code class="docutils literal notranslate"><span class="pre">104</span></code> becomes <code class="docutils literal notranslate"><span class="pre">00104</span></code>, for instance.</p>
 <p>Chandra ObsIDs are often presented in both formats (with and without the prepended zeros), but it is often quite convenient to <em>know</em> that the ObsID is going to be exactly five characters.</p>
@@ -1339,24 +1342,24 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table139507531723552" class="table-striped table-bordered table-condensed">
+<table id="table134043523470576" class="table-striped table-bordered table-condensed">
 <thead><tr><th>__row</th><th>obsid</th><th>status</th><th>name</th><th>ra</th><th>dec</th><th>lii</th><th>bii</th><th>time</th><th>detector</th><th>grating</th><th>exposure</th><th>type</th><th>pi</th><th>cycle</th><th>proposal</th><th>public_date</th><th>sequence_number</th><th>data_mode</th><th>category</th><th>class</th><th>__x_ra_dec</th><th>__y_ra_dec</th><th>__z_ra_dec</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th>deg</th><th>deg</th><th>deg</th><th>deg</th><th>d</th><th></th><th></th><th>s</th><th></th><th></th><th></th><th></th><th>d</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead>
 <thead><tr><th>object</th><th>str5</th><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>object</th><th>object</th><th>float64</th><th>object</th><th>object</th><th>int16</th><th>object</th><th>int32</th><th>int32</th><th>object</th><th>object</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
-<tr><td>27360</td><td>26655</td><td>archived</td><td>CXOU J232327.8+584842</td><td>350.86667</td><td>58.81178</td><td>111.74181</td><td>-2.13548</td><td>59943.1372106482</td><td>ACIS-S</td><td>NONE</td><td>30100</td><td>GO</td><td>Posselt</td><td>24</td><td>24500364</td><td>60141</td><td>503415</td><td>TE_00AD6</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821997728188163</td><td>0.511285630652487</td><td>0.855470748323298</td></tr>
-<tr><td>27361</td><td>27099</td><td>archived</td><td>CXOU J232327.8+584842</td><td>350.86667</td><td>58.81178</td><td>111.74181</td><td>-2.13548</td><td>59946.4267939815</td><td>ACIS-S</td><td>NONE</td><td>39100</td><td>GO</td><td>Posselt</td><td>24</td><td>24500364</td><td>60141</td><td>503415</td><td>TE_00AD6</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821997728188163</td><td>0.511285630652487</td><td>0.855470748323298</td></tr>
-<tr><td>27362</td><td>27100</td><td>archived</td><td>CXOU J232327.8+584842</td><td>350.86667</td><td>58.81178</td><td>111.74181</td><td>-2.13548</td><td>59959.8246180556</td><td>ACIS-S</td><td>NONE</td><td>28400</td><td>GO</td><td>Posselt</td><td>24</td><td>24500364</td><td>60141</td><td>503415</td><td>TE_00AD6</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821997728188163</td><td>0.511285630652487</td><td>0.855470748323298</td></tr>
-<tr><td>27367</td><td>06690</td><td>archived</td><td>CAS A CCO</td><td>350.86625</td><td>58.81181</td><td>111.74162</td><td>-2.13538</td><td>54027.3460763889</td><td>ACIS-S</td><td>NONE</td><td>70180</td><td>GO</td><td>Pavlov</td><td>7</td><td>07500535</td><td>54396</td><td>500641</td><td>TE_00746</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.082203449632799</td><td>0.511284585838895</td><td>0.855471019469402</td></tr>
-<tr><td>27376</td><td>13783</td><td>archived</td><td>Cas A CCO</td><td>350.86625</td><td>58.81183</td><td>111.74162</td><td>-2.13536</td><td>56052.8659490741</td><td>ACIS-S</td><td>NONE</td><td>72060</td><td>GO</td><td>Pavlov</td><td>13</td><td>13500605</td><td>56419</td><td>501615</td><td>TE_00ADC</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0822034022306319</td><td>0.511284291009451</td><td>0.85547120023334</td></tr>
+<tr><td>27542</td><td>26655</td><td>archived</td><td>CXOU J232327.8+584842</td><td>350.86667</td><td>58.81178</td><td>111.74181</td><td>-2.13548</td><td>59943.1372106482</td><td>ACIS-S</td><td>NONE</td><td>30100</td><td>GO</td><td>Posselt</td><td>24</td><td>24500364</td><td>60141</td><td>503415</td><td>TE_00AD6</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821997728188163</td><td>0.511285630652487</td><td>0.855470748323298</td></tr>
+<tr><td>27543</td><td>27099</td><td>archived</td><td>CXOU J232327.8+584842</td><td>350.86667</td><td>58.81178</td><td>111.74181</td><td>-2.13548</td><td>59946.4267939815</td><td>ACIS-S</td><td>NONE</td><td>39100</td><td>GO</td><td>Posselt</td><td>24</td><td>24500364</td><td>60141</td><td>503415</td><td>TE_00AD6</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821997728188163</td><td>0.511285630652487</td><td>0.855470748323298</td></tr>
+<tr><td>27544</td><td>27100</td><td>archived</td><td>CXOU J232327.8+584842</td><td>350.86667</td><td>58.81178</td><td>111.74181</td><td>-2.13548</td><td>59959.8246180556</td><td>ACIS-S</td><td>NONE</td><td>28400</td><td>GO</td><td>Posselt</td><td>24</td><td>24500364</td><td>60141</td><td>503415</td><td>TE_00AD6</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0821997728188163</td><td>0.511285630652487</td><td>0.855470748323298</td></tr>
+<tr><td>27549</td><td>06690</td><td>archived</td><td>CAS A CCO</td><td>350.86625</td><td>58.81181</td><td>111.74162</td><td>-2.13538</td><td>54027.3460763889</td><td>ACIS-S</td><td>NONE</td><td>70180</td><td>GO</td><td>Pavlov</td><td>7</td><td>07500535</td><td>54396</td><td>500641</td><td>TE_00746</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.082203449632799</td><td>0.511284585838895</td><td>0.855471019469402</td></tr>
+<tr><td>27558</td><td>13783</td><td>archived</td><td>Cas A CCO</td><td>350.86625</td><td>58.81183</td><td>111.74162</td><td>-2.13536</td><td>56052.8659490741</td><td>ACIS-S</td><td>NONE</td><td>72060</td><td>GO</td><td>Pavlov</td><td>13</td><td>13500605</td><td>56419</td><td>501615</td><td>TE_00ADC</td><td>SN, SNR AND ISOLATED NS</td><td>3200</td><td>-0.0822034022306319</td><td>0.511284291009451</td><td>0.85547120023334</td></tr>
 </table></div></div></div>
 </div>
 </section>
 </section>
 <section id="downloading-the-data">
-<h2>3. Downloading the data!<a class="headerlink" href="#downloading-the-data" title="Link to this heading">#</a></h2>
+<span id="3-downloading-the-data"></span><h2>3. Downloading the data!<a class="headerlink" href="#downloading-the-data" title="Link to this heading">#</a></h2>
 <p>Now we’ve decided which Chandra observations we might want to use to explore the evolution of the Cassiopeia A supernova remnant, the next step is to download the files!</p>
 <section id="determining-where-the-observation-data-are-stored">
-<h3>Determining where the observation data are stored<a class="headerlink" href="#determining-where-the-observation-data-are-stored" title="Link to this heading">#</a></h3>
+<span id="31-determining-where-the-observation-data-are-stored"></span><h3>3.1 Determining where the observation data are stored<a class="headerlink" href="#determining-where-the-observation-data-are-stored" title="Link to this heading">#</a></h3>
 <p>To be able to download the Chandra observation data, we first have to know <strong>where to download it from</strong>.</p>
 <p>Returning to the HEASARC-specific part of the <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> module, we can find that out quite easily by using the <code class="docutils literal notranslate"><span class="pre">Heasarc.locate_data(...)</span></code> function - passing our table of selected observations, we will get another table in return (with the same number of rows as there are observations in <code class="docutils literal notranslate"><span class="pre">selected_obs</span></code>). The returned table contains several <strong>“datalinks”</strong> per observation, which tell us exactly where to find the files we need:</p>
 <div class="cell config_scroll_outputs docutils container">
@@ -1372,15 +1375,15 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table139507448362144" class="table-striped table-bordered table-condensed">
+<table id="table134043523404752" class="table-striped table-bordered table-condensed">
 <thead><tr><th>ID</th><th>access_url</th><th>sciserver</th><th>aws</th><th>content_length</th><th>error_message</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th>byte</th><th></th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>str34</th><th>str47</th><th>int64</th><th>object</th></tr></thead>
-<tr><td>ivo://nasa.heasarc/chanmaster?27360</td><td>https://heasarc.gsfc.nasa.gov/FTP/chandra/data/byobsid/5//26655/</td><td>/FTP/chandra/data/byobsid/5/26655/</td><td>s3://nasa-heasarc/chandra/data/byobsid/5/26655/</td><td>--</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/chanmaster?27361</td><td>https://heasarc.gsfc.nasa.gov/FTP/chandra/data/byobsid/9//27099/</td><td>/FTP/chandra/data/byobsid/9/27099/</td><td>s3://nasa-heasarc/chandra/data/byobsid/9/27099/</td><td>--</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/chanmaster?27362</td><td>https://heasarc.gsfc.nasa.gov/FTP/chandra/data/byobsid/0//27100/</td><td>/FTP/chandra/data/byobsid/0/27100/</td><td>s3://nasa-heasarc/chandra/data/byobsid/0/27100/</td><td>--</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/chanmaster?27367</td><td>https://heasarc.gsfc.nasa.gov/FTP/chandra/data/byobsid/0//6690/</td><td>/FTP/chandra/data/byobsid/0/6690/</td><td>s3://nasa-heasarc/chandra/data/byobsid/0/6690/</td><td>--</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/chanmaster?27376</td><td>https://heasarc.gsfc.nasa.gov/FTP/chandra/data/byobsid/3//13783/</td><td>/FTP/chandra/data/byobsid/3/13783/</td><td>s3://nasa-heasarc/chandra/data/byobsid/3/13783/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/chanmaster?27542</td><td>https://heasarc.gsfc.nasa.gov/FTP/chandra/data/byobsid/5//26655/</td><td>/FTP/chandra/data/byobsid/5/26655/</td><td>s3://nasa-heasarc/chandra/data/byobsid/5/26655/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/chanmaster?27543</td><td>https://heasarc.gsfc.nasa.gov/FTP/chandra/data/byobsid/9//27099/</td><td>/FTP/chandra/data/byobsid/9/27099/</td><td>s3://nasa-heasarc/chandra/data/byobsid/9/27099/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/chanmaster?27544</td><td>https://heasarc.gsfc.nasa.gov/FTP/chandra/data/byobsid/0//27100/</td><td>/FTP/chandra/data/byobsid/0/27100/</td><td>s3://nasa-heasarc/chandra/data/byobsid/0/27100/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/chanmaster?27549</td><td>https://heasarc.gsfc.nasa.gov/FTP/chandra/data/byobsid/0//6690/</td><td>/FTP/chandra/data/byobsid/0/6690/</td><td>s3://nasa-heasarc/chandra/data/byobsid/0/6690/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/chanmaster?27558</td><td>https://heasarc.gsfc.nasa.gov/FTP/chandra/data/byobsid/3//13783/</td><td>/FTP/chandra/data/byobsid/3/13783/</td><td>s3://nasa-heasarc/chandra/data/byobsid/3/13783/</td><td>--</td><td></td></tr>
 </table></div></div></div>
 </div>
 <div class="admonition seealso">
@@ -1393,7 +1396,7 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 </section>
 <section id="the-easiest-way-to-download-chandra-data">
-<h3>The <strong>easiest</strong> way to download Chandra data<a class="headerlink" href="#the-easiest-way-to-download-chandra-data" title="Link to this heading">#</a></h3>
+<span id="32-the-easiest-way-to-download-chandra-data"></span><h3>3.2 The <strong>easiest</strong> way to download Chandra data<a class="headerlink" href="#the-easiest-way-to-download-chandra-data" title="Link to this heading">#</a></h3>
 <p><strong>We now know where the relevant Chandra data are stored</strong> (both in the HEASARC S3 bucket, and on the HEASARC FTP server), and can start downloading them for local use.</p>
 <p>At this point, you may wish to simply download the entire set of files for all the observations you’ve identified.
 That is easily achieved using Astroquery, with the <code class="docutils literal notranslate"><span class="pre">download_data</span></code> method of <code class="docutils literal notranslate"><span class="pre">Heasarc</span></code>, we just need to pass
@@ -1411,17 +1414,29 @@ demonstrate a more complicated, but targeted, approach that will let us download
 <p>Now we use <em>another</em> feature of the HEASARC submodule of <code class="docutils literal notranslate"><span class="pre">astroquery</span></code>, the <code class="docutils literal notranslate"><span class="pre">.download_data(...)</span></code> function. This takes the datalinks table we just created as an input (<em>though here we slice the table so only the first two rows are given to the function</em>). It also takes a <code class="docutils literal notranslate"><span class="pre">host=</span></code> input, which just tells it where to download the data from (i.e. which column of the datalinks table to use) - here we telling it to download from AWS. Finally, we use the <code class="docutils literal notranslate"><span class="pre">location=</span></code> argument to ensure that the downloaded Chandra data directories are stored in the output directory we just set up:</p>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># host= selects which datalink column to pull the URI from</span>
-<span class="n">Heasarc</span><span class="o">.</span><span class="n">download_data</span><span class="p">(</span><span class="n">obs_data_links</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">host</span><span class="o">=</span><span class="s2">"aws"</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="n">full_obs_download_dir</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># We specify two ObsIDs to fully download, but if the notebook has been pointed at a</span>
+<span class="c1">#  different object from Cas A, and those ObsIDs are not relevant, we fall back to</span>
+<span class="c1">#  downloading the first two entries in the table</span>
+<span class="n">demo_full_down_mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">selected_obs</span><span class="p">[</span><span class="s2">"obsid"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"00114"</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span>
+    <span class="n">selected_obs</span><span class="p">[</span><span class="s2">"obsid"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"31579"</span>
+<span class="p">)</span>
+
+<span class="k">if</span> <span class="n">demo_full_down_mask</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+    <span class="n">demo_full_down_links</span> <span class="o">=</span> <span class="n">obs_data_links</span><span class="p">[</span><span class="n">demo_full_down_mask</span><span class="p">]</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">demo_full_down_links</span> <span class="o">=</span> <span class="n">obs_data_links</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+
+<span class="c1"># host= selects which datalink column to pull the URI from</span>
+<span class="n">Heasarc</span><span class="o">.</span><span class="n">download_data</span><span class="p">(</span><span class="n">demo_full_down_links</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="s2">"aws"</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="n">full_obs_download_dir</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>INFO: Downloading data AWS S3 ... [astroquery.heasarc.core]
 INFO: Enabling anonymous cloud data access ... [astroquery.heasarc.core]
-INFO: downloading s3://nasa-heasarc/chandra/data/byobsid/5/26655/ [astroquery.heasarc.core]
-INFO: downloading s3://nasa-heasarc/chandra/data/byobsid/9/27099/ [astroquery.heasarc.core]
-INFO: downloading s3://nasa-heasarc/chandra/data/byobsid/9/27099/ [astroquery.heasarc.core]
+INFO: downloading s3://nasa-heasarc/chandra/data/byobsid/4/114/ [astroquery.heasarc.core]
+INFO: downloading s3://nasa-heasarc/chandra/data/byobsid/9/31579/ [astroquery.heasarc.core]
+INFO: downloading s3://nasa-heasarc/chandra/data/byobsid/9/31579/ [astroquery.heasarc.core]
 </pre></div>
 </div>
 </div>
@@ -1432,7 +1447,7 @@ INFO: downloading s3://nasa-heasarc/chandra/data/byobsid/9/27099/ [astroquery.he
 </div>
 </section>
 <section id="downloading-only-images-to-save-time-and-storage">
-<h3>Downloading <strong>only images</strong> to save time and storage<a class="headerlink" href="#downloading-only-images-to-save-time-and-storage" title="Link to this heading">#</a></h3>
+<span id="33-downloading-only-images-to-save-time-and-storage"></span><h3>3.3 Downloading <strong>only images</strong> to save time and storage<a class="headerlink" href="#downloading-only-images-to-save-time-and-storage" title="Link to this heading">#</a></h3>
 <p>Rather than downloading all files for all our observations, we will now <em>only</em> fetch those that are directly
 relevant to what we want to do in this notebook - this method is a little more involved than using Astroquery, but
 it is more efficient and flexible.</p>
@@ -1614,15 +1629,15 @@ are all stored in a folder called <em>primary</em>, contained within a Chandra o
 </div>
 <div class="cell_output docutils container">
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['acisf12020N003_cntr_img2.fits.gz',
- 'acisf27100N002_cntr_img2.fits.gz',
- 'acisf13783N002_cntr_img2.fits.gz',
- 'acisf14482N002_cntr_img2.fits.gz',
- 'acisf19903N002_cntr_img2.fits.gz',
- 'acisf14480N003_cntr_img2.fits.gz',
  'acisf01952N004_cntr_img2.fits.gz',
+ 'acisf14482N002_cntr_img2.fits.gz',
  'acisf05320N004_cntr_img2.fits.gz',
+ 'acisf13783N002_cntr_img2.fits.gz',
+ 'acisf14480N003_cntr_img2.fits.gz',
  'acisf06690N003_cntr_img2.fits.gz',
- 'acisf09773N003_cntr_img2.fits.gz']
+ 'acisf27100N002_cntr_img2.fits.gz',
+ 'acisf19903N002_cntr_img2.fits.gz',
+ 'acisf14481N003_cntr_img2.fits.gz']
 </pre></div>
 </div>
 </div>
@@ -1683,9 +1698,9 @@ are all stored in a folder called <em>primary</em>, contained within a Chandra o
 </section>
 </section>
 <section id="preparing-for-the-next-notebook">
-<h2>4. Preparing for the next notebook<a class="headerlink" href="#preparing-for-the-next-notebook" title="Link to this heading">#</a></h2>
+<span id="4-preparing-for-the-next-notebook"></span><h2>4. Preparing for the next notebook<a class="headerlink" href="#preparing-for-the-next-notebook" title="Link to this heading">#</a></h2>
 <section id="saving-the-modified-selected-observation-table">
-<h3>Saving the modified selected observation table<a class="headerlink" href="#saving-the-modified-selected-observation-table" title="Link to this heading">#</a></h3>
+<span id="41-saving-the-modified-selected-observation-table"></span><h3>4.1 Saving the modified selected observation table<a class="headerlink" href="#saving-the-modified-selected-observation-table" title="Link to this heading">#</a></h3>
 <p>The selected observations table contains useful information that we will want to use in later notebooks. So let’s store it!</p>
 <p><code class="docutils literal notranslate"><span class="pre">Table</span></code> instances have a <code class="docutils literal notranslate"><span class="pre">.write(...)</span></code> function, which is exactly what it sounds like - we tell it <em>where</em> to write the output file, and what format we want it to be written in (comma-separated values, in this case):</p>
 <div class="cell config_scroll_outputs docutils container">
@@ -1709,7 +1724,7 @@ are all stored in a folder called <em>primary</em>, contained within a Chandra o
 <p>Author: Antara Basu-Zych, HEASARC Archive Scientist.</p>
 <p>Author: Tess Jaffe, HEASARC Chief Archive Scientist.</p>
 <p>Author: Mike Corcoran, Associate Research Professor.</p>
-<p>Updated On: 2026-09-24</p>
+<p>Updated On: 2026-11-24</p>
 <section id="additional-resources">
 <h3>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h3>
 <p><strong>HEASARC Help Desk</strong>: <a class="reference external" href="https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback?selected=heasarc">https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback?selected=heasarc</a></p>
@@ -1745,6 +1760,15 @@ Professor Ekta Patel, for their contributions and feedback.</p>
         <p class="prev-next-title">Full Guide 0 – Python for this workshop</p>
       </div>
     </a>
+    <a class="right-next"
+       href="2-fits-files-and-evolution-gif-full-guide.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Full Guide 2 – Watching a supernova remnant evolve!</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               
@@ -1778,29 +1802,29 @@ Professor Ekta Patel, for their contributions and feedback.</p>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-chandra-observations-of-cas-a">1. Identifying Chandra observations of Cas A</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-the-name-and-position-of-our-target">Setting up the name and position of our target</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-to-search-the-chandra-data-archive">Preparing to search the Chandra data archive</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-search-for-chandra-observations">Running the search for Chandra observations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-the-name-and-position-of-our-target">1.1 Setting up the name and position of our target</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-to-search-the-chandra-data-archive">1.2 Preparing to search the Chandra data archive</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-search-for-chandra-observations">1.3 Running the search for Chandra observations</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deciding-which-chandra-observations-we-want-to-download">2. Deciding which Chandra observations we want to download</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#filtering-out-future-and-proprietary-observations">Filtering out <em>future</em> and <em>proprietary</em> observations</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#specifying-which-of-chandras-instruments-we-want-to-use">Specifying which of Chandra’s instruments we want to use</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#excluding-observations-that-used-a-transmission-grating-spectrometer">Excluding observations that used a transmission grating spectrometer</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dropping-calibration-observations">Dropping calibration observations</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#temporal-distribution-of-chandra-observations">Temporal distribution of Chandra observations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#filtering-out-future-and-proprietary-observations">2.1 Filtering out <em>future</em> and <em>proprietary</em> observations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#specifying-which-of-chandras-instruments-we-want-to-use">2.2 Specifying which of Chandra’s instruments we want to use</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#excluding-observations-that-used-a-transmission-grating-spectrometer">2.3 Excluding observations that used a transmission grating spectrometer</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dropping-calibration-observations">2.4 Dropping calibration observations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#temporal-distribution-of-chandra-observations">2.5 Temporal distribution of Chandra observations</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-upper-and-lower-limits-of-the-histogram">Defining upper and lower limits of the histogram</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-histogram-bins">Setting up histogram bins</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-the-distribution-of-observations">Visualizing the distribution of observations</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reformatting-the-obsid-column-to-be-easier-to-work-with">Reformatting the ObsID column to be easier to work with</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reformatting-the-obsid-column-to-be-easier-to-work-with">2.6 Reformatting the ObsID column to be easier to work with</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#downloading-the-data">3. Downloading the data!</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#determining-where-the-observation-data-are-stored">Determining where the observation data are stored</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-easiest-way-to-download-chandra-data">The <strong>easiest</strong> way to download Chandra data</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#downloading-only-images-to-save-time-and-storage">Downloading <strong>only images</strong> to save time and storage</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#determining-where-the-observation-data-are-stored">3.1 Determining where the observation data are stored</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-easiest-way-to-download-chandra-data">3.2 The <strong>easiest</strong> way to download Chandra data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#downloading-only-images-to-save-time-and-storage">3.3 Downloading <strong>only images</strong> to save time and storage</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-full-file-names">Identifying the full file names</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fetching-the-files">Fetching the files</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#organizing-the-downloaded-files">Organizing the downloaded files</a></li>
@@ -1809,7 +1833,7 @@ Professor Ekta Patel, for their contributions and feedback.</p>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-for-the-next-notebook">4. Preparing for the next notebook</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-the-modified-selected-observation-table">Saving the modified selected observation table</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-the-modified-selected-observation-table">4.1 Saving the modified selected observation table</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-this-notebook">About this notebook</a><ul class="nav section-nav flex-column">

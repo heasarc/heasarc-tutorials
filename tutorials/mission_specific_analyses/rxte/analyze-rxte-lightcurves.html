@@ -309,6 +309,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/cassiopeiaa_evolution_chandra_index.html">X-ray evolution of Cassiopeia A</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/0-python-intro-full-guide.html">Full Guide 0 – Python for this workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/1-data-acquisition-full-guide.html">Full Guide 1 – Identifying and downloading Chandra observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/2-fits-files-and-evolution-gif-full-guide.html">Full Guide 2 – Watching a supernova remnant evolve!</a></li>
 </ul>
 </details></li>
 </ul>
@@ -688,7 +689,7 @@ observations across a wide energy band (~2–250 keV).</p>
 </section>
 </section>
 <section id="imports-environments">
-<h2>Imports &amp; Environments<a class="headerlink" href="#imports-environments" title="Link to this heading">#</a></h2>
+<span id="imports--environments"></span><h2>Imports &amp; Environments<a class="headerlink" href="#imports-environments" title="Link to this heading">#</a></h2>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">contextlib</span>
@@ -1436,7 +1437,7 @@ observations across a wide energy band (~2–250 keV).</p>
 </section>
 <hr class="docutils" />
 <section id="finding-the-data">
-<h2>1. Finding the data<a class="headerlink" href="#finding-the-data" title="Link to this heading">#</a></h2>
+<span id="1-finding-the-data"></span><h2>1. Finding the data<a class="headerlink" href="#finding-the-data" title="Link to this heading">#</a></h2>
 <p>To identify relevant RXTE data, we could use <a class="reference external" href="https://heasarc.gsfc.nasa.gov/xamin/">Xamin</a>, the HEASARC web portal, the Virtual Observatory (VO) python client <code class="docutils literal notranslate"><span class="pre">pyvo</span></code>, or <strong>the Astroquery module</strong> (our choice for this demonstration).</p>
 <section id="using-astroquery-to-find-the-rxte-observation-summary-master-table">
 <h3>Using Astroquery to find the RXTE observation summary (master) table<a class="headerlink" href="#using-astroquery-to-find-the-rxte-observation-summary-master-table" title="Link to this heading">#</a></h3>
@@ -1458,7 +1459,7 @@ our archive. We can do this by passing the <code class="docutils literal notrans
 </div>
 </section>
 <section id="identifying-rxte-observations-of-igr-j174802446-t5x2">
-<h3>Identifying RXTE observations of IGR J17480–2446/T5X2<a class="headerlink" href="#identifying-rxte-observations-of-igr-j174802446-t5x2" title="Link to this heading">#</a></h3>
+<span id="identifying-rxte-observations-of-igr-j174802446t5x2"></span><h3>Identifying RXTE observations of IGR J17480–2446/T5X2<a class="headerlink" href="#identifying-rxte-observations-of-igr-j174802446-t5x2" title="Link to this heading">#</a></h3>
 <p>Now that we have identified the HEASARC table that contains information on RXTE pointings, we’re going to search
 it for observations of <strong>T5X2</strong>.</p>
 <p>For convenience, we pull the coordinate of T5X2/IGR J17480–2446 from the <a class="reference external" href="https://cds.unistra.fr/">Strasbourg astronomical Data Center (CDS)</a> name
@@ -1734,7 +1735,7 @@ the meanings of the characters we discussed above.</p>
 </section>
 </section>
 <section id="acquiring-the-data">
-<h2>2. Acquiring the data<a class="headerlink" href="#acquiring-the-data" title="Link to this heading">#</a></h2>
+<span id="2-acquiring-the-data"></span><h2>2. Acquiring the data<a class="headerlink" href="#acquiring-the-data" title="Link to this heading">#</a></h2>
 <p>We now know where the relevant RXTE light curves are stored in the HEASARC S3 bucket and will proceed to download
 them for local use.</p>
 <section id="the-easiest-way-to-download-data">
@@ -1838,7 +1839,7 @@ generated, for instance, the slewing periods before/after the telescope was alig
 </section>
 </section>
 <section id="examining-the-archived-rxte-light-curves">
-<h2>3. Examining the archived RXTE light curves<a class="headerlink" href="#examining-the-archived-rxte-light-curves" title="Link to this heading">#</a></h2>
+<span id="3-examining-the-archived-rxte-light-curves"></span><h2>3. Examining the archived RXTE light curves<a class="headerlink" href="#examining-the-archived-rxte-light-curves" title="Link to this heading">#</a></h2>
 <p>We just downloaded a lot of light curve files (over <strong>500</strong>) - they are a set of light
 curves collected by PCA, HEXTE-0, and HEXTE-1 in several different energy bands, and now we ideally
 want to organize and examine them.</p>
@@ -2382,7 +2383,7 @@ the <code class="docutils literal notranslate"><span class="pre">figsize</span><
 </section>
 </section>
 <section id="generating-new-rxte-pca-light-curves">
-<h2>4. Generating new RXTE-PCA light curves<a class="headerlink" href="#generating-new-rxte-pca-light-curves" title="Link to this heading">#</a></h2>
+<span id="4-generating-new-rxte-pca-light-curves"></span><h2>4. Generating new RXTE-PCA light curves<a class="headerlink" href="#generating-new-rxte-pca-light-curves" title="Link to this heading">#</a></h2>
 <p>The time bin size of archived RXTE light curves is relatively coarse, particularly compared to the time resolution
 that the PCA and HEXTE instruments can achieve. Given the type of object we are investigating, we might reasonably
 expect that significant emission variations might be happening at smaller time scales than our time bin size.</p>
@@ -2997,7 +2998,7 @@ take minimum and maximum channel arguments - <strong>do not use them</strong>.</
 </div>
 </section>
 <section id="id1">
-<h4>Loading the light curves into Python<a class="headerlink" href="#id1" title="Link to this heading">#</a></h4>
+<span id="loading-the-light-curves-into-python-1"></span><h4>Loading the light curves into Python<a class="headerlink" href="#id1" title="Link to this heading">#</a></h4>
 <p>Just as we did for the archived light curves and the newly generated energy-bound
 light curves, we will load the new files into XGA LightCurve objects, and from there
 into an AggregateLightCurve per time-bin-size:</p>
@@ -3249,7 +3250,7 @@ of interesting features:</p>
 </section>
 </section>
 <section id="experimenting-with-an-automated-method-to-identify-bursts">
-<h2>5. Experimenting with an automated method to identify bursts<a class="headerlink" href="#experimenting-with-an-automated-method-to-identify-bursts" title="Link to this heading">#</a></h2>
+<span id="5-experimenting-with-an-automated-method-to-identify-bursts"></span><h2>5. Experimenting with an automated method to identify bursts<a class="headerlink" href="#experimenting-with-an-automated-method-to-identify-bursts" title="Link to this heading">#</a></h2>
 <p>For the final step of this demonstration, we will experiment with automated ways to
 identify when T5X2 bursts occur. The work by <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a>
 that inspired this tutorial identified bursts by manual inspection of light curves with

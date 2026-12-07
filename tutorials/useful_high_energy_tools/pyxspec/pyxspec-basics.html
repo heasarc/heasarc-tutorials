@@ -309,6 +309,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/cassiopeiaa_evolution_chandra_index.html">X-ray evolution of Cassiopeia A</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/0-python-intro-full-guide.html">Full Guide 0 – Python for this workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/1-data-acquisition-full-guide.html">Full Guide 1 – Identifying and downloading Chandra observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/2-fits-files-and-evolution-gif-full-guide.html">Full Guide 2 – Watching a supernova remnant evolve!</a></li>
 </ul>
 </details></li>
 </ul>
@@ -604,7 +605,7 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="pyxspec-basics-fitting-models-to-data">
-<h1>PyXspec basics – fitting models to data<a class="headerlink" href="#pyxspec-basics-fitting-models-to-data" title="Link to this heading">#</a></h1>
+<span id="pyxspec-basics--fitting-models-to-data"></span><h1>PyXspec basics – fitting models to data<a class="headerlink" href="#pyxspec-basics-fitting-models-to-data" title="Link to this heading">#</a></h1>
 <section id="learning-goals">
 <h2>Learning Goals<a class="headerlink" href="#learning-goals" title="Link to this heading">#</a></h2>
 <p>By the end of this tutorial, you will be able to:</p>
@@ -967,7 +968,7 @@ from the URLs defined in the <a class="reference internal" href="#constants">Glo
 </section>
 <hr class="docutils" />
 <section id="loading-a-spectrum-into-pyxspec">
-<h2>1. Loading a spectrum into PyXspec<a class="headerlink" href="#loading-a-spectrum-into-pyxspec" title="Link to this heading">#</a></h2>
+<span id="1-loading-a-spectrum-into-pyxspec"></span><h2>1. Loading a spectrum into PyXspec<a class="headerlink" href="#loading-a-spectrum-into-pyxspec" title="Link to this heading">#</a></h2>
 <p>The spectral files we need for this demonstration were downloaded
 in the <a class="reference internal" href="#configuration">Global Setup: Configuration</a> section.</p>
 <p>We can read our spectrum file into a PyXspec <code class="docutils literal notranslate"><span class="pre">Spectrum</span></code> object, assigning it
@@ -1015,7 +1016,7 @@ Net count rate (cts/s) for Spectrum:1  3.783e+00 +/- 1.367e-01
 </div>
 </section>
 <section id="visualizing-the-data">
-<h2>2. Visualizing the data<a class="headerlink" href="#visualizing-the-data" title="Link to this heading">#</a></h2>
+<span id="2-visualizing-the-data"></span><h2>2. Visualizing the data<a class="headerlink" href="#visualizing-the-data" title="Link to this heading">#</a></h2>
 <p>One of the first things most users will want to do at this stage - even before fitting
 a model - is to look at their data (something we strongly encourage as a first
 step of <em>any</em> analysis).</p>
@@ -1206,7 +1207,7 @@ the appearance and clarity of the plot.</p>
 </section>
 </section>
 <section id="defining-and-fitting-models">
-<h2>3. Defining and fitting models<a class="headerlink" href="#defining-and-fitting-models" title="Link to this heading">#</a></h2>
+<span id="3-defining-and-fitting-models"></span><h2>3. Defining and fitting models<a class="headerlink" href="#defining-and-fitting-models" title="Link to this heading">#</a></h2>
 <p>We are now ready to fit the data with a model.</p>
 <p>Models in XSPEC are specified using the <code class="docutils literal notranslate"><span class="pre">model</span></code> command, followed by an algebraic
 expression of a combination of component models.</p>
@@ -1911,7 +1912,7 @@ put into a function:</p>
 </section>
 </section>
 <section id="error-analysis">
-<h2>4. Error analysis<a class="headerlink" href="#error-analysis" title="Link to this heading">#</a></h2>
+<span id="4-error-analysis"></span><h2>4. Error analysis<a class="headerlink" href="#error-analysis" title="Link to this heading">#</a></h2>
 <p>Now that we think we have an acceptable model, we need to determine how well the
 parameters are constrained.</p>
 <p>You may recall that the output at the end of XSPEC’s fitting process (see
@@ -3478,7 +3479,7 @@ just retrieved to make a nice contour plot:</p>
 </section>
 </section>
 <section id="flux-calculation">
-<h2>5. Flux calculation<a class="headerlink" href="#flux-calculation" title="Link to this heading">#</a></h2>
+<span id="5-flux-calculation"></span><h2>5. Flux calculation<a class="headerlink" href="#flux-calculation" title="Link to this heading">#</a></h2>
 <p>What else can we do with a model fit?</p>
 <p>One thing is to derive the flux of the model – the data by themselves only give the
 instrument-dependent count rate. The model, on the other hand, is an estimate of the
@@ -3725,7 +3726,7 @@ we can access its parameters in the same way we would any other:</p>
 </section>
 </section>
 <section id="testing-alternative-spectral-models">
-<h2>6. Testing alternative spectral models<a class="headerlink" href="#testing-alternative-spectral-models" title="Link to this heading">#</a></h2>
+<span id="6-testing-alternative-spectral-models"></span><h2>6. Testing alternative spectral models<a class="headerlink" href="#testing-alternative-spectral-models" title="Link to this heading">#</a></h2>
 <p>The absorbed power law fit, as we’ve remarked, is good, and the parameters are
 constrained. However, unless the purpose of our investigation is merely to measure
 a photon index, it’s a good idea to check whether alternative models can fit the data
@@ -4286,7 +4287,7 @@ surplus of softer photons, perhaps indicating a second continuum component needs
 be modeled.</p>
 </section>
 <section id="absorbed-power-law-blackbody-model-frozen-nh">
-<h3>Absorbed power law + blackbody model [frozen nH]<a class="headerlink" href="#absorbed-power-law-blackbody-model-frozen-nh" title="Link to this heading">#</a></h3>
+<span id="absorbed-power-law--blackbody-model-frozen-nh"></span><h3>Absorbed power law + blackbody model [frozen nH]<a class="headerlink" href="#absorbed-power-law-blackbody-model-frozen-nh" title="Link to this heading">#</a></h3>
 <p>To investigate this possibility, we can combine what we have with another additive
 model component; a <em>bbody</em>.</p>
 <p>Note that we freeze the temperature parameter of the black body to 2 keV (the canonical
@@ -4588,7 +4589,7 @@ don’t warrant it (the original investigators published only the power law fit)
 </section>
 </section>
 <section id="deriving-upper-limits-on-model-parameters">
-<h2>7. Deriving upper limits on model parameters<a class="headerlink" href="#deriving-upper-limits-on-model-parameters" title="Link to this heading">#</a></h2>
+<span id="7-deriving-upper-limits-on-model-parameters"></span><h2>7. Deriving upper limits on model parameters<a class="headerlink" href="#deriving-upper-limits-on-model-parameters" title="Link to this heading">#</a></h2>
 <p>There is one final useful thing to do with the data – derive an upper limit to the
 presence of an emission line; specifically the fluorescent iron line, or Fe K<span class="math notranslate nohighlight">\(\alpha\)</span>,
 which occurs when neutral iron is either collisionally or photo-ionized with an

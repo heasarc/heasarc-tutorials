@@ -309,6 +309,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/cassiopeiaa_evolution_chandra_index.html">X-ray evolution of Cassiopeia A</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/0-python-intro-full-guide.html">Full Guide 0 – Python for this workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/1-data-acquisition-full-guide.html">Full Guide 1 – Identifying and downloading Chandra observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/2-fits-files-and-evolution-gif-full-guide.html">Full Guide 2 – Watching a supernova remnant evolve!</a></li>
 </ul>
 </details></li>
 </ul>
@@ -1198,7 +1199,7 @@ analyze the data, rather than rely solely on catalogs, may help you with your ow
 </section>
 <hr class="docutils" />
 <section id="fetching-the-carmenes-m-dwarf-catalog-and-matching-to-a-rass-catalog">
-<h2>1. Fetching the CARMENES M dwarf catalog and matching to a RASS catalog<a class="headerlink" href="#fetching-the-carmenes-m-dwarf-catalog-and-matching-to-a-rass-catalog" title="Link to this heading">#</a></h2>
+<span id="1-fetching-the-carmenes-m-dwarf-catalog-and-matching-to-a-rass-catalog"></span><h2>1. Fetching the CARMENES M dwarf catalog and matching to a RASS catalog<a class="headerlink" href="#fetching-the-carmenes-m-dwarf-catalog-and-matching-to-a-rass-catalog" title="Link to this heading">#</a></h2>
 <p>We stated in the <a class="reference internal" href="#introduction">introduction</a> that we would use the CARMENES ‘input
 catalog of M dwarfs’ as the starting point for this demonstration. That way, we can
 show you how to approach RASS data analysis for a <em>sample</em> of sources.</p>
@@ -2032,7 +2033,7 @@ recognized names of the CARMENES stars:</p>
 </section>
 </section>
 <section id="downloading-relevant-rosat-all-sky-survey-data">
-<h2>2. Downloading relevant ROSAT All-Sky Survey data<a class="headerlink" href="#downloading-relevant-rosat-all-sky-survey-data" title="Link to this heading">#</a></h2>
+<span id="2-downloading-relevant-rosat-all-sky-survey-data"></span><h2>2. Downloading relevant ROSAT All-Sky Survey data<a class="headerlink" href="#downloading-relevant-rosat-all-sky-survey-data" title="Link to this heading">#</a></h2>
 <p>At this point we’ve defined a subset of the original CARMENES M dwarf catalog whose
 entries all have a match in the 2RXS catalog. We now need to download the RASS
 data that is relevant to those sources.</p>
@@ -2622,7 +2623,7 @@ exposure map data will be automatically re-loaded from disk when needed:</p>
 </section>
 </section>
 <section id="generating-new-rass-images">
-<h2>3. Generating new RASS images<a class="headerlink" href="#generating-new-rass-images" title="Link to this heading">#</a></h2>
+<span id="3-generating-new-rass-images"></span><h2>3. Generating new RASS images<a class="headerlink" href="#generating-new-rass-images" title="Link to this heading">#</a></h2>
 <p>We’ve already made use of the pregenerated images included in the ROSAT All-Sky
 Survey archive, but what if we wanted to generate new versions? This section will
 take you through that process.</p>
@@ -2971,7 +2972,7 @@ corresponds to a different energy band, and each row to a different binning fact
 </section>
 </section>
 <section id="generating-rass-spectra-for-our-sample">
-<h2>4. Generating RASS spectra for our sample<a class="headerlink" href="#generating-rass-spectra-for-our-sample" title="Link to this heading">#</a></h2>
+<span id="4-generating-rass-spectra-for-our-sample"></span><h2>4. Generating RASS spectra for our sample<a class="headerlink" href="#generating-rass-spectra-for-our-sample" title="Link to this heading">#</a></h2>
 <p>The image data products we generated in the
 <a class="reference internal" href="#generating-new-rass-images">previous section</a> were general, valid for any source
 that happens to be within those skytiles. It might not even be necessary to make new
@@ -3020,7 +3021,7 @@ use. It would also be straightforward to modify the
 section to be able to specify different region sizes for different sources.</p>
 </section>
 <section id="constructing-ra-dec-rass-sky-pixel-wcses">
-<h3>Constructing RA-Dec ↔ RASS sky pixel WCSes<a class="headerlink" href="#constructing-ra-dec-rass-sky-pixel-wcses" title="Link to this heading">#</a></h3>
+<span id="constructing-ra-dec--rass-sky-pixel-wcses"></span><h3>Constructing RA-Dec ↔ RASS sky pixel WCSes<a class="headerlink" href="#constructing-ra-dec-rass-sky-pixel-wcses" title="Link to this heading">#</a></h3>
 <p>In the previous section, we talked about defining the size and location of
 source/background regions in terms of angular radius and RA-Dec central coordinates.</p>
 <p>Unfortunately, the <code class="docutils literal notranslate"><span class="pre">extractor</span></code> tool we’re going to use to make our spectra wants us to
@@ -3524,7 +3525,7 @@ fits module.</p>
 </section>
 </section>
 <section id="fitting-spectral-models-using-pyxspec">
-<h2>5. Fitting spectral models using PyXSPEC<a class="headerlink" href="#fitting-spectral-models-using-pyxspec" title="Link to this heading">#</a></h2>
+<span id="5-fitting-spectral-models-using-pyxspec"></span><h2>5. Fitting spectral models using PyXSPEC<a class="headerlink" href="#fitting-spectral-models-using-pyxspec" title="Link to this heading">#</a></h2>
 <p>Having gone to the trouble of generating ROSAT All-Sky Survey spectra for our sample
 of M dwarfs, we’ll now fit some models and try to extract some properties!</p>
 <p>Using the Python interface (PyXSPEC) to the ubiquitous XSPEC model fitting

@@ -307,6 +307,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/cassiopeiaa_evolution_chandra_index.html">X-ray evolution of Cassiopeia A</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/0-python-intro-full-guide.html">Full Guide 0 – Python for this workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/1-data-acquisition-full-guide.html">Full Guide 1 – Identifying and downloading Chandra observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/2-fits-files-and-evolution-gif-full-guide.html">Full Guide 2 – Watching a supernova remnant evolve!</a></li>
 </ul>
 </details></li>
 </ul>
@@ -585,7 +586,7 @@ finding (let alone using) the right catalog can be challenging.</p>
 </section>
 <hr class="docutils" />
 <section id="retrieve-the-name-and-description-of-every-heasarc-catalog">
-<h2>1. Retrieve the name and description of every HEASARC catalog<a class="headerlink" href="#retrieve-the-name-and-description-of-every-heasarc-catalog" title="Link to this heading">#</a></h2>
+<span id="1-retrieve-the-name-and-description-of-every-heasarc-catalog"></span><h2>1. Retrieve the name and description of every HEASARC catalog<a class="headerlink" href="#retrieve-the-name-and-description-of-every-heasarc-catalog" title="Link to this heading">#</a></h2>
 <p>We have imported the <code class="docutils literal notranslate"><span class="pre">Heasarc</span></code> object from the <code class="docutils literal notranslate"><span class="pre">astroquery.heasarc</span></code> module and can
 use it to retrieve a list of <strong>all</strong> catalogs in our archive:</p>
 <div class="cell config_scroll_outputs docutils container">
@@ -642,7 +643,7 @@ list_catalogs(*, master=False, keywords=None) method of astroquery.heasarc.core.
 </div>
 </section>
 <section id="examining-the-table-of-catalogs">
-<h2>2. Examining the table of catalogs<a class="headerlink" href="#examining-the-table-of-catalogs" title="Link to this heading">#</a></h2>
+<span id="2-examining-the-table-of-catalogs"></span><h2>2. Examining the table of catalogs<a class="headerlink" href="#examining-the-table-of-catalogs" title="Link to this heading">#</a></h2>
 <p>In a Python notebook (like this one) we can put a variable name on the last line
 of a cell to display its contents; for an Astropy <code class="docutils literal notranslate"><span class="pre">Table</span></code> object it will render a
 nice visualization of the contents:</p>
@@ -750,7 +751,7 @@ an Astropy <code class="docutils literal notranslate"><span class="pre">Table</s
 </div>
 </section>
 <section id="filter-the-table-of-catalogs">
-<h2>3. Filter the table of catalogs<a class="headerlink" href="#filter-the-table-of-catalogs" title="Link to this heading">#</a></h2>
+<span id="3-filter-the-table-of-catalogs"></span><h2>3. Filter the table of catalogs<a class="headerlink" href="#filter-the-table-of-catalogs" title="Link to this heading">#</a></h2>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p>We generally recommend using direct keyword searches through
@@ -964,7 +965,7 @@ are selected.</p>
 </div>
 </section>
 <section id="search-for-catalogs-using-keywords-recommended">
-<h2>4. Search for catalogs using keywords [<strong>recommended</strong>]<a class="headerlink" href="#search-for-catalogs-using-keywords-recommended" title="Link to this heading">#</a></h2>
+<span id="4-search-for-catalogs-using-keywords-recommended"></span><h2>4. Search for catalogs using keywords [<strong>recommended</strong>]<a class="headerlink" href="#search-for-catalogs-using-keywords-recommended" title="Link to this heading">#</a></h2>
 <p>Here we demonstrate the recommended method to search for specific catalogs - passing
 values to the <code class="docutils literal notranslate"><span class="pre">keywords</span></code> argument of the <code class="docutils literal notranslate"><span class="pre">Heasarc.list_catalogs()</span></code> method.</p>
 <p>The simplest case is searching for catalogs using a single keyword. For instance, if
@@ -1059,7 +1060,7 @@ cluster catalogs that we already know the names of:</p>
 </div>
 </section>
 <section id="what-next">
-<h2>5. What next?<a class="headerlink" href="#what-next" title="Link to this heading">#</a></h2>
+<span id="5-what-next"></span><h2>5. What next?<a class="headerlink" href="#what-next" title="Link to this heading">#</a></h2>
 <p>At this point, you should have a good idea of how to search for specific catalogs in
 HEASARC’s holdings. Once you have a list of catalogs, you can either pick out the
 names just by looking at the table or by retrieving the name column programmatically.</p>

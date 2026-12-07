@@ -309,6 +309,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/cassiopeiaa_evolution_chandra_index.html">X-ray evolution of Cassiopeia A</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/0-python-intro-full-guide.html">Full Guide 0 – Python for this workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/1-data-acquisition-full-guide.html">Full Guide 1 – Identifying and downloading Chandra observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/2-fits-files-and-evolution-gif-full-guide.html">Full Guide 2 – Watching a supernova remnant evolve!</a></li>
 </ul>
 </details></li>
 </ul>
@@ -819,7 +820,7 @@ this notebook.</p>
 </section>
 <hr class="docutils" />
 <section id="downloading-the-ixpe-data-files-for-01004701">
-<h2>1. Downloading the IXPE data files for 01004701<a class="headerlink" href="#downloading-the-ixpe-data-files-for-01004701" title="Link to this heading">#</a></h2>
+<span id="1-downloading-the-ixpe-data-files-for-01004701"></span><h2>1. Downloading the IXPE data files for 01004701<a class="headerlink" href="#downloading-the-ixpe-data-files-for-01004701" title="Link to this heading">#</a></h2>
 <p>We’ve already decided on the IXPE observation we’re going to use for this example - as such we don’t need an
 explorative stage where we use the name of our target, and its coordinates, to find an appropriate observation.</p>
 <p>What we do need to know is where the data are stored, and to retrieve a link that we can use to download them - we
@@ -946,7 +947,7 @@ read it carefully, as it will contain information about any known issues with th
 </div>
 </section>
 <section id="exploring-the-structure-of-ixpe-data">
-<h2>2. Exploring the structure of IXPE data<a class="headerlink" href="#exploring-the-structure-of-ixpe-data" title="Link to this heading">#</a></h2>
+<span id="2-exploring-the-structure-of-ixpe-data"></span><h2>2. Exploring the structure of IXPE data<a class="headerlink" href="#exploring-the-structure-of-ixpe-data" title="Link to this heading">#</a></h2>
 <p>The ‘event_l2’ directory contains three event files, one per IXPE detector. We’re going to put
 the full paths to these files in a directory, with the keys being ‘det1’, ‘det2’, and ‘det3’; this will save us
 some inelegant string formatting every time we want to access them:</p>
@@ -1010,7 +1011,7 @@ going to the command line, we will simply use a HEASoftPy interface:</p>
 </div>
 </section>
 <section id="extracting-spectro-polarimetric-data-products">
-<h2>3. Extracting spectro-polarimetric data products<a class="headerlink" href="#extracting-spectro-polarimetric-data-products" title="Link to this heading">#</a></h2>
+<span id="3-extracting-spectro-polarimetric-data-products"></span><h2>3. Extracting spectro-polarimetric data products<a class="headerlink" href="#extracting-spectro-polarimetric-data-products" title="Link to this heading">#</a></h2>
 <p>Here we get to the fun part - the creation and analysis of some IXPE data products!</p>
 <section id="defining-source-and-background-regions">
 <h3>Defining source and background regions<a class="headerlink" href="#defining-source-and-background-regions" title="Link to this heading">#</a></h3>
@@ -1316,7 +1317,7 @@ different versions of those files.</p>
 </section>
 </section>
 <section id="loading-spectro-polarimetric-data-into-pyxspec-and-fitting-a-model">
-<h2>4. Loading spectro-polarimetric data into PyXspec and fitting a model<a class="headerlink" href="#loading-spectro-polarimetric-data-into-pyxspec-and-fitting-a-model" title="Link to this heading">#</a></h2>
+<span id="4-loading-spectro-polarimetric-data-into-pyxspec-and-fitting-a-model"></span><h2>4. Loading spectro-polarimetric data into PyXspec and fitting a model<a class="headerlink" href="#loading-spectro-polarimetric-data-into-pyxspec-and-fitting-a-model" title="Link to this heading">#</a></h2>
 <p>We now have everything we need to load the extracted spectra into PyXspec and fit a model to them!</p>
 <section id="configuring-pyxspec">
 <h3>Configuring PyXspec<a class="headerlink" href="#configuring-pyxspec" title="Link to this heading">#</a></h3>
@@ -1477,7 +1478,7 @@ an individual instrument.</p>
 </section>
 </section>
 <section id="visualizing-the-results">
-<h2>5. Visualizing the results<a class="headerlink" href="#visualizing-the-results" title="Link to this heading">#</a></h2>
+<span id="5-visualizing-the-results"></span><h2>5. Visualizing the results<a class="headerlink" href="#visualizing-the-results" title="Link to this heading">#</a></h2>
 <p>We will now extract information from PyXspec and plot various aspects of the fitted models and results using the
 <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> package. This offers more flexibility than the built-in plotting functions in PyXspec.</p>
 <section id="a-traditional-x-ray-spectrum">
@@ -1607,7 +1608,7 @@ an individual instrument.</p>
 </section>
 </section>
 <section id="interpreting-the-results-from-xspec">
-<h2>6. Interpreting the results from XSPEC<a class="headerlink" href="#interpreting-the-results-from-xspec" title="Link to this heading">#</a></h2>
+<span id="6-interpreting-the-results-from-xspec"></span><h2>6. Interpreting the results from XSPEC<a class="headerlink" href="#interpreting-the-results-from-xspec" title="Link to this heading">#</a></h2>
 <p>There are two parameters of interest in our example; the polarization <strong>fraction</strong> (A),
 and the polarization <strong>angle</strong> (<span class="math notranslate nohighlight">\(\psi\)</span>). The XSPEC error (or uncertainty) command can be used
 to deduce confidence intervals for these parameters.</p>

@@ -309,6 +309,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/cassiopeiaa_evolution_chandra_index.html">X-ray evolution of Cassiopeia A</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/0-python-intro-full-guide.html">Full Guide 0 – Python for this workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/1-data-acquisition-full-guide.html">Full Guide 1 – Identifying and downloading Chandra observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/2-fits-files-and-evolution-gif-full-guide.html">Full Guide 2 – Watching a supernova remnant evolve!</a></li>
 </ul>
 </details></li>
 </ul>
@@ -967,7 +968,7 @@ of the demonstrations in this notebook.</p>
 </section>
 <hr class="docutils" />
 <section id="finding-and-downloading-swift-observations-of-t-pyx">
-<h2>1. Finding and downloading Swift observations of T Pyx<a class="headerlink" href="#finding-and-downloading-swift-observations-of-t-pyx" title="Link to this heading">#</a></h2>
+<span id="1-finding-and-downloading-swift-observations-of-t-pyx"></span><h2>1. Finding and downloading Swift observations of T Pyx<a class="headerlink" href="#finding-and-downloading-swift-observations-of-t-pyx" title="Link to this heading">#</a></h2>
 <p>Our first task is to determine which Swift observations are relevant to the source
 that we are interested in, the recurrent nova T Pyx.</p>
 <p>We are going in with the knowledge that T Pyx has been observed by Swift, but of
@@ -1329,7 +1330,7 @@ on SciServer, you may pass ‘sciserver’ to use the pre-mounted HEASARC datase
 </section>
 </section>
 <section id="processing-the-swift-xrt-data">
-<h2>2. Processing the Swift-XRT data<a class="headerlink" href="#processing-the-swift-xrt-data" title="Link to this heading">#</a></h2>
+<span id="2-processing-the-swift-xrt-data"></span><h2>2. Processing the Swift-XRT data<a class="headerlink" href="#processing-the-swift-xrt-data" title="Link to this heading">#</a></h2>
 <p>Though the Swift observations directories we downloaded already contain cleaned XRT
 event lists and pre-generated images, it is generally recommended that you reprocess
 Swift data yourself.</p>
@@ -1420,7 +1421,7 @@ task ourselves to give us more control over the outputs.</p>
 </section>
 </section>
 <section id="generating-swift-xrt-data-products">
-<h2>3. Generating Swift-XRT data products<a class="headerlink" href="#generating-swift-xrt-data-products" title="Link to this heading">#</a></h2>
+<span id="3-generating-swift-xrt-data-products"></span><h2>3. Generating Swift-XRT data products<a class="headerlink" href="#generating-swift-xrt-data-products" title="Link to this heading">#</a></h2>
 <p>As we chose to stop the Swift-XRT processing pipeline at the second stage, we must
 now generate the X-ray data products that we want. Our primary reason for stopping
 the pipeline before this step is that we want to specify source and background
@@ -1637,7 +1638,7 @@ other ‘optimised’ binning algorithms (see the
 </section>
 </section>
 <section id="examining-the-new-swift-xrt-images">
-<h2>4. Examining the new Swift-XRT images<a class="headerlink" href="#examining-the-new-swift-xrt-images" title="Link to this heading">#</a></h2>
+<span id="4-examining-the-new-swift-xrt-images"></span><h2>4. Examining the new Swift-XRT images<a class="headerlink" href="#examining-the-new-swift-xrt-images" title="Link to this heading">#</a></h2>
 <p>When doing any sort of archival X-ray analysis (or indeed any kind of astrophysical
 work), we think it is important that you visually examine your data products. This
 serves both as a simple validity check and as a first chance to identify any
@@ -1784,7 +1785,7 @@ applied to the image, by passing an astropy <code class="docutils literal notran
 </div>
 </section>
 <section id="loading-and-fitting-spectra-with-pyxspec">
-<h2>5. Loading and fitting spectra with pyXspec<a class="headerlink" href="#loading-and-fitting-spectra-with-pyxspec" title="Link to this heading">#</a></h2>
+<span id="5-loading-and-fitting-spectra-with-pyxspec"></span><h2>5. Loading and fitting spectra with pyXspec<a class="headerlink" href="#loading-and-fitting-spectra-with-pyxspec" title="Link to this heading">#</a></h2>
 <p>We now wish to fit a model to the spectra that we just generated, which we hope will
 give us some physical insight into T Pyx’s sixth historical outburst!</p>
 <p>In this demonstration we will use the Python interface to the XSPEC spectral

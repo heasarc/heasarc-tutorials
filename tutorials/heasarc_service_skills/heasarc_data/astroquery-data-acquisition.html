@@ -309,6 +309,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/cassiopeiaa_evolution_chandra_index.html">X-ray evolution of Cassiopeia A</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/0-python-intro-full-guide.html">Full Guide 0 – Python for this workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/1-data-acquisition-full-guide.html">Full Guide 1 – Identifying and downloading Chandra observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/2-fits-files-and-evolution-gif-full-guide.html">Full Guide 2 – Watching a supernova remnant evolve!</a></li>
 </ul>
 </details></li>
 </ul>
@@ -599,7 +600,7 @@ your internet connection, which means runtime may vary.</p>
 </section>
 <hr class="docutils" />
 <section id="listing-heasarcs-master-catalogs">
-<h2>1. Listing HEASARC’s master catalogs<a class="headerlink" href="#listing-heasarcs-master-catalogs" title="Link to this heading">#</a></h2>
+<span id="1-listing-heasarcs-master-catalogs"></span><h2>1. Listing HEASARC’s master catalogs<a class="headerlink" href="#listing-heasarcs-master-catalogs" title="Link to this heading">#</a></h2>
 <p>We assume that you already have a basic understanding of HEASARC’s Astroquery interface and how you search for
 HEASARC catalogs – if not, please see the ‘<a class="reference internal" href="../heasarc_catalogs/finding_relevant_heasarc_catalog.html"><span class="doc">Find specific HEASARC catalogs using Python</span></a>’
 bite-sized tutorial.</p>
@@ -655,7 +656,7 @@ xrismmastr                                          XRISM Master Catalog
 </div>
 </section>
 <section id="choosing-an-observation-summary-catalog">
-<h2>2. Choosing an observation summary catalog<a class="headerlink" href="#choosing-an-observation-summary-catalog" title="Link to this heading">#</a></h2>
+<span id="2-choosing-an-observation-summary-catalog"></span><h2>2. Choosing an observation summary catalog<a class="headerlink" href="#choosing-an-observation-summary-catalog" title="Link to this heading">#</a></h2>
 <p>We can pick out the name of the observation summary catalog we want by examining the <code class="docutils literal notranslate"><span class="pre">name</span></code> and
 description columns in the table above, or we can use a keyword search to find a more specific
 match. See the ‘<a class="reference internal" href="../heasarc_catalogs/finding_relevant_heasarc_catalog.html"><span class="doc">Find specific HEASARC catalogs using Python</span></a>’
@@ -692,7 +693,7 @@ tutorial for an explanation of keyword searches):</p>
 </div>
 </section>
 <section id="filtering-observations-by-distance-from-a-source">
-<h2>3. Filtering observations by distance from a source<a class="headerlink" href="#filtering-observations-by-distance-from-a-source" title="Link to this heading">#</a></h2>
+<span id="3-filtering-observations-by-distance-from-a-source"></span><h2>3. Filtering observations by distance from a source<a class="headerlink" href="#filtering-observations-by-distance-from-a-source" title="Link to this heading">#</a></h2>
 <p>One of the most common ways to select observations relevant to your science goal is to require
 the nominal central coordinate of the pointing (or ‘sky tile’, for all-sky surveys) to be
 within some radius of the source of interest.</p>
@@ -810,7 +811,7 @@ above query, as we defined those coordinates in the discussion above.</p>
 </div>
 </section>
 <section id="downloading-observation-data-files">
-<h2>4. Downloading observation data files<a class="headerlink" href="#downloading-observation-data-files" title="Link to this heading">#</a></h2>
+<span id="4-downloading-observation-data-files"></span><h2>4. Downloading observation data files<a class="headerlink" href="#downloading-observation-data-files" title="Link to this heading">#</a></h2>
 <p>Now that we’ve identified some observations that are relevant to our source of interest (see
 the end of <a class="reference internal" href="#filtering-observations-by-distance-from-a-source">Section 3</a>), we
 can move on to downloading their data files.</p>

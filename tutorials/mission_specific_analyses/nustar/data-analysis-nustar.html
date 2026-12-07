@@ -309,6 +309,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/cassiopeiaa_evolution_chandra_index.html">X-ray evolution of Cassiopeia A</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/0-python-intro-full-guide.html">Full Guide 0 – Python for this workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/1-data-acquisition-full-guide.html">Full Guide 1 – Identifying and downloading Chandra observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workshops/cassiopeiaa_evolution_chandra/2-fits-files-and-evolution-gif-full-guide.html">Full Guide 2 – Watching a supernova remnant evolve!</a></li>
 </ul>
 </details></li>
 </ul>
@@ -730,7 +731,7 @@ We note that the analyses performed in this notebook can also be run using the e
 </section>
 <hr class="docutils" />
 <section id="considering-the-steps-needed-to-extract-the-data-products">
-<h2>1. Considering the steps needed to extract the data products<a class="headerlink" href="#considering-the-steps-needed-to-extract-the-data-products" title="Link to this heading">#</a></h2>
+<span id="1-considering-the-steps-needed-to-extract-the-data-products"></span><h2>1. Considering the steps needed to extract the data products<a class="headerlink" href="#considering-the-steps-needed-to-extract-the-data-products" title="Link to this heading">#</a></h2>
 <p>The steps we will follow are:</p>
 <ul class="simple">
 <li><p>Find and download the data.</p></li>
@@ -739,7 +740,7 @@ We note that the analyses performed in this notebook can also be run using the e
 </ul>
 </section>
 <section id="find-and-download-data">
-<h2>2. Find and download Data<a class="headerlink" href="#find-and-download-data" title="Link to this heading">#</a></h2>
+<span id="2-find-and-download-data"></span><h2>2. Find and download Data<a class="headerlink" href="#find-and-download-data" title="Link to this heading">#</a></h2>
 <p>HEASARC data holdings can be accessed in many different ways. The <code class="docutils literal notranslate"><span class="pre">astroquery</span></code> and <code class="docutils literal notranslate"><span class="pre">pyvo</span></code> modules provide a variety of ways to access our data when using Python.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">astroquery</span></code> - provides high-level access with convenience functions for general usage.</p></li>
@@ -897,7 +898,7 @@ INFO: downloading s3://nasa-heasarc/nustar/data/obs/00/6/60001110002/ [astroquer
 </section>
 </section>
 <section id="data-reduction">
-<h2>3. Data Reduction<a class="headerlink" href="#data-reduction" title="Link to this heading">#</a></h2>
+<span id="3-data-reduction"></span><h2>3. Data Reduction<a class="headerlink" href="#data-reduction" title="Link to this heading">#</a></h2>
 <p>Next, we use <code class="docutils literal notranslate"><span class="pre">nupipeline</span></code> (<a class="reference external" href="https://heasarc.gsfc.nasa.gov/lheasoft/ftools/caldb/help/nupipeline.html">see the pipeline description here</a>) to process the raw observation into a set of science-ready data products.</p>
 <p>As we show in the <a class="reference internal" href="../../useful_high_energy_tools/heasoftpy/heasoftpy-getting-started.html"><span class="doc">HEASoftPy Getting Started</span></a> tutorial, we can either call <code class="docutils literal notranslate"><span class="pre">hsp.nupipeline</span></code> or create an instance of <code class="docutils literal notranslate"><span class="pre">hsp.HSPTask</span></code>. Here, we use the former</p>
 <p>Note that to run <code class="docutils literal notranslate"><span class="pre">nupipeline</span></code>, only three parameters are needed: <code class="docutils literal notranslate"><span class="pre">indir</span></code>, <code class="docutils literal notranslate"><span class="pre">outdir</span></code> and <code class="docutils literal notranslate"><span class="pre">steminput</span></code>. By default, calling the task will also query for other parameters. We can instruct the task to use default values by setting <code class="docutils literal notranslate"><span class="pre">noprompt=True</span></code>.</p>
@@ -7527,7 +7528,7 @@ identically named event list for FPMB):</p>
 </ul>
 </section>
 <section id="extracting-a-light-curve">
-<h2>4. Extracting a light curve<a class="headerlink" href="#extracting-a-light-curve" title="Link to this heading">#</a></h2>
+<span id="4-extracting-a-light-curve"></span><h2>4. Extracting a light curve<a class="headerlink" href="#extracting-a-light-curve" title="Link to this heading">#</a></h2>
 <p>Now that we have data processed, we can proceed and extract a light curve for the
 source. For this, we use the HEASoft <code class="docutils literal notranslate"><span class="pre">nuproducts</span></code> task (see <a class="reference external" href="https://heasarc.gsfc.nasa.gov/lheasoft/ftools/caldb/help/nuproducts.html">the <code class="docutils literal notranslate"><span class="pre">nuproducts</span></code> documentation</a> for details).</p>
 <section id="setting-up-source-and-background-extraction-regions">
@@ -7684,7 +7685,7 @@ higher than 0.5:</p>
 </section>
 </section>
 <section id="extracting-the-spectrum">
-<h2>5. Extracting the spectrum<a class="headerlink" href="#extracting-the-spectrum" title="Link to this heading">#</a></h2>
+<span id="5-extracting-the-spectrum"></span><h2>5. Extracting the spectrum<a class="headerlink" href="#extracting-the-spectrum" title="Link to this heading">#</a></h2>
 <p>In a similar way, we use <code class="docutils literal notranslate"><span class="pre">nuproducts</span></code> to extract the source and background spectra:</p>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
@@ -7753,7 +7754,7 @@ signal-to-noise ratio of 6 is reached:</p>
 </div>
 </section>
 <section id="using-pyxspec-to-load-fit-and-plot-a-spectrum">
-<h2>6. Using PyXspec to load, fit, and plot a spectrum<a class="headerlink" href="#using-pyxspec-to-load-fit-and-plot-a-spectrum" title="Link to this heading">#</a></h2>
+<span id="6-using-pyxspec-to-load-fit-and-plot-a-spectrum"></span><h2>6. Using PyXspec to load, fit, and plot a spectrum<a class="headerlink" href="#using-pyxspec-to-load-fit-and-plot-a-spectrum" title="Link to this heading">#</a></h2>
 <p>Our next step is to load the spectrum into PyXspec (a Python-based interface to the
 ubiquitous X-ray spectral fitting tool, XSPEC). Alternatively, you could switch to
 your terminal and use <code class="docutils literal notranslate"><span class="pre">xspec</span></code> in the command line.</p>
