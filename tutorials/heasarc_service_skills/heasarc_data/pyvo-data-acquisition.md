@@ -4,7 +4,7 @@ authors:
   affiliations: ['University of Maryland, College Park', 'HEASARC, NASA Goddard']
 - name: David Turner
   affiliations: ['University of Maryland, Baltimore County', 'HEASARC, NASA Goddard']
-date: '2026-02-09'
+date: '2026-12-06'
 file_format: mystnb
 jupytext:
   text_representation:
@@ -46,7 +46,8 @@ We will find all NuSTAR observations of **3C 105** that have an exposure of less
 
 ### Runtime
 
-As of 9th February 2026, this notebook takes ~60 s to run to completion on Fornax using the 'Default Astrophysics' image and the ‘small’ server with 8GB RAM/ 2 cores.
+As of 9th February 2026, this notebook takes ~60 s to run to completion on Fornax using the 'Default Astrophysics'
+image and the ‘small’ server with 8GB RAM/ 2 cores.
 
 ## Imports
 
@@ -188,6 +189,7 @@ call, we have to loop through the results to filter them, rather than applying a
 boolean mask as we might for Astropy `Table` or Pandas `DataFrame` objects:
 
 ```{code-cell} python
+# List comprehension is the easiest way to filter these objects
 obs_to_explore = [row for row in search_result if row["exposure_a"] <= 10000]
 obs_to_explore
 ```
@@ -287,7 +289,7 @@ Author: Abdu Zoghbi, HEASARC Staff Scientist
 
 Author: David Turner, HEASARC Staff Scientist
 
-Updated On: 2026-02-09
+Updated On: 2026-12-06
 
 +++
 
