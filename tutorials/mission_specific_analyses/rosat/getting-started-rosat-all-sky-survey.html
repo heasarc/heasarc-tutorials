@@ -585,11 +585,11 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-supporting-file-paths-to-spectrum-headers">Adding supporting file paths to spectrum headers</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting-spectral-models-using-pyxspec">5. Fitting spectral models using PyXSPEC</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-pyxspec">Setting up PyXSPEC</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting-spectral-models-using-pyxspec">5. Fitting spectral models using PyXspec</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-pyxspec">Setting up PyXspec</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-spectra-and-fitting-models">Loading spectra and fitting models</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-fitted-spectra">Visualizing fitted spectra</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-pyxspec-fit-results">Saving PyXSPEC fit results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-pyxspec-fit-results">Saving PyXspec fit results</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#briefly-examining-the-fit-results">Briefly examining the fit results</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#blackbody-temperature">Blackbody temperature</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#power-law-index">Power-law index</a></li>
@@ -624,7 +624,7 @@
 <li><p>Identify and fetch ROSAT All-Sky Survey (RASS) data relevant to a sample of sources.</p></li>
 <li><p>Examine pregenerated RASS images.</p></li>
 <li><p>Generate new RASS images with custom spatial binning and energy bands.</p></li>
-<li><p>Acquire the ROSAT-PSPCC Redistribution Matrix File (RMF), extract RASS spectra, and generate Ancillary Response Files (ARFs) for a sample of sources; then fit models using PyXSPEC and extract results.</p></li>
+<li><p>Acquire the ROSAT-PSPCC Redistribution Matrix File (RMF), extract RASS spectra, and generate Ancillary Response Files (ARFs) for a sample of sources; then fit models using PyXspec and extract results.</p></li>
 </ul>
 </section>
 <section id="introduction">
@@ -684,7 +684,7 @@ analyze the data, rather than rely solely on catalogs, may help you with your ow
 <li><p>Visualizations of pre-processed RASS images.</p></li>
 <li><p>Newly generated RASS images.</p></li>
 <li><p>Source/background region files and spectra.</p></li>
-<li><p>Result table from fitting spectral models using PyXSPEC, and accompanying visualizations of spectra.</p></li>
+<li><p>Result table from fitting spectral models using PyXspec, and accompanying visualizations of spectra.</p></li>
 </ul>
 </section>
 <section id="runtime">
@@ -724,15 +724,11 @@ analyze the data, rather than rely solely on catalogs, may help you with your ow
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.12/site-packages/xga/utils.py:39: DeprecationWarning: The XGA 'find_all_wcs' function should be imported from imagetools.misc, in the future it will be removed from utils.
-  warn(message, DeprecationWarning)
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/utils.py:619: UserWarning: SAS_DIR environment variable is not set, unable to verify SAS is present on system, as such all functions in xga.sas will not work.
-  warn("SAS_DIR environment variable is not set, unable to verify SAS is present on system, as such "
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/__init__.py:6: UserWarning: This is the first time you've used XGA; to use most functionality you will need to configure /home/jovyan/.config/xga/xga.cfg to match your setup, though you can use product classes regardless.
-  from .utils import xga_conf, CENSUS, OUTPUT, NUM_CORES, XGA_EXTRACT, BASE_XSPEC_SCRIPT, CROSS_ARF_XSPEC_SCRIPT, \
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/products/relation.py:12: DeprecationWarning: `scipy.odr` is deprecated as of version 1.17.0 and will be removed in SciPy 1.19.0. Please use `https://pypi.org/project/odrpack/` instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/site-packages/xga/__init__.py:19: UserWarning: This is the first time you've used XGA; to use most functionality you will need to configure /home/jovyan/.config/xga/xga.cfg to match your setup, though you can use product classes regardless.
+  _prep_xga_config_file()
+/opt/envs/heasoft/lib/python3.13/site-packages/xga/products/relation.py:13: DeprecationWarning: `scipy.odr` is deprecated as of version 1.17.0 and will be removed in SciPy 1.19.0. Please use `https://pypi.org/project/odrpack/` instead.
   import scipy.odr as odr
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/products/relation.py:12: DeprecationWarning: `scipy.odr` is deprecated as of version 1.17.0 and will be removed in SciPy 1.19.0. Please use `https://pypi.org/project/odrpack/` instead.
+/opt/envs/heasoft/lib/python3.13/site-packages/xga/products/relation.py:13: DeprecationWarning: `scipy.odr` is deprecated as of version 1.17.0 and will be removed in SciPy 1.19.0. Please use `https://pypi.org/project/odrpack/` instead.
   import scipy.odr as odr
 </pre></div>
 </div>
@@ -1210,19 +1206,25 @@ we will access using the Astroquery Python module (<a class="reference external"
 <h3>Getting the CARMENES catalog from VizieR<a class="headerlink" href="#getting-the-carmenes-catalog-from-vizier" title="Link to this heading">#</a></h3>
 <p>We have already <a class="reference internal" href="#imports">imported</a> the <code class="docutils literal notranslate"><span class="pre">Vizier</span></code> class from Astroquery, so we can now
 set up an instance of it (with some non-default arguments) that can be used to fetch
-our catalog of interest.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">row_limit=-1</span></code> argument tells Astroquery to return all rows from the catalog, and
-the <code class="docutils literal notranslate"><span class="pre">columns=[&quot;**&quot;,</span> <span class="pre">&quot;_RAJ2000&quot;,</span> <span class="pre">&quot;_DEJ2000&quot;]</span></code> tells it to also return every column (as
-well as the VizieR-standard decimal degree RA and Dec values):</p>
+our catalog of interest:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">row_limit=-1</span></code> - tells Astroquery to return all rows from the catalog.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">columns=[&quot;**&quot;,</span> <span class="pre">&quot;_RAJ2000&quot;,</span> <span class="pre">&quot;_DEJ2000&quot;]</span></code> tells it to also return every column (as well as the VizieR-standard decimal degree RA and Dec values).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vizier_server=&quot;vizier.cfa.harvard.edu&quot;</span></code> - Tells Astroquery to use the CfA’s mirror of VizieR.</p></li>
+</ul>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">viz</span> <span class="o">=</span> <span class="n">Vizier</span><span class="p">(</span><span class="n">row_limit</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"**"</span><span class="p">,</span> <span class="s2">"_RAJ2000"</span><span class="p">,</span> <span class="s2">"_DEJ2000"</span><span class="p">])</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">viz</span> <span class="o">=</span> <span class="n">Vizier</span><span class="p">(</span>
+    <span class="n">row_limit</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"**"</span><span class="p">,</span> <span class="s2">"_RAJ2000"</span><span class="p">,</span> <span class="s2">"_DEJ2000"</span><span class="p">],</span>
+    <span class="n">vizier_server</span><span class="o">=</span><span class="s2">"vizier.cfa.harvard.edu"</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="n">viz</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;astroquery.vizier.core.VizierClass at 0x74fcec9b4770&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;astroquery.vizier.core.VizierClass at 0x7ab87af9e0d0&gt;
 </pre></div>
 </div>
 </div>
@@ -1235,7 +1237,7 @@ matches. To narrow them down further, we can display the short description of ea
 returned catalog:</p>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cat_search</span> <span class="o">=</span> <span class="n">viz</span><span class="o">.</span><span class="n">find_catalogs</span><span class="p">([</span><span class="s2">"CARMENES"</span><span class="p">,</span> <span class="s2">"input"</span><span class="p">])</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cat_search</span> <span class="o">=</span> <span class="n">viz</span><span class="o">.</span><span class="n">find_catalogs</span><span class="p">([</span><span class="s2">"CARMENES"</span><span class="p">])</span>
 
 <span class="c1"># Return is an ordered dictionary, with bibcode keys and catalog object values</span>
 <span class="k">for</span> <span class="n">cur_bibcode</span><span class="p">,</span> <span class="n">cur_cat</span> <span class="ow">in</span> <span class="n">cat_search</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -1244,15 +1246,67 @@ returned catalog:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>J/A+A/577/A128 - CARMENES input catalogue of M dwarfs. I (Alonso-Floriano+, 2015)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>J/ApJ/900/42 - CARMENES obs. of the binary system LB-1 (Liu+, 2020)
+J/A+A/577/A128 - CARMENES input catalogue of M dwarfs. I (Alonso-Floriano+, 2015)
 J/A+A/597/A47 - CARMENES input catalogue of M dwarfs II (Cortes-Contreras+ 2017)
+J/A+A/609/A117 - CARMENES radial velocity curves of 7 M-dwarf (Trifonov+, 2018)
+J/A+A/609/L5 - HD147379 b velocity curve (Reiners+, 2018)
+J/A+A/612/A49 - 324 CARMENES M dwarfs velocities (Reiners+, 2018)
 J/A+A/614/A76 - CARMENES input catalogue of M dwarfs. III. (Jeffers+, 2018)
+J/A+A/614/A122 - Radial-velocity of CARMENES M dwarfs (Tal-Or+, 2018)
+J/A+A/615/A6 - Photospheric parameters of CARMENES stars (Passegger+, 2018)
+J/A+A/618/A115 - HD 147379 radial velocities (Kaminski+, 2018)
+J/A+A/619/A32 - CARMENES SB2 orbital parameters (Baroch+, 2018)
+J/A+A/620/A171 - Radial velocities of GJ 3779 and GJ 1265 (Luque+, 2018)
+J/A+A/621/A49 - K2-18 HARPS time-series (Cloutier+, 2019)
 J/A+A/621/A126 - CARMENES input catalogue of M dwarfs. IV. (Diez Alonso+ 2019)
+J/A+A/622/A153 - GJ 4276 radial velocity curve (Nagel+, 2019)
+J/A+A/623/A44 - CARMENES M-dwarfs activity indicators (Schoefer+, 2019)
+J/A+A/624/A123 - Gl 49 radial velocities and activity indicators (Perger+, 2019)
+J/A+A/625/A68 - Radii and masses of the CARMENES targets (Schweitzer+, 2019)
+J/A+A/627/A49 - Teegarden's Star RV and H{alpha} curves (Zechmeister+, 2019)
+J/A+A/627/A116 - LSPM J2116+0234 and GJ 686 radial velocities (Lalitha+, 2019)
+J/A+A/627/A161 - CARMENES stars multi wavelength measurements (Passegger+, 2019)
+J/A+A/632/A24 - HeI IR triplet measurements for M dwarfs (Fuhrmeister+, 2019)
+J/A+A/636/A36 - Absolute radial velocities of CARMENES M dwarfs (Lafarga+, 2020)
+J/A+A/636/A119 - YZ Ceti CARMENES and HARPS radial velocity curve (Stock+, 2020)
+J/A+A/637/A93 - HD 79211 CARMENES radial velocities (Gonzalez-Alvarez+, 2020)
+J/A+A/640/A52 - M dwarfs HeI infrared triplet variability (Fuhrmeister+, 2020)
 J/A+A/642/A115 - CARMENES input catalogue of M dwarfs. V. (Cifuentes+, 2020)
+J/A+A/643/A112 - CARMENES VIS RVs of 3 M dwarfs (Stock+, 2020)
+J/A+A/644/A127 - LP714-47 (TOI 442) radial velocity curve (Dreizler+, 2020)
+J/A+A/648/A20 - GJ 740 radial velocities (Toledo-Padron+, 2021)
+J/A+A/649/L12 - GJ 1151 radial velocity curve (Perger+, 2021)
+J/A+A/650/A188 - G 264-012 and Gl 393 radial velocity curves (Amado+, 2021)
+J/A+A/652/A28 - Activity indicators across the M dwarf domain (Lafarga+, 2021)
 J/A+A/652/A116 - CARMENES time-resolved CaII H&amp;K catalog (Perdelwitz+, 2021)
+J/A+A/654/A118 - Vanadium measurements for 135 M dwarfs (Shan+, 2021)
+J/A+A/656/A162 - CARMENES stellar atmospheric parameters (Marfil+, 2021)
+J/A+A/657/A125 - KI diagnostic capabilities for M dwarfs (Fuhrmeister+, 2022)
+J/A+A/663/A48 - Two Saturn-mass planets around M dwarfs (Quirrenbach+, 2022)
+J/A+A/666/A143 - AD Leo RV and stellar activity indices (Kossakowski+, 2022)
+J/A+A/670/A84 - Wolf 1069 RV and stellar activity indices (Kossakowski+, 2023)
+J/A+A/670/A139 - CARMENES search for exoplanets around M dwarfs (Ribas+, 2023)
+J/A+A/671/A50 - GJ 1151 CARMENES and HARPS-N data (Blanco-Pozo+, 2023)
+J/A+A/673/A105 - Deep Transfer Learning of Teff and [M/H] (Bello-Garcia+, 2023)
+J/A+A/674/A61 - Line-by-line sensitivity to activity in M dwarf (Lafarga+, 2023)
+J/A+A/675/A141 - HN Lib radial velocities (Gonzalez-Alvarez+, 2023)
+J/A+A/678/A1 - Paschen lines in M dwarfs chromospheres (Fuhrmeister+, 2023)
+J/A+A/680/A28 - GJ 724 and GJ 3988 RV timeseries (Gorrini+, 2023)
+J/A+A/680/A73 - CARMENES M dwarf template library (Nagel+ 2023)
 J/A+A/684/A9 - Rotation periods for 261 M dwarfs (Shan+, 2024)
+J/A+A/687/A205 - Stellar parameters of 286 CARMENES M dwarfs (Mas-Buitrago+, 2024)
+J/A+A/688/A112 - GJ 581 RVs and activity indices (von Stauffenberg+, 2024)
+J/A+A/689/A223 - CARMENES Mg and Si abundances (Tabernero+, 2024)
+J/A+A/692/A138 - Radial velocity jitter in cool stars (Ruh+, 2024)
 J/A+A/692/A206 - CARMENES input cat. of M dwarfs VIII (Cortes-Contreras+, 2024)
 J/A+A/693/A228 - CARMENES input catalogue of M dwarfs. IX. (Cifuentes+, 2025)
+J/A+A/696/A27 - CARMENES. Dependence of RV measurements (Jeffers+, 2025)
+J/A+A/700/A216 - Ross 176 phot., RVs, activity indices (Geraldia-Gonzalez+, 2025)
+J/A+A/700/A242 - RV and photometry of 5 M dwarfs (Morales+, 2025)
+J/A+A/709/A244 - CARMENES M dwarfs projected rotational velocities (Varas+, 2026)
+J/AJ/155/257 - Photometry &amp; RV follow-up observations of K2-18 (Sarkis+, 2018)
+J/MNRAS/545/F1703 - RV data for Gliese 12 (Turner+, 2026)
 </pre></div>
 </div>
 </div>
@@ -1292,7 +1346,7 @@ catalog.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=753</i>
-<table id="table128629652048256" class="table-striped table-bordered table-condensed">
+<table id="table134926849994224" class="table-striped table-bordered table-condensed">
 <thead><tr><th>_RAJ2000</th><th>_DEJ2000</th><th>recno</th><th>No</th><th>Karmn</th><th>Name</th><th>Gl/GJ</th><th>RAJ2000</th><th>DEJ2000</th><th>Jmag</th><th>Date</th><th>Nexp</th><th>texp</th><th>Nexp2</th><th>texp2</th><th>PC1</th><th>TiO2</th><th>TiO5</th><th>VO</th><th>Col-M</th><th>CaH2</th><th>CaH3</th><th>zeta</th><th>pEWa</th><th>e_pEWa</th><th>E_pEWa</th><th>SpTl</th><th>r_SpTl</th><th>l_SpTb</th><th>SpTb</th><th>l_SpTc</th><th>SpTc</th><th>SpT2</th><th>SpT5</th><th>SpTP</th><th>SpTR</th><th>SpTC</th><th>l_SpT</th><th>SpT</th><th>Simbad</th></tr></thead>
 <thead><tr><th>deg</th><th>deg</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th>mag</th><th></th><th></th><th>s</th><th></th><th>s</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th>0.1 nm</th><th>0.1 nm</th><th>0.1 nm</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead>
 <thead><tr><th>float64</th><th>float64</th><th>int32</th><th>int16</th><th>str13</th><th>str23</th><th>str8</th><th>str11</th><th>str11</th><th>float32</th><th>str10</th><th>uint8</th><th>float32</th><th>uint8</th><th>int16</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>str15</th><th>str16</th><th>str2</th><th>float32</th><th>str2</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>str1</th><th>str7</th><th>str6</th></tr></thead>
@@ -1341,12 +1395,11 @@ search for the right service:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;DALResultsTable length=1&gt;
-              ivoid                    res_type     ... cap_descriptions
-                                                    ...                 
-              object                    object      ...      object     
---------------------------------- ----------------- ... ----------------
-ivo://nasa.heasarc/services/xamin vs:catalogservice ...                 
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;DALResultsTable length=0&gt;
+ivoid  res_type short_name res_title ... intf_types intf_roles cap_descriptions
+                                     ...                                       
+object  object    object     object  ...   object     object        object     
+------ -------- ---------- --------- ... ---------- ---------- ----------------
 </pre></div>
 </div>
 </div>
@@ -1354,10 +1407,20 @@ ivo://nasa.heasarc/services/xamin vs:catalogservice ...
 <p>We can extract the first entry from that search return, and we have our connection!</p>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">heasarc_vo</span> <span class="o">=</span> <span class="n">tap_services</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">heasarc_vo</span> <span class="o">=</span> <span class="n">tap_services</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">service</span>
+<span class="k">except</span> <span class="ne">IndexError</span><span class="p">:</span>
+    <span class="n">heasarc_vo</span> <span class="o">=</span> <span class="n">vo</span><span class="o">.</span><span class="n">dal</span><span class="o">.</span><span class="n">TAPService</span><span class="p">(</span><span class="s2">"https://heasarc.gsfc.nasa.gov/xamin/vo/tap"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>We have added a try-except above to account for the possibility that nothing is returned
+from the <code class="docutils literal notranslate"><span class="pre">vo.regsearch(...)</span></code> call due to ongoing problems at the IVOA. If we fail
+to find the HEASARC service from the search, we define it manually using a hardcoded
+URL.</p>
 </div>
 </section>
 <section id="writing-a-query-to-match-carmenes-to-2rxs">
@@ -1486,7 +1549,7 @@ argument must match the name of the table in the query
 <a class="reference internal" href="#writing-a-query-to-match-carmenes-to-2rxs">defined previously</a>.</p>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">carm_2rxs_match</span> <span class="o">=</span> <span class="n">heasarc_vo</span><span class="o">.</span><span class="n">service</span><span class="o">.</span><span class="n">run_sync</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">uploads</span><span class="o">=</span><span class="p">{</span><span class="s2">"carmenes"</span><span class="p">:</span> <span class="n">carm_cat</span><span class="p">})</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">carm_2rxs_match</span> <span class="o">=</span> <span class="n">heasarc_vo</span><span class="o">.</span><span class="n">run_sync</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">uploads</span><span class="o">=</span><span class="p">{</span><span class="s2">"carmenes"</span><span class="p">:</span> <span class="n">carm_cat</span><span class="p">})</span>
 </pre></div>
 </div>
 </div>
@@ -1501,7 +1564,7 @@ argument must match the name of the table in the query
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=83</i>
-<table id="table128629649705392" class="table-striped table-bordered table-condensed">
+<table id="table134926847282224" class="table-striped table-bordered table-condensed">
 <thead><tr><th>rasscat___row</th><th>rasscat_entry_number</th><th>rasscat_name</th><th>rasscat_skyfield_number</th><th>rasscat_skyfield_source_number</th><th>rasscat_detection_likelihood</th><th>rasscat_counts</th><th>rasscat_counts_error</th><th>rasscat_count_rate</th><th>rasscat_count_rate_error</th><th>rasscat_exposure</th><th>rasscat_ra</th><th>rasscat_dec</th><th>rasscat_lii</th><th>rasscat_bii</th><th>rasscat_lambda</th><th>rasscat_beta</th><th>rasscat_source_extent</th><th>rasscat_source_extent_error</th><th>rasscat_source_extent_prob</th><th>rasscat_hardness_ratio_1</th><th>rasscat_hardness_ratio_1_error</th><th>rasscat_hardness_ratio_2</th><th>rasscat_hardness_ratio_2_error</th><th>rasscat_unique_flag</th><th>rasscat_extended_region_flag</th><th>rasscat_nearby_src_det_flag</th><th>rasscat_source_quality_flag</th><th>rasscat_max_amplitude</th><th>rasscat_mean_count_rate</th><th>rasscat_mean_count_rate_error</th><th>rasscat_lc_counts</th><th>rasscat_min_count_rate</th><th>rasscat_min_count_rate_error</th><th>rasscat_max_count_rate</th><th>rasscat_max_count_rate_error</th><th>rasscat_lc_chi2</th><th>rasscat_excess_variance</th><th>rasscat_excess_variance_error</th><th>rasscat_excess_variance_sigma</th><th>rasscat_nh_gal</th><th>rasscat_plaw_nh</th><th>rasscat_plaw_nh_error</th><th>rasscat_plaw_norm</th><th>rasscat_plaw_norm_error</th><th>rasscat_plaw_photon_index</th><th>rasscat_plaw_photon_index_error</th><th>rasscat_plaw_count_rate</th><th>rasscat_plaw_flux</th><th>rasscat_plaw_chi2_reduced</th><th>rasscat_plaw_chi2</th><th>rasscat_plaw_number_data_pts</th><th>rasscat_plaw_dof</th><th>rasscat_mekal_nh</th><th>rasscat_mekal_nh_error</th><th>rasscat_mekal_norm</th><th>rasscat_mekal_norm_error</th><th>rasscat_mekal_temperature</th><th>rasscat_mekal_temperature_error</th><th>rasscat_mekal_count_rate</th><th>rasscat_mekal_flux</th><th>rasscat_mekal_chi2_reduced</th><th>rasscat_mekal_chi2</th><th>rasscat_mekal_number_data_pts</th><th>rasscat_mekal_dof</th><th>rasscat_bb_nh</th><th>rasscat_bb_nh_error</th><th>rasscat_bb_norm</th><th>rasscat_bb_norm_error</th><th>rasscat_bb_temperature</th><th>rasscat_bb_temperature_error</th><th>rasscat_bb_count_rate</th><th>rasscat_bb_flux</th><th>rasscat_bb_chi2_reduced</th><th>rasscat_bb_chi2</th><th>rasscat_bb_number_data_pts</th><th>rasscat_bb_dof</th><th>rasscat_x_pixel</th><th>rasscat_x_pixel_error</th><th>rasscat_y_pixel</th><th>rasscat_y_pixel_error</th><th>rasscat_x_sky_pixel</th><th>rasscat_y_sky_pixel</th><th>rasscat_extraction_radius</th><th>rasscat_extraction_radius_frac</th><th>rasscat_total_photons</th><th>rasscat_bkg_in_extr_reg</th><th>rasscat_vignetting_factor</th><th>rasscat_remarks</th><th>rasscat_band_a_tot_counts</th><th>rasscat_band_b_tot_counts</th><th>rasscat_band_c_tot_counts</th><th>rasscat_band_d_tot_counts</th><th>rasscat_band_a_bkg_counts</th><th>rasscat_band_b_bkg_counts</th><th>rasscat_band_c_bkg_counts</th><th>rasscat_band_d_bkg_counts</th><th>rasscat_remaining_bkg_area</th><th>rasscat_band_a_counts</th><th>rasscat_band_b_counts</th><th>rasscat_band_c_counts</th><th>rasscat_band_d_counts</th><th>rasscat_xmmsl1_number_ctrprts</th><th>rasscat_xmmsl1_nearest</th><th>rasscat_xmmsl1_separation</th><th>rasscat_xmmsl1_name</th><th>rasscat_xmmsl1_ra</th><th>rasscat_xmmsl1_dec</th><th>rasscat_xmmsl1_bb_count_rate</th><th>rasscat_xmmsl1_bb_count_rate_err</th><th>rasscat_xmmsl1_sb_count_rate</th><th>rasscat_xmmsl1_sb_count_rate_err</th><th>rasscat_threexmm_number_ctrprts</th><th>rasscat_threexmm_nearest</th><th>rasscat_threexmm_separation</th><th>rasscat_threexmm_name</th><th>rasscat_threexmm_ra</th><th>rasscat_threexmm_dec</th><th>rasscat_threexmm_count_rate</th><th>rasscat_threexmm_count_rate_err</th><th>rasscat_threexmm_flux</th><th>rasscat_threexmm_flux_error</th><th>rasscat_tworxp_number_ctrprts</th><th>rasscat_tworxp_nearest</th><th>rasscat_tworxp_separation</th><th>rasscat_tworxp_name</th><th>rasscat_tworxp_ra</th><th>rasscat_tworxp_dec</th><th>rasscat_tworxp_count_rate</th><th>rasscat_tworxp_count_rate_error</th><th>rasscat_tworxp_exposure</th><th>rasscat_tworxp_obsid</th><th>rasscat_onerxs_number_ctrprts</th><th>rasscat_onerxs_nearest</th><th>rasscat_onerxs_separation</th><th>rasscat_onerxs_name</th><th>rasscat_onerxs_ra</th><th>rasscat_onerxs_dec</th><th>rasscat_onerxs_count_rate</th><th>rasscat_onerxs_count_rate_error</th><th>rasscat_onerxs_counts</th><th>rasscat_onerxs_counts_error</th><th>rasscat_onerxs_det_likelihood</th><th>rasscat_onerxs_exposure</th><th>rasscat_onerxs_hr_1</th><th>rasscat_onerxs_hr_1_error</th><th>rasscat_onerxs_hr_2</th><th>rasscat_onerxs_hr_2_error</th><th>rasscat_veron_number_ctrprts</th><th>rasscat_veron_nearest</th><th>rasscat_veron_separation</th><th>rasscat_veron_name</th><th>rasscat_veron_type</th><th>rasscat_veron_vmag</th><th>rasscat_veron_redshift</th><th>rasscat_veron_source_number</th><th>rasscat_veron_ra</th><th>rasscat_veron_dec</th><th>rasscat_tycho2_number_ctrprts</th><th>rasscat_tycho2_nearest</th><th>rasscat_tycho2_separation</th><th>rasscat_tycho2_ra</th><th>rasscat_tycho2_dec</th><th>rasscat_tycho2_source_number</th><th>rasscat_tycho2_vmag</th><th>rasscat_tycho2_bmag</th><th>rasscat_tycho2_tyc1_number</th><th>rasscat_tycho2_tyc2_number</th><th>rasscat_tycho2_tyc3_number</th><th>rasscat_bsc_number_ctrprts</th><th>rasscat_bsc_nearest</th><th>rasscat_bsc_separation</th><th>rasscat_bsc_ra</th><th>rasscat_bsc_dec</th><th>rasscat_bsc_vmag</th><th>rasscat_bsc_spect_type</th><th>rasscat_bsc_source_number</th><th>rasscat_hd_source_number</th><th>rasscat_hmxb_number_ctrprts</th><th>rasscat_hmxb_nearest</th><th>rasscat_hmxb_separation</th><th>rasscat_hmxb_name</th><th>rasscat_hmxb_alt_name</th><th>rasscat_hmxb_ra</th><th>rasscat_hmxb_dec</th><th>rasscat_hmxb_vmag</th><th>rasscat_lmxb_number_ctrprts</th><th>rasscat_lmxb_nearest</th><th>rasscat_lmxb_separation</th><th>rasscat_lmxb_name</th><th>rasscat_lmxb_alt_name</th><th>rasscat_lmxb_ra</th><th>rasscat_lmxb_dec</th><th>rasscat_lmxb_vmag</th><th>rasscat_atnf_number_ctrprts</th><th>rasscat_atnf_nearest</th><th>rasscat_atnf_separation</th><th>rasscat_atnf_name</th><th>rasscat_atnf_ra</th><th>rasscat_atnf_dec</th><th>rasscat_atnf_pulsar_type</th><th>rasscat_atnf_pulse_period</th><th>rasscat_fuhr_number_ctrprts</th><th>rasscat_fuhr_nearest</th><th>rasscat_fuhr_separation</th><th>rasscat_fuhr_name</th><th>rasscat_fuhr_ra</th><th>rasscat_fuhr_dec</th><th>rasscat_fuhr_source_number</th><th>rasscat_onesxps_number_ctrprts</th><th>rasscat_onesxps_nearest</th><th>rasscat_onesxps_separation</th><th>rasscat_onesxps_ra</th><th>rasscat_onesxps_dec</th><th>rasscat_onesxps_exposure</th><th>rasscat_onesxps_det_flag</th><th>rasscat_onesxps_total_det_flag</th><th>rasscat_onesxps_soft_det_flag</th><th>rasscat_onesxps_medium_det_flag</th><th>rasscat_onesxps_hard_det_flag</th><th>rasscat_onesxps_source_number</th><th>rasscat_onesxps_count_rate</th><th>rasscat_onesxps_count_rate_error</th><th>rasscat_onerxh_number_ctrprts</th><th>rasscat_onerxh_nearest</th><th>rasscat_onerxh_separation</th><th>rasscat_onerxh_name</th><th>rasscat_onerxh_ra</th><th>rasscat_onerxh_dec</th><th>rasscat_onerxh_count_rate</th><th>rasscat_onerxh_count_rate_error</th><th>rasscat_onerxh_exposure</th><th>rasscat_onerxh_snr</th><th>rasscat_flem_number_ctrprts</th><th>rasscat_flem_nearest</th><th>rasscat_flem_separation</th><th>rasscat_flem_name</th><th>rasscat_flem_ra</th><th>rasscat_flem_dec</th><th>rasscat_flem_type</th><th>rasscat_flem_wfc_detection_flag</th><th>rasscat_flem_count_rate</th><th>rasscat_flem_count_rate_error</th><th>rasscat_wdcat_number_ctrprts</th><th>rasscat_wdcat_nearest</th><th>rasscat_wdcat_separation</th><th>rasscat_wdcat_name</th><th>rasscat_wdcat_ra</th><th>rasscat_wdcat_dec</th><th>rasscat_wdcat_vmag</th><th>rasscat_wdcat_vsphot</th><th>rasscat_sdss_number_ctrprts</th><th>rasscat_sdss_nearest</th><th>rasscat_sdss_separation</th><th>rasscat_sdss_name</th><th>rasscat_sdss_ra</th><th>rasscat_sdss_dec</th><th>rasscat_sdss_lambda</th><th>rasscat_sdss_beta</th><th>rasscat_tworxs_number_ctrprts</th><th>rasscat_tworxs_nearest_src_num</th><th>rasscat_tworxs_nearest_src_index</th><th>rasscat_tworxs_separation</th><th>rasscat_tworxs_skyfield_number</th><th>rasscat_tworxs_skyfield_src_num</th><th>rasscat_tworxs_det_likelihood</th><th>rasscat_tworxs_count_rate</th><th>rasscat_tworxs_ra</th><th>rasscat_tworxs_dec</th><th>rasscat_tworxs_subfield_det_cell</th><th>rasscat_tworxs_nearby_flag</th><th>rasscat_tworxs_selected_bkg</th><th>rasscat_tworxs_x_pixel_sky_bkg1</th><th>rasscat_tworxs_y_pixel_sky_bkg1</th><th>rasscat_tworxs_x_pixel_sky_bkg2</th><th>rasscat_tworxs_y_pixel_sky_bkg2</th><th>rasscat_onerxs_bkg_count_rate</th><th>rasscat_tworxs_bkg_count_rate</th><th>rasscat_var_flag</th><th>rasscat_count_rate_6s</th><th>rasscat_count_rate_6s_error</th><th>rasscat_excess_var_6s</th><th>rasscat_excess_var_6s_error</th><th>rasscat_number_pts_in_lc</th><th>rasscat_number_pts_lessthan_6s</th><th>rasscat_number_pts_lessthan_1s</th><th>rasscat_number_pts_gtrthan_6s</th><th>rasscat_min_count_rate_6s</th><th>rasscat_max_count_rate_6s</th><th>rasscat_min_count_rate_6s_error</th><th>rasscat_max_count_rate_6s_error</th><th>rasscat_counts_notused_6</th><th>rasscat_excess_var_lessthan_6</th><th>rasscat_sum_count_rate_sigma</th><th>rasscat_spect_plot_flag</th><th>rasscat_lc_plot_flag</th><th>rasscat_clock_time</th><th>rasscat_clock_end_time</th><th>rasscat_time</th><th>rasscat_end_time</th><th>rasscat___x_ra_dec</th><th>rasscat___y_ra_dec</th><th>rasscat___z_ra_dec</th><th>carm__raj2000</th><th>carm__dej2000</th><th>carm_recno</th><th>carm_no</th><th>carm_karmn</th><th>carm_name</th><th>carm_gl_gj</th><th>carm_jmag</th><th>carm_date</th><th>carm_nexp</th><th>carm_texp</th><th>carm_nexp2</th><th>carm_texp2</th><th>carm_pc1</th><th>carm_tio2</th><th>carm_tio5</th><th>carm_vo</th><th>carm_col_m</th><th>carm_cah2</th><th>carm_cah3</th><th>carm_zeta</th><th>carm_pewa</th><th>carm_pewa_errmi</th><th>carm_pewa_errpl</th><th>carm_sptl</th><th>carm_r_sptl</th><th>carm_l_sptb</th><th>carm_sptb</th><th>carm_l_sptc</th><th>carm_sptc</th><th>carm_spt2</th><th>carm_spt5</th><th>carm_sptp</th><th>carm_sptr</th><th>carm_sptcolor</th><th>carm_l_spt</th><th>carm_spt</th><th>carm_simbad</th><th>carm_id_name</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th></th><th></th><th>ct</th><th>ct</th><th>ct / s</th><th>ct / s</th><th>s</th><th>deg</th><th>deg</th><th>deg</th><th>deg</th><th>deg</th><th>deg</th><th>pix</th><th>pix</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th>ct / s</th><th>ct / s</th><th>ct</th><th>ct / s</th><th>ct / s</th><th>ct / s</th><th>ct / s</th><th></th><th></th><th></th><th>sigma</th><th>1 / cm2</th><th>1 / cm2</th><th>1 / cm2</th><th></th><th></th><th></th><th></th><th>ct / s</th><th>erg/s/cm^2</th><th></th><th></th><th></th><th></th><th>1 / cm2</th><th>1 / cm2</th><th></th><th></th><th></th><th></th><th>ct / s</th><th>erg/s/cm^2</th><th></th><th></th><th></th><th></th><th>1 / cm2</th><th>1 / cm2</th><th></th><th></th><th></th><th></th><th>ct / s</th><th>erg/s/cm^2</th><th></th><th></th><th></th><th></th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th></th><th></th><th>1 / pix</th><th></th><th></th><th>ct</th><th>ct</th><th>ct</th><th>ct</th><th>ct</th><th>ct</th><th>ct</th><th>ct</th><th>arcmin2</th><th>ct</th><th>ct</th><th>ct</th><th>ct</th><th></th><th></th><th>arcsec</th><th></th><th>deg</th><th>deg</th><th>ct / s</th><th>ct / s</th><th>c / s</th><th>c / s</th><th></th><th></th><th>arcsec</th><th></th><th>deg</th><th>deg</th><th>ct / s</th><th>ct / s</th><th>erg/s/cm^2</th><th>erg/s/cm^2</th><th></th><th></th><th>arcsec</th><th></th><th>deg</th><th>deg</th><th>ct / s</th><th>ct / s</th><th>s</th><th></th><th></th><th></th><th>arcsec</th><th></th><th>deg</th><th>deg</th><th>ct / s</th><th>ct / s</th><th></th><th></th><th></th><th>s</th><th></th><th></th><th></th><th></th><th></th><th></th><th>arcsec</th><th></th><th></th><th>mag</th><th></th><th></th><th>deg</th><th>deg</th><th></th><th></th><th>arcsec</th><th>deg</th><th>deg</th><th></th><th>mag</th><th>mag</th><th></th><th></th><th></th><th></th><th></th><th>arcsec</th><th>deg</th><th>deg</th><th>mag</th><th></th><th></th><th></th><th></th><th></th><th>arcsec</th><th></th><th></th><th>deg</th><th>deg</th><th>mag</th><th></th><th></th><th>arcsec</th><th></th><th></th><th>deg</th><th>deg</th><th>mag</th><th></th><th></th><th>arcsec</th><th></th><th>deg</th><th>deg</th><th></th><th>s</th><th></th><th></th><th>arcsec</th><th></th><th>deg</th><th>deg</th><th></th><th></th><th></th><th>arcsec</th><th>deg</th><th>deg</th><th>s</th><th></th><th></th><th></th><th></th><th></th><th></th><th>ct / s</th><th>ct / s</th><th></th><th></th><th>arcsec</th><th></th><th>deg</th><th>deg</th><th>ct / s</th><th>ct / s</th><th>s</th><th></th><th></th><th></th><th>arcsec</th><th></th><th>deg</th><th>deg</th><th></th><th></th><th>ct / s</th><th>ct / s</th><th></th><th></th><th>arcsec</th><th></th><th>deg</th><th>deg</th><th>mag</th><th>mag</th><th></th><th></th><th>arcsec</th><th></th><th>deg</th><th>deg</th><th>deg</th><th>deg</th><th></th><th></th><th></th><th>arcsec</th><th></th><th></th><th></th><th>ct / s</th><th>deg</th><th>deg</th><th></th><th></th><th></th><th>pix</th><th>pix</th><th>pix</th><th>pix</th><th>ct/s/arcmin^2</th><th>ct/s/arcmin^2</th><th></th><th>ct / s</th><th>ct / s</th><th></th><th></th><th></th><th></th><th></th><th></th><th>ct / s</th><th>ct / s</th><th>ct / s</th><th>ct / s</th><th></th><th></th><th></th><th></th><th></th><th>s</th><th>s</th><th>d</th><th>d</th><th></th><th></th><th></th><th>deg</th><th>deg</th><th></th><th></th><th></th><th></th><th></th><th>mag</th><th></th><th></th><th>s</th><th></th><th>s</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th>0.1 nm</th><th>0.1 nm</th><th>0.1 nm</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead>
 <thead><tr><th>int32</th><th>int32</th><th>object</th><th>int32</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int16</th><th>int16</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>float64</th><th>int16</th><th>float64</th><th>float64</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int32</th><th>float64</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int32</th><th>float64</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int32</th><th>float64</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int32</th><th>object</th><th>int16</th><th>int32</th><th>float64</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int32</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int32</th><th>float64</th><th>object</th><th>object</th><th>float64</th><th>float64</th><th>int32</th><th>float64</th><th>float64</th><th>int16</th><th>int32</th><th>float64</th><th>float64</th><th>float64</th><th>int32</th><th>float64</th><th>float64</th><th>int16</th><th>int32</th><th>int16</th><th>int16</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>object</th><th>int16</th><th>int32</th><th>int16</th><th>int16</th><th>float64</th><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int16</th><th>float64</th><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int16</th><th>float64</th><th>object</th><th>float64</th><th>float64</th><th>object</th><th>object</th><th>int16</th><th>int16</th><th>float64</th><th>object</th><th>float64</th><th>float64</th><th>object</th><th>int16</th><th>int32</th><th>float64</th><th>float64</th><th>float64</th><th>int32</th><th>int16</th><th>int16</th><th>int16</th><th>int16</th><th>int16</th><th>int32</th><th>float64</th><th>float64</th><th>int16</th><th>int32</th><th>float64</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int32</th><th>float64</th><th>int16</th><th>int16</th><th>float64</th><th>object</th><th>float64</th><th>float64</th><th>object</th><th>object</th><th>float64</th><th>float64</th><th>int16</th><th>int32</th><th>float64</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int16</th><th>float64</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int32</th><th>int32</th><th>float64</th><th>int32</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int16</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int16</th><th>int16</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int32</th><th>int16</th><th>object</th><th>object</th><th>object</th><th>float32</th><th>object</th><th>int32</th><th>float32</th><th>int32</th><th>int16</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>object</th><th>object</th><th>object</th><th>float32</th><th>object</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>object</th><th>object</th><th>object</th><th>object</th></tr></thead>
@@ -2158,7 +2221,7 @@ return is converted to an Astropy <code class="docutils literal notranslate"><sp
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=79</i>
-<table id="table128629649718640" class="table-striped table-bordered table-condensed">
+<table id="table134926922293296" class="table-striped table-bordered table-condensed">
 <thead><tr><th>__row</th><th>seq_id</th><th>instrument</th><th>filter</th><th>site</th><th>exposure</th><th>fits_type</th><th>ra</th><th>dec</th><th>lii</th><th>bii</th><th>start_date</th><th>end_date</th><th>dist_date</th><th>public_date</th><th>ror</th><th>index_id</th><th>proc_rev</th><th>title</th><th>qa_number</th><th>__x_ra_dec</th><th>__y_ra_dec</th><th>__z_ra_dec</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th></th><th>s</th><th></th><th>deg</th><th>deg</th><th>deg</th><th>deg</th><th>d</th><th>d</th><th>d</th><th>d</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>object</th><th>object</th><th>object</th><th>int32</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int32</th><th>int32</th><th>int32</th><th>int32</th><th>int32</th><th>object</th><th>int16</th><th>object</th><th>int32</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
@@ -2194,7 +2257,7 @@ return a table containing the links to the actual locations of the relevant data
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=79</i>
-<table id="table128629650793072" class="table-striped table-bordered table-condensed">
+<table id="table134926849138256" class="table-striped table-bordered table-condensed">
 <thead><tr><th>ID</th><th>access_url</th><th>sciserver</th><th>aws</th><th>content_length</th><th>error_message</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th>byte</th><th></th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>str55</th><th>str68</th><th>int64</th><th>object</th></tr></thead>
@@ -2588,7 +2651,7 @@ meant for scientific interpretation, merely visual inspection:</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/0117880d2ad6731cc5c435cc572d53aa5965250e23df9b4aff229d9eb8a8eafc.png" src="../../../_images/0117880d2ad6731cc5c435cc572d53aa5965250e23df9b4aff229d9eb8a8eafc.png" />
+<img alt="../../../_images/1dbbfae0a84e9e05124fac826bb59b14a2c25a6fdcc8c4505f702ea3b6c48149.png" src="../../../_images/1dbbfae0a84e9e05124fac826bb59b14a2c25a6fdcc8c4505f702ea3b6c48149.png" />
 </div>
 </div>
 <p>An important part of working with large datasets, be they of one object or
@@ -2662,89 +2725,89 @@ so that data won’t be required).</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'CARMENES-2': &lt;xga.products.misc.EventList at 0x74fcd9a2a4b0&gt;,
- 'CARMENES-35': &lt;xga.products.misc.EventList at 0x74fcd98ea810&gt;,
- 'CARMENES-37': &lt;xga.products.misc.EventList at 0x74fce174a3f0&gt;,
- 'CARMENES-63': &lt;xga.products.misc.EventList at 0x74fce17f0890&gt;,
- 'CARMENES-64': &lt;xga.products.misc.EventList at 0x74fcd94fc7a0&gt;,
- 'CARMENES-67': &lt;xga.products.misc.EventList at 0x74fce0070e30&gt;,
- 'CARMENES-79': &lt;xga.products.misc.EventList at 0x74fcda8f80b0&gt;,
- 'CARMENES-103': &lt;xga.products.misc.EventList at 0x74fcd9f9f5f0&gt;,
- 'CARMENES-118': &lt;xga.products.misc.EventList at 0x74fcd936bec0&gt;,
- 'CARMENES-139': &lt;xga.products.misc.EventList at 0x74fcd931a720&gt;,
- 'CARMENES-151': &lt;xga.products.misc.EventList at 0x74fcd97d7d10&gt;,
- 'CARMENES-155': &lt;xga.products.misc.EventList at 0x74fcd96ccec0&gt;,
- 'CARMENES-157': &lt;xga.products.misc.EventList at 0x74fcd942b770&gt;,
- 'CARMENES-161': &lt;xga.products.misc.EventList at 0x74fcd96836e0&gt;,
- 'CARMENES-168': &lt;xga.products.misc.EventList at 0x74fcdacd3290&gt;,
- 'CARMENES-169': &lt;xga.products.misc.EventList at 0x74fcd959e3c0&gt;,
- 'CARMENES-173': &lt;xga.products.misc.EventList at 0x74fcd93869f0&gt;,
- 'CARMENES-174': &lt;xga.products.misc.EventList at 0x74fcd95b42c0&gt;,
- 'CARMENES-183': &lt;xga.products.misc.EventList at 0x74fcd9335850&gt;,
- 'CARMENES-196': &lt;xga.products.misc.EventList at 0x74fcdaaa9dc0&gt;,
- 'CARMENES-216': &lt;xga.products.misc.EventList at 0x74fcd93b3470&gt;,
- 'CARMENES-224': &lt;xga.products.misc.EventList at 0x74fcd953a360&gt;,
- 'CARMENES-226': &lt;xga.products.misc.EventList at 0x74fce03bd700&gt;,
- 'CARMENES-233': &lt;xga.products.misc.EventList at 0x74fcd93ec110&gt;,
- 'CARMENES-234': &lt;xga.products.misc.EventList at 0x74fcd93ec740&gt;,
- 'CARMENES-266': &lt;xga.products.misc.EventList at 0x74fce0392f60&gt;,
- 'CARMENES-284': &lt;xga.products.misc.EventList at 0x74fcd93d5e80&gt;,
- 'CARMENES-301': &lt;xga.products.misc.EventList at 0x74fcd9c8cd70&gt;,
- 'CARMENES-307': &lt;xga.products.misc.EventList at 0x74fcd93d8110&gt;,
- 'CARMENES-342': &lt;xga.products.misc.EventList at 0x74fcd93e19a0&gt;,
- 'CARMENES-355': &lt;xga.products.misc.EventList at 0x74fcd94415b0&gt;,
- 'CARMENES-358': &lt;xga.products.misc.EventList at 0x74fce03895e0&gt;,
- 'CARMENES-359': &lt;xga.products.misc.EventList at 0x74fcd951b1a0&gt;,
- 'CARMENES-363': &lt;xga.products.misc.EventList at 0x74fcd9672e70&gt;,
- 'CARMENES-371': &lt;xga.products.misc.EventList at 0x74fcd934bdd0&gt;,
- 'CARMENES-377': &lt;xga.products.misc.EventList at 0x74fcd969dd00&gt;,
- 'CARMENES-378': &lt;xga.products.misc.EventList at 0x74fcd94946b0&gt;,
- 'CARMENES-387': &lt;xga.products.misc.EventList at 0x74fcd94e7020&gt;,
- 'CARMENES-391': &lt;xga.products.misc.EventList at 0x74fcd9393980&gt;,
- 'CARMENES-396': &lt;xga.products.misc.EventList at 0x74fcd93dc3b0&gt;,
- 'CARMENES-399': &lt;xga.products.misc.EventList at 0x74fcd940c110&gt;,
- 'CARMENES-411': &lt;xga.products.misc.EventList at 0x74fcd9644110&gt;,
- 'CARMENES-412': &lt;xga.products.misc.EventList at 0x74fcd9203830&gt;,
- 'CARMENES-413': &lt;xga.products.misc.EventList at 0x74fcd942baa0&gt;,
- 'CARMENES-417': &lt;xga.products.misc.EventList at 0x74fcd959d430&gt;,
- 'CARMENES-424': &lt;xga.products.misc.EventList at 0x74fcd9219340&gt;,
- 'CARMENES-430': &lt;xga.products.misc.EventList at 0x74fcd96ccfb0&gt;,
- 'CARMENES-456': &lt;xga.products.misc.EventList at 0x74fcd9335400&gt;,
- 'CARMENES-491': &lt;xga.products.misc.EventList at 0x74fcd93b3aa0&gt;,
- 'CARMENES-517': &lt;xga.products.misc.EventList at 0x74fce03bc2f0&gt;,
- 'CARMENES-524': &lt;xga.products.misc.EventList at 0x74fcd924cfb0&gt;,
- 'CARMENES-526': &lt;xga.products.misc.EventList at 0x74fce0384da0&gt;,
- 'CARMENES-537': &lt;xga.products.misc.EventList at 0x74fcd9387d40&gt;,
- 'CARMENES-559': &lt;xga.products.misc.EventList at 0x74fcd93d9ee0&gt;,
- 'CARMENES-561': &lt;xga.products.misc.EventList at 0x74fce0391070&gt;,
- 'CARMENES-563': &lt;xga.products.misc.EventList at 0x74fcd93d82f0&gt;,
- 'CARMENES-564': &lt;xga.products.misc.EventList at 0x74fcd9265130&gt;,
- 'CARMENES-578': &lt;xga.products.misc.EventList at 0x74fcd94cbe90&gt;,
- 'CARMENES-585': &lt;xga.products.misc.EventList at 0x74fcd9670ce0&gt;,
- 'CARMENES-594': &lt;xga.products.misc.EventList at 0x74fcd9443fb0&gt;,
- 'CARMENES-603': &lt;xga.products.misc.EventList at 0x74fcd93489e0&gt;,
- 'CARMENES-605': &lt;xga.products.misc.EventList at 0x74fcd927fcb0&gt;,
- 'CARMENES-613': &lt;xga.products.misc.EventList at 0x74fcd927ff20&gt;,
- 'CARMENES-618': &lt;xga.products.misc.EventList at 0x74fcd93e2120&gt;,
- 'CARMENES-630': &lt;xga.products.misc.EventList at 0x74fcd9235760&gt;,
- 'CARMENES-632': &lt;xga.products.misc.EventList at 0x74fcd93ec770&gt;,
- 'CARMENES-633': &lt;xga.products.misc.EventList at 0x74fcd93de210&gt;,
- 'CARMENES-641': &lt;xga.products.misc.EventList at 0x74fcd93dc230&gt;,
- 'CARMENES-645': &lt;xga.products.misc.EventList at 0x74fcd9391160&gt;,
- 'CARMENES-646': &lt;xga.products.misc.EventList at 0x74fcd92b67b0&gt;,
- 'CARMENES-669': &lt;xga.products.misc.EventList at 0x74fcd94948f0&gt;,
- 'CARMENES-675': &lt;xga.products.misc.EventList at 0x74fcd936adb0&gt;,
- 'CARMENES-678': &lt;xga.products.misc.EventList at 0x74fcd9298380&gt;,
- 'CARMENES-681': &lt;xga.products.misc.EventList at 0x74fcd969d010&gt;,
- 'CARMENES-694': &lt;xga.products.misc.EventList at 0x74fcd921b9b0&gt;,
- 'CARMENES-705': &lt;xga.products.misc.EventList at 0x74fcd96ce690&gt;,
- 'CARMENES-708': &lt;xga.products.misc.EventList at 0x74fcd9683fb0&gt;,
- 'CARMENES-715': &lt;xga.products.misc.EventList at 0x74fcd9f5acc0&gt;,
- 'CARMENES-718': &lt;xga.products.misc.EventList at 0x74fcd9386120&gt;,
- 'CARMENES-724': &lt;xga.products.misc.EventList at 0x74fce036f5c0&gt;,
- 'CARMENES-733': &lt;xga.products.misc.EventList at 0x74fcd92e7aa0&gt;,
- 'CARMENES-744': &lt;xga.products.misc.EventList at 0x74fcd93b3e00&gt;,
- 'CARMENES-749': &lt;xga.products.misc.EventList at 0x74fce0384410&gt;}
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'CARMENES-2': &lt;xga.products.events.EventList at 0x7ab70fa3aba0&gt;,
+ 'CARMENES-35': &lt;xga.products.events.EventList at 0x7ab71073d090&gt;,
+ 'CARMENES-37': &lt;xga.products.events.EventList at 0x7ab6f733a0d0&gt;,
+ 'CARMENES-63': &lt;xga.products.events.EventList at 0x7ab6f5298550&gt;,
+ 'CARMENES-64': &lt;xga.products.events.EventList at 0x7ab6f52987d0&gt;,
+ 'CARMENES-67': &lt;xga.products.events.EventList at 0x7ab6f5298b90&gt;,
+ 'CARMENES-79': &lt;xga.products.events.EventList at 0x7ab6f5298a50&gt;,
+ 'CARMENES-103': &lt;xga.products.events.EventList at 0x7ab6f52991d0&gt;,
+ 'CARMENES-118': &lt;xga.products.events.EventList at 0x7ab6f5299310&gt;,
+ 'CARMENES-139': &lt;xga.products.events.EventList at 0x7ab6f5299450&gt;,
+ 'CARMENES-151': &lt;xga.products.events.EventList at 0x7ab6f5299590&gt;,
+ 'CARMENES-155': &lt;xga.products.events.EventList at 0x7ab6f52996d0&gt;,
+ 'CARMENES-157': &lt;xga.products.events.EventList at 0x7ab6f5299810&gt;,
+ 'CARMENES-161': &lt;xga.products.events.EventList at 0x7ab6f5299950&gt;,
+ 'CARMENES-168': &lt;xga.products.events.EventList at 0x7ab6f5299a90&gt;,
+ 'CARMENES-169': &lt;xga.products.events.EventList at 0x7ab6f5299bd0&gt;,
+ 'CARMENES-173': &lt;xga.products.events.EventList at 0x7ab6f5299d10&gt;,
+ 'CARMENES-174': &lt;xga.products.events.EventList at 0x7ab6f5299e50&gt;,
+ 'CARMENES-183': &lt;xga.products.events.EventList at 0x7ab6f5299f90&gt;,
+ 'CARMENES-196': &lt;xga.products.events.EventList at 0x7ab6f529a0d0&gt;,
+ 'CARMENES-216': &lt;xga.products.events.EventList at 0x7ab6f529a210&gt;,
+ 'CARMENES-224': &lt;xga.products.events.EventList at 0x7ab6f529a350&gt;,
+ 'CARMENES-226': &lt;xga.products.events.EventList at 0x7ab6f529a490&gt;,
+ 'CARMENES-233': &lt;xga.products.events.EventList at 0x7ab6f529a5d0&gt;,
+ 'CARMENES-234': &lt;xga.products.events.EventList at 0x7ab6f529a710&gt;,
+ 'CARMENES-266': &lt;xga.products.events.EventList at 0x7ab6f529a850&gt;,
+ 'CARMENES-284': &lt;xga.products.events.EventList at 0x7ab6f529a990&gt;,
+ 'CARMENES-301': &lt;xga.products.events.EventList at 0x7ab6f529aad0&gt;,
+ 'CARMENES-307': &lt;xga.products.events.EventList at 0x7ab6f529ac10&gt;,
+ 'CARMENES-342': &lt;xga.products.events.EventList at 0x7ab6f529ad50&gt;,
+ 'CARMENES-355': &lt;xga.products.events.EventList at 0x7ab6f529ae90&gt;,
+ 'CARMENES-358': &lt;xga.products.events.EventList at 0x7ab6f529afd0&gt;,
+ 'CARMENES-359': &lt;xga.products.events.EventList at 0x7ab6f529b110&gt;,
+ 'CARMENES-363': &lt;xga.products.events.EventList at 0x7ab6f529b250&gt;,
+ 'CARMENES-371': &lt;xga.products.events.EventList at 0x7ab6f529b390&gt;,
+ 'CARMENES-377': &lt;xga.products.events.EventList at 0x7ab6f529b4d0&gt;,
+ 'CARMENES-378': &lt;xga.products.events.EventList at 0x7ab6f529b610&gt;,
+ 'CARMENES-387': &lt;xga.products.events.EventList at 0x7ab6f529b750&gt;,
+ 'CARMENES-391': &lt;xga.products.events.EventList at 0x7ab6f529b890&gt;,
+ 'CARMENES-396': &lt;xga.products.events.EventList at 0x7ab6f529b9d0&gt;,
+ 'CARMENES-399': &lt;xga.products.events.EventList at 0x7ab6f529bb10&gt;,
+ 'CARMENES-411': &lt;xga.products.events.EventList at 0x7ab6f529bc50&gt;,
+ 'CARMENES-412': &lt;xga.products.events.EventList at 0x7ab6f529bd90&gt;,
+ 'CARMENES-413': &lt;xga.products.events.EventList at 0x7ab6f529bed0&gt;,
+ 'CARMENES-417': &lt;xga.products.events.EventList at 0x7ab6f70a0050&gt;,
+ 'CARMENES-424': &lt;xga.products.events.EventList at 0x7ab6f70a0190&gt;,
+ 'CARMENES-430': &lt;xga.products.events.EventList at 0x7ab6f70a02d0&gt;,
+ 'CARMENES-456': &lt;xga.products.events.EventList at 0x7ab6f70a0410&gt;,
+ 'CARMENES-491': &lt;xga.products.events.EventList at 0x7ab6f70a0550&gt;,
+ 'CARMENES-517': &lt;xga.products.events.EventList at 0x7ab6f70a0690&gt;,
+ 'CARMENES-524': &lt;xga.products.events.EventList at 0x7ab6f70a07d0&gt;,
+ 'CARMENES-526': &lt;xga.products.events.EventList at 0x7ab6f70a0910&gt;,
+ 'CARMENES-537': &lt;xga.products.events.EventList at 0x7ab6f70a0a50&gt;,
+ 'CARMENES-559': &lt;xga.products.events.EventList at 0x7ab6f70a0b90&gt;,
+ 'CARMENES-561': &lt;xga.products.events.EventList at 0x7ab6f70a0cd0&gt;,
+ 'CARMENES-563': &lt;xga.products.events.EventList at 0x7ab6f70a0e10&gt;,
+ 'CARMENES-564': &lt;xga.products.events.EventList at 0x7ab6f70a0f50&gt;,
+ 'CARMENES-578': &lt;xga.products.events.EventList at 0x7ab6f70a1090&gt;,
+ 'CARMENES-585': &lt;xga.products.events.EventList at 0x7ab6f70a11d0&gt;,
+ 'CARMENES-594': &lt;xga.products.events.EventList at 0x7ab6f70a1310&gt;,
+ 'CARMENES-603': &lt;xga.products.events.EventList at 0x7ab6f70a1450&gt;,
+ 'CARMENES-605': &lt;xga.products.events.EventList at 0x7ab6f70a1590&gt;,
+ 'CARMENES-613': &lt;xga.products.events.EventList at 0x7ab6f70a16d0&gt;,
+ 'CARMENES-618': &lt;xga.products.events.EventList at 0x7ab6f70a1810&gt;,
+ 'CARMENES-630': &lt;xga.products.events.EventList at 0x7ab6f70a1950&gt;,
+ 'CARMENES-632': &lt;xga.products.events.EventList at 0x7ab6f70a1a90&gt;,
+ 'CARMENES-633': &lt;xga.products.events.EventList at 0x7ab6f70a1bd0&gt;,
+ 'CARMENES-641': &lt;xga.products.events.EventList at 0x7ab6f70a1d10&gt;,
+ 'CARMENES-645': &lt;xga.products.events.EventList at 0x7ab6f70a1e50&gt;,
+ 'CARMENES-646': &lt;xga.products.events.EventList at 0x7ab6f70a1f90&gt;,
+ 'CARMENES-669': &lt;xga.products.events.EventList at 0x7ab6f70a20d0&gt;,
+ 'CARMENES-675': &lt;xga.products.events.EventList at 0x7ab6f70a2210&gt;,
+ 'CARMENES-678': &lt;xga.products.events.EventList at 0x7ab6f70a2350&gt;,
+ 'CARMENES-681': &lt;xga.products.events.EventList at 0x7ab6f70a2490&gt;,
+ 'CARMENES-694': &lt;xga.products.events.EventList at 0x7ab6f70a25d0&gt;,
+ 'CARMENES-705': &lt;xga.products.events.EventList at 0x7ab6f70a2710&gt;,
+ 'CARMENES-708': &lt;xga.products.events.EventList at 0x7ab6f70a2850&gt;,
+ 'CARMENES-715': &lt;xga.products.events.EventList at 0x7ab6f70a2990&gt;,
+ 'CARMENES-718': &lt;xga.products.events.EventList at 0x7ab6f70a2ad0&gt;,
+ 'CARMENES-724': &lt;xga.products.events.EventList at 0x7ab6f70a2c10&gt;,
+ 'CARMENES-733': &lt;xga.products.events.EventList at 0x7ab6f70a2d50&gt;,
+ 'CARMENES-744': &lt;xga.products.events.EventList at 0x7ab6f70a2e90&gt;,
+ 'CARMENES-749': &lt;xga.products.events.EventList at 0x7ab6f70a2fd0&gt;}
 </pre></div>
 </div>
 </div>
@@ -2903,7 +2966,7 @@ can easily run the generation of new images in parallel:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=870) is multi-threaded, use of fork() may lead to deadlocks in the child.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=3738) is multi-threaded, use of fork() may lead to deadlocks in the child.
   self.pid = os.fork()
 </pre></div>
 </div>
@@ -3228,7 +3291,7 @@ included in the file name), and the binning factor we <a class="reference intern
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=870) is multi-threaded, use of fork() may lead to deadlocks in the child.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=3738) is multi-threaded, use of fork() may lead to deadlocks in the child.
   self.pid = os.fork()
 </pre></div>
 </div>
@@ -3341,7 +3404,7 @@ that we can model what the original ‘real’ spectrum emitted by the source wo
 to be, to match the spectrum said instrument has observed.</p>
 <p>That modeling is basically what X-ray spectral fitting is all about - various tools
 exist to perform the task, but in <a class="reference internal" href="#fitting-spectral-models-using-pyxspec">Section 5</a> we’ll
-use the PyXSPEC module.</p>
+use the PyXspec module.</p>
 <p>We wish to parallelize the generation of ARFs for different spectra, and so create a
 wrapper function (<code class="docutils literal notranslate"><span class="pre">gen_rosat_pspc_arf(...)</span></code>, see the <a class="reference internal" href="#functions">‘Global Setup: Functions’</a> section)
 around the <code class="docutils literal notranslate"><span class="pre">pcarf</span></code> task to make that easier.</p>
@@ -3485,7 +3548,7 @@ stored in a dictionary (<code class="docutils literal notranslate"><span class="
 <p>The very last thing we want to do before we can fit models to our spectra is to
 alter their FITS headers so they point to the ARF, RMF, and background files.</p>
 <p>We don’t absolutely <em>need</em> to do this, as the paths to supporting files can be
-manually passed to PyXSPEC (and command-line XSPEC) as the data are loaded in.</p>
+manually passed to PyXspec (and command-line XSPEC) as the data are loaded in.</p>
 <p>However, including the paths in the headers means the ARF, RMF, and background spectra
 can be loaded in automatically, so we might as well:</p>
 <div class="cell config_scroll_outputs docutils container">
@@ -3516,7 +3579,7 @@ can be loaded in automatically, so we might as well:</p>
 <p class="admonition-title">Caution</p>
 <p>We add the RESPFILE, ANCRFILE, and BACKFILE keywords <em>after</em> grouping because some
 FITS file modifications (such as using <code class="docutils literal notranslate"><span class="pre">ftgrouppha</span></code>) can add ‘&amp;’ characters to the end
-of long strings in FITS headers. That then causes PyXSPEC to fail to read in supporting
+of long strings in FITS headers. That then causes PyXspec to fail to read in supporting
 files for the spectrum.</p>
 <p>As HEASARC-tutorials demonstrations lean toward using easy-to-read, informative, file
 names that are by necessity quite long, we add the correct paths using the Astropy
@@ -3525,10 +3588,10 @@ fits module.</p>
 </section>
 </section>
 <section id="fitting-spectral-models-using-pyxspec">
-<span id="5-fitting-spectral-models-using-pyxspec"></span><h2>5. Fitting spectral models using PyXSPEC<a class="headerlink" href="#fitting-spectral-models-using-pyxspec" title="Link to this heading">#</a></h2>
+<span id="5-fitting-spectral-models-using-pyxspec"></span><h2>5. Fitting spectral models using PyXspec<a class="headerlink" href="#fitting-spectral-models-using-pyxspec" title="Link to this heading">#</a></h2>
 <p>Having gone to the trouble of generating ROSAT All-Sky Survey spectra for our sample
 of M dwarfs, we’ll now fit some models and try to extract some properties!</p>
-<p>Using the Python interface (PyXSPEC) to the ubiquitous XSPEC model fitting
+<p>Using the Python interface (PyXspec) to the ubiquitous XSPEC model fitting
 software, we will:</p>
 <ol class="arabic simple">
 <li><p>Fit both power-law and blackbody models to each spectrum.</p></li>
@@ -3540,12 +3603,12 @@ software, we will:</p>
 emission of M dwarfs (or indeed any kind of star), so please don’t necessarily
 take these models as a recommendation for your own work!</p>
 <section id="setting-up-pyxspec">
-<h3>Setting up PyXSPEC<a class="headerlink" href="#setting-up-pyxspec" title="Link to this heading">#</a></h3>
-<p>Firstly, we configure how PyXSPEC is going to behave. This includes:</p>
+<h3>Setting up PyXspec<a class="headerlink" href="#setting-up-pyxspec" title="Link to this heading">#</a></h3>
+<p>Firstly, we configure how PyXspec is going to behave. This includes:</p>
 <ul class="simple">
-<li><p>Setting the ‘chatter’ to zero, to minimize the outputs that XSPEC prints. <strong>Note that, at the time of writing, there are some PyXSPEC outputs that cannot be suppressed.</strong></p></li>
-<li><p>Telling PyXSPEC to use the Cash statistic; generally considered a good choice for low-count spectra.</p></li>
-<li><p>Making sure that PyXSPEC won’t ask us for input at any point (<code class="docutils literal notranslate"><span class="pre">xs.Fit.query</span> <span class="pre">=</span> <span class="pre">&quot;no&quot;</span></code>).</p></li>
+<li><p>Setting the ‘chatter’ to zero, to minimize the outputs that XSPEC prints. <strong>Note that, at the time of writing, there are some PyXspec outputs that cannot be suppressed.</strong></p></li>
+<li><p>Telling PyXspec to use the Cash statistic; generally considered a good choice for low-count spectra.</p></li>
+<li><p>Making sure that PyXspec won’t ask us for input at any point (<code class="docutils literal notranslate"><span class="pre">xs.Fit.query</span> <span class="pre">=</span> <span class="pre">&quot;no&quot;</span></code>).</p></li>
 </ul>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
@@ -3582,11 +3645,11 @@ dealt with:</p>
 </section>
 <section id="loading-spectra-and-fitting-models">
 <h3>Loading spectra and fitting models<a class="headerlink" href="#loading-spectra-and-fitting-models" title="Link to this heading">#</a></h3>
-<p>This section contains the entirety of our interaction with PyXSPEC in this
+<p>This section contains the entirety of our interaction with PyXspec in this
 notebook; the slightly ugly for loop below will load each spectrum individually,
 restrict the energy range, fit models, and create the visualization data (though it
 won’t plot it).</p>
-<p>What we’re doing here represents a fairly simple use of PyXSPEC; some of our other
+<p>What we’re doing here represents a fairly simple use of PyXspec; some of our other
 demonstrations, such as ‘<a class="reference internal" href="../swift/getting-started-swift-xrt.html"><span class="doc">Getting started with Swift-XRT</span></a>,
 contain more complex examples; the simultaneous fitting of a model to multiple spectra, for instance.</p>
 <p>The most important steps are:</p>
@@ -3761,46 +3824,11 @@ problems with a particular model parameter’s uncertainty calculation.</p>
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
-***XS
-PEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit
 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit
 
 ***XSPEC Error:  No variable parameters for fit 
@@ -3817,91 +3845,9 @@ PEC Error:  No variable parameters for fit
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
-***XSPEC E
-rror:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit
 
 ***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSP
-EC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No va
-riable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error
-:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
@@ -3923,6 +3869,11 @@ riable parameters for fit
 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
@@ -3932,6 +3883,21 @@ riable parameters for fit
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit
 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
@@ -3951,99 +3917,16 @@ PEC Error:  No variable parameters for fit
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
+***XSPEC
+ Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC E
-rror:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSP
-EC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit
-
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error:  No va
-riable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
@@ -4077,8 +3960,184 @@ riable parameters for fit
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
-***XSPEC Error
-:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XS
+PEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC
+ Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit
+
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
+***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
 ***XSPEC Error:  No variable parameters for fit 
@@ -4206,12 +4265,12 @@ and the y-axis scale is consistent across <em>rows</em>.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/2f5a6a0ee6c0d5f2decc75adb09c77ccd4262a2e75c1498c1ad2af7fdaa94994.png" src="../../../_images/2f5a6a0ee6c0d5f2decc75adb09c77ccd4262a2e75c1498c1ad2af7fdaa94994.png" />
+<img alt="../../../_images/b19eb6fb9a2cf04daf18018583372d50d501138a41f5e170cbd83df951f5dfa2.png" src="../../../_images/b19eb6fb9a2cf04daf18018583372d50d501138a41f5e170cbd83df951f5dfa2.png" />
 </div>
 </div>
 </section>
 <section id="saving-pyxspec-fit-results">
-<h3>Saving PyXSPEC fit results<a class="headerlink" href="#saving-pyxspec-fit-results" title="Link to this heading">#</a></h3>
+<h3>Saving PyXspec fit results<a class="headerlink" href="#saving-pyxspec-fit-results" title="Link to this heading">#</a></h3>
 <p>If you’re fitting X-ray spectra as part of a research project, you’re probably going to
 want to save the properties you derived to a file, so you can use them later without
 re-running the analysis.</p>
@@ -4342,11 +4401,11 @@ dataframe indexes (which, due to the way we created the dataframes, are the
       <td>0.00270</td>
       <td>True</td>
       <td>5.647900e-12</td>
-      <td>2.969300e-12</td>
-      <td>9.051500e-12</td>
+      <td>3.186500e-12</td>
+      <td>8.954700e-12</td>
       <td>8.359400e-12</td>
-      <td>5.220900e-12</td>
-      <td>1.065740e-11</td>
+      <td>5.062900e-12</td>
+      <td>1.227940e-11</td>
     </tr>
     <tr>
       <th>CARMENES-35</th>
@@ -4354,7 +4413,7 @@ dataframe indexes (which, due to the way we created the dataframes, are the
       <td>RX J0050.2+0837</td>
       <td>0.23491</td>
       <td>0.08101</td>
-      <td>0.81232</td>
+      <td>0.81231</td>
       <td>True</td>
       <td>0.00014</td>
       <td>0.00006</td>
@@ -4366,11 +4425,11 @@ dataframe indexes (which, due to the way we created the dataframes, are the
       <td>0.00443</td>
       <td>True</td>
       <td>8.756700e-12</td>
-      <td>4.727200e-12</td>
-      <td>1.185880e-11</td>
+      <td>3.266700e-12</td>
+      <td>1.110050e-11</td>
       <td>1.570530e-11</td>
-      <td>1.046610e-11</td>
-      <td>2.524690e-11</td>
+      <td>7.475300e-12</td>
+      <td>2.558910e-11</td>
     </tr>
     <tr>
       <th>CARMENES-37</th>
@@ -4382,7 +4441,7 @@ dataframe indexes (which, due to the way we created the dataframes, are the
       <td>False</td>
       <td>0.00010</td>
       <td>0.00010</td>
-      <td>0.15382</td>
+      <td>0.15471</td>
       <td>False</td>
       <td>...</td>
       <td>0.00293</td>
@@ -4390,11 +4449,11 @@ dataframe indexes (which, due to the way we created the dataframes, are the
       <td>0.00272</td>
       <td>True</td>
       <td>6.233700e-12</td>
-      <td>0.000000e+00</td>
-      <td>7.776600e-12</td>
+      <td>5.815000e-13</td>
+      <td>7.947100e-12</td>
       <td>8.219500e-12</td>
-      <td>2.548500e-12</td>
-      <td>1.619640e-11</td>
+      <td>4.647400e-12</td>
+      <td>1.507650e-11</td>
     </tr>
     <tr>
       <th>CARMENES-63</th>
@@ -4415,10 +4474,10 @@ dataframe indexes (which, due to the way we created the dataframes, are the
       <td>True</td>
       <td>1.730070e-11</td>
       <td>0.000000e+00</td>
-      <td>4.561000e-13</td>
+      <td>5.224000e-13</td>
       <td>9.360700e-12</td>
-      <td>4.180900e-12</td>
-      <td>1.434140e-11</td>
+      <td>4.372900e-12</td>
+      <td>1.245210e-11</td>
     </tr>
     <tr>
       <th>CARMENES-64</th>
@@ -4439,10 +4498,10 @@ dataframe indexes (which, due to the way we created the dataframes, are the
       <td>False</td>
       <td>4.281800e-12</td>
       <td>0.000000e+00</td>
-      <td>1.744000e-13</td>
+      <td>4.937000e-13</td>
       <td>1.002580e-11</td>
-      <td>1.951400e-12</td>
-      <td>1.669830e-11</td>
+      <td>3.491800e-12</td>
+      <td>1.840090e-11</td>
     </tr>
     <tr>
       <th>CARMENES-67</th>
@@ -4462,11 +4521,11 @@ dataframe indexes (which, due to the way we created the dataframes, are the
       <td>0.00482</td>
       <td>True</td>
       <td>1.244980e-11</td>
-      <td>9.143900e-12</td>
-      <td>1.570410e-11</td>
+      <td>8.529700e-12</td>
+      <td>1.579200e-11</td>
       <td>1.687590e-11</td>
-      <td>1.035960e-11</td>
-      <td>2.227650e-11</td>
+      <td>1.228260e-11</td>
+      <td>2.364330e-11</td>
     </tr>
   </tbody>
 </table>
@@ -4710,8 +4769,8 @@ memory usage: 13.1 KB
 <section id="about-this-notebook">
 <h2>About this notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p>Author: David Turner, HEASARC Staff Scientist</p>
-<p>Author: Mike Corcoran, Associate Research Professor</p>
-<p>Updated On: 2026-07-30</p>
+<p>Author: Mike Corcoran, HEASARC Archive Scientist</p>
+<p>Updated On: 2026-12-06</p>
 <section id="additional-resources">
 <h3>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h3>
 <p>Support: <a class="reference external" href="https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback?selected=heasarc">HEASARC Helpdesk</a></p>
@@ -4842,11 +4901,11 @@ memory usage: 13.1 KB
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-supporting-file-paths-to-spectrum-headers">Adding supporting file paths to spectrum headers</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting-spectral-models-using-pyxspec">5. Fitting spectral models using PyXSPEC</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-pyxspec">Setting up PyXSPEC</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting-spectral-models-using-pyxspec">5. Fitting spectral models using PyXspec</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-pyxspec">Setting up PyXspec</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-spectra-and-fitting-models">Loading spectra and fitting models</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-fitted-spectra">Visualizing fitted spectra</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-pyxspec-fit-results">Saving PyXSPEC fit results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-pyxspec-fit-results">Saving PyXspec fit results</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#briefly-examining-the-fit-results">Briefly examining the fit results</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#blackbody-temperature">Blackbody temperature</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#power-law-index">Power-law index</a></li>
