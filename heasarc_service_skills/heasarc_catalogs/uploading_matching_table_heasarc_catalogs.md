@@ -5,7 +5,7 @@ authors:
   email: djturner@umbc.edu
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
-date: '2026-03-16'
+date: '2026-12-07'
 file_format: mystnb
 jupytext:
   text_representation:
@@ -17,6 +17,11 @@ kernelspec:
   display_name: heasoft
   language: python
   name: heasoft
+execution:
+  cal-files:
+    xmm-ccf: False
+    chandra: False
+    xspec-models: False
 title: Cross-matching local and HEASARC catalogs using Python
 ---
 
@@ -41,22 +46,10 @@ to find matches between the local and HEASARC catalogs and returns the results.
 
 ### Runtime
 
-As of 16th March 2026, this notebook takes ~30 s to run to completion on Fornax using the 'small' server with 8GB RAM/ 2 cores.
+As of 16th March 2026, this notebook takes ~30 s to run to completion on Fornax using the
+'small' server with 8GB RAM/ 2 cores.
 
 ## Imports
-
-This notebook uses features from an Astroquery pre-release. You will need to install
-the latest version using the command below. We will remove this once Astroquery
-v0.4.12 is officially released.
-
-```{code-cell} python
----
-tags: [hide-output]
-jupyter:
-  output_hidden: true
----
-%pip install --pre astroquery --upgrade
-```
 
 ```{code-cell} python
 import pandas as pd
@@ -74,7 +67,7 @@ matches in one of HEASARC's catalogs. In this instance we also assume that the
 catalog is formatted as a 'comma separated values' (CSV) file.
 
 To demonstrate, we use a relatively small set of galaxy clusters from the
-SDSSRM-XCS sample ([Giles P. A. et al. 2022](https://ui.adsabs.harvard.edu/abs/2022MNRAS.516.3878G/abstract); [Turner D. J. et al. 2025](https://ui.adsabs.harvard.edu/abs/2025MNRAS.537.1404T/abstract)).
+SDSSRM-XCS sample ([Giles P. A. et al. 2022](https://scixplorer.org/abs/2022MNRAS.516.3878G/abstract); [Turner D. J. et al. 2025](https://scixplorer.org/abs/2025MNRAS.537.1404T/abstract)).
 
 First, we define the path to the CSV file (I know it isn't really a 'local' file, but
 you could set this to the path to a CSV on your machine that you wish to cross-match!):
@@ -161,7 +154,7 @@ in mind; if not, you might find the
 tutorial useful.
 
 We are going to cross-match our sample to the 'Second ROSAT all-sky survey' source
-catalog (2RXS; [Boller T. et al. 2016](https://ui.adsabs.harvard.edu/abs/2016A%26A...588A.103B/abstract)). HEASARC's table name for this catalog is:
+catalog (2RXS; [Boller T. et al. 2016](https://scixplorer.org/abs/2016A%26A...588A.103B/abstract)). HEASARC's table name for this catalog is:
 
 ```{code-cell} python
 heasarc_cat_name = "rass2rxs"
@@ -287,7 +280,7 @@ is the [NASA Astronomical Virtual Observatories (NAVO) workshop notebook set](ht
 
 Author: David Turner, HEASARC Staff Scientist
 
-Updated On: 2026-03-16
+Updated On: 2026-12-07
 
 +++
 
@@ -312,8 +305,8 @@ Support: [HEASARC Helpdesk](https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback?selec
 
 ### References
 
-[Giles P. A., Romer A. K., Wilkinson R., Bermeo A., Turner D. J. et al. (2022)](https://ui.adsabs.harvard.edu/abs/2022MNRAS.516.3878G/abstract) - _The XMM Cluster Survey analysis of the SDSS DR8 redMaPPer catalogue: implications for scatter, selection bias, and isotropy in cluster scaling relations_
+[Giles P. A., Romer A. K., Wilkinson R., Bermeo A., Turner D. J. et al. (2022)](https://scixplorer.org/abs/2022MNRAS.516.3878G/abstract) - _The XMM Cluster Survey analysis of the SDSS DR8 redMaPPer catalogue: implications for scatter, selection bias, and isotropy in cluster scaling relations_
 
-[Turner D. J., Giles P. A., Romer A. K., Pilling J., Lingard T. K. et al. (2025)](https://ui.adsabs.harvard.edu/abs/2025MNRAS.537.1404T/abstract) - _The XMM Cluster Survey: automating the estimation of hydrostatic mass for large samples of galaxy clusters ─ I. Methodology, validation, and application to the SDSSRM-XCS sample_
+[Turner D. J., Giles P. A., Romer A. K., Pilling J., Lingard T. K. et al. (2025)](https://scixplorer.org/abs/2025MNRAS.537.1404T/abstract) - _The XMM Cluster Survey: automating the estimation of hydrostatic mass for large samples of galaxy clusters ─ I. Methodology, validation, and application to the SDSSRM-XCS sample_
 
-[Boller T., Freyberg M.J., Trümper J. et al. (2016)](https://ui.adsabs.harvard.edu/abs/2016A%26A...588A.103B/abstract) - _Second ROSAT all-sky survey (2RXS) source catalogue_
+[Boller T., Freyberg M.J., Trümper J. et al. (2016)](https://scixplorer.org/abs/2016A%26A...588A.103B/abstract) - _Second ROSAT all-sky survey (2RXS) source catalogue_

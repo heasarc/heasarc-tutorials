@@ -5,7 +5,7 @@ authors:
   email: djturner@umbc.edu
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
-date: '2026-02-04'
+date: '2026-12-07'
 file_format: mystnb
 jupytext:
   text_representation:
@@ -17,6 +17,11 @@ kernelspec:
   display_name: heasoft
   language: python
   name: heasoft
+execution:
+  cal-files:
+    xmm-ccf: False
+    chandra: False
+    xspec-models: False
 title: Find specific HEASARC catalogs using Python
 ---
 
@@ -37,11 +42,13 @@ finding (let alone using) the right catalog can be challenging.
 
 ### Runtime
 
-As of 4th February 2026, this notebook takes ~30 s to run to completion on Fornax using the 'Default Astrophysics' image and the 'small' server with 8GB RAM/ 2 cores.
+As of 4th February 2026, this notebook takes ~30 s to run to completion on Fornax using the 'Default Astrophysics'
+image and the 'small' server with 8GB RAM/ 2 cores.
 
 ## Imports
 
 ```{code-cell} python
+# Loading astroquery's HEASARC submodule
 from astroquery.heasarc import Heasarc
 ```
 
@@ -211,7 +218,7 @@ ch_xmm_no_ros_name_arr
 
 Author: David Turner, HEASARC Staff Scientist
 
-Updated On: 2026-02-04
+Updated On: 2026-12-07
 
 +++
 
@@ -223,8 +230,8 @@ Support: [HEASARC Helpdesk](https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback?selec
 
 ### References
 
-[Ginsburg, Sipőcz, Brasseur et al. (2019)](https://ui.adsabs.harvard.edu/abs/2019AJ....157...98G/abstract) - _astroquery: An Astronomical Web-querying Package in Python_
+[Ginsburg, Sipőcz, Brasseur et al. (2019)](https://scixplorer.org/abs/2019AJ....157...98G/abstract) - _astroquery: An Astronomical Web-querying Package in Python_
 
-[Cavagnolo K. W., Donahue M., Voit G. M., Sun M. (2009)](https://ui.adsabs.harvard.edu/abs/2009ApJS..182...12C/abstract) - _Intracluster Medium Entropy Profiles for a Chandra Archival Sample of Galaxy Clusters_
+[Cavagnolo K. W., Donahue M., Voit G. M., Sun M. (2009)](https://scixplorer.org/abs/2009ApJS..182...12C/abstract) - _Intracluster Medium Entropy Profiles for a Chandra Archival Sample of Galaxy Clusters_
 
-[Mehrtens N., Romer A. K., Hilton M. et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012MNRAS.423.1024M/abstract) - _The XMM Cluster Survey: optical analysis methodology and the first data release_
+[Mehrtens N., Romer A. K., Hilton M. et al. (2012)](https://scixplorer.org/abs/2012MNRAS.423.1024M/abstract) - _The XMM Cluster Survey: optical analysis methodology and the first data release_
