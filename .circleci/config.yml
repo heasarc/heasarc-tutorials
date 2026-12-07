@@ -86,7 +86,9 @@ jobs:
     #  high-energy image that we maintain as part of the Fornax initiative
     docker:
       # Fornax-HEA image with pinned version, pulls in HEASoft 6.37.1 and astroquery 0.4.12
-      - image: ghcr.io/nasa-fornax/fornax-images/fornax-hea:20261203_1302
+      # - image: ghcr.io/nasa-fornax/fornax-images/fornax-hea:20261203_1302
+      # TODO RESTORE THE IMAGE ABOVE - THE ONE BELOW HAS HEASOFT 6.36 BECAUSE I NEED TO TEST A NOTEBOOK.
+      - image: ghcr.io/nasa-fornax/fornax-images/fornax-hea:main
     # This sets the amount of compute that we'll use to run the on-PR builds/tests - this particular setup corresponds
     #  to 3 CPUs and 6GB of RAM as of 7th December 2026
     resource_class: medium+.gen2

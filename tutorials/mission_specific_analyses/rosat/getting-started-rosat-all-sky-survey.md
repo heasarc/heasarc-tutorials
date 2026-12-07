@@ -9,7 +9,7 @@ authors:
   affiliations: ['The Catholic University of America', 'HEASARC, NASA Goddard']
   orcid: 0000-0002-7762-3172
   website: https://science.gsfc.nasa.gov/sci/bio/michael.f.corcoran
-date: '2026-12-06'
+date: '2026-12-07'
 execution:
   cal-files:
     xmm-ccf: false
@@ -1975,12 +1975,14 @@ import xspec as xs  # noqa: E402
 # Limits the amount of output from XSPEC that PyXspec will display
 xs.Xset.chatter = 0
 
-# Other xspec settings
+# Other XSPEC settings
 xs.Plot.area = True
 xs.Plot.xAxis = "keV"
 xs.Plot.background = True
 xs.Fit.statMethod = "cstat"
+# Stops XSPEC waiting for yes/no in some circumstances
 xs.Fit.query = "no"
+# Maximum number of iterations for each fit
 xs.Fit.nIterations = 500
 ```
 
@@ -2434,7 +2436,7 @@ Author: David Turner, HEASARC Staff Scientist
 
 Author: Mike Corcoran, HEASARC Archive Scientist
 
-Updated On: 2026-12-06
+Updated On: 2026-12-07
 
 +++
 

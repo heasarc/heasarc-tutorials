@@ -8,7 +8,7 @@ authors:
   affiliations: ['University of Maryland, Baltimore County', 'HEASARC, NASA Goddard']
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
-date: '2026-01-19'
+date: '2026-12-07'
 jupytext:
   text_representation:
     extension: .md
@@ -19,6 +19,11 @@ kernelspec:
   display_name: heasoft
   language: python
   name: heasoft
+execution:
+  cal-files:
+    xmm-ccf: false
+    chandra: false
+    xspec-models: false
 title: Exploring RXTE spectral observations of Eta Car
 ---
 
@@ -646,6 +651,8 @@ jupyter:
 fig, ax_arr = plt.subplots(2, 1, sharex="col", figsize=(13, 10))
 fig.subplots_adjust(hspace=0.0)
 
+# Set the minorticks to visible, and turn on inward facing ticks on all sides, for
+#  both axes of the figure
 for ax_inds, ax in np.ndenumerate(ax_arr):
     ax.minorticks_on()
     ax.tick_params(which="both", direction="in", top=True, right=True)
@@ -975,7 +982,7 @@ Author: Tess Jaffe, HEASARC Chief Archive Scientist.
 
 Author: David J Turner, HEASARC Staff Scientist.
 
-Updated On: 2026-01-19
+Updated On: 2026-12-07
 
 +++
 
