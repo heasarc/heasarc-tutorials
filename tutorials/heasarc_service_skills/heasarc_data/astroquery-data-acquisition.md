@@ -5,7 +5,7 @@ authors:
   email: djturner@umbc.edu
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
-date: '2026-07-16'
+date: '2026-12-07'
 file_format: mystnb
 jupytext:
   text_representation:
@@ -96,6 +96,7 @@ match. See the '{doc}`Find specific HEASARC catalogs using Python <../heasarc_ca
 tutorial for an explanation of keyword searches):
 
 ```{code-cell} python
+# Fetching Suzaku X-ray telescope's observation catalog
 filt_obs_cat = Heasarc.list_catalogs(keywords="suzaku", master=True)
 filt_obs_cat
 ```
@@ -251,7 +252,7 @@ glob.glob(os.path.join(download_dir, "707035020", "xis") + "**/*")
 
 Author: David Turner, HEASARC Staff Scientist
 
-Updated On: 2026-07-16
+Updated On: 2026-12-07
 
 +++
 
