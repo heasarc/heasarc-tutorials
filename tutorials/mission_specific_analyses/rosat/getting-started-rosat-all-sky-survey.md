@@ -6,10 +6,10 @@ authors:
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
 - name: Mike Corcoran
-  affiliations: [The Catholic University of America, 'HEASARC, NASA Goddard']
+  affiliations: ['The Catholic University of America', 'HEASARC, NASA Goddard']
   orcid: 0000-0002-7762-3172
   website: https://science.gsfc.nasa.gov/sci/bio/michael.f.corcoran
-date: '2026-07-30'
+date: '2026-12-06'
 file_format: mystnb
 jupytext:
   text_representation:
@@ -2419,9 +2419,9 @@ plt.show()
 
 Author: David Turner, HEASARC Staff Scientist
 
-Author: Mike Corcoran, Associate Research Professor
+Author: Mike Corcoran, HEASARC Archive Scientist
 
-Updated On: 2026-07-30
+Updated On: 2026-12-06
 
 +++
 
