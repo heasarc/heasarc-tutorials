@@ -8,7 +8,7 @@ authors:
   affiliations: ['HEASARC, NASA Goddard']
   orcid: 0000-0003-2645-1339
   website: https://science.gsfc.nasa.gov/sci/bio/tess.jaffe
-date: '2026-02-03'
+date: '2026-12-07'
 jupytext:
   text_representation:
     extension: .md
@@ -19,6 +19,11 @@ kernelspec:
   display_name: heasoft
   language: python
   name: heasoft
+execution:
+  cal-files:
+    xmm-ccf: false
+    chandra: false
+    xspec-models: false
 title: Using archived and newly generated RXTE light curves
 ---
 
@@ -1878,6 +1883,7 @@ take minimum and maximum channel arguments - **do not use them**.
 Here we wrap and run the `pcaextlc1` task in parallel, just as we did `pcaextlc2` in the last section:
 
 ```{code-cell} python
+# Runs the PCU validation function
 form_sel_pcu = pca_pcu_check(chos_pcu_id)
 
 with mp.Pool(NUM_CORES) as p:
@@ -3139,7 +3145,7 @@ Author: David J Turner, HEASARC Staff Scientist.
 
 Author: Tess Jaffe, HEASARC Chief Archive Scientist.
 
-Updated On: 2026-02-03
+Updated On: 2026-12-07
 
 +++
 
