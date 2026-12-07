@@ -9,7 +9,7 @@ authors:
   email: djturner@umbc.edu
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
-date: '2026-10-16'
+date: '2026-12-07'
 file_format: mystnb
 jupytext:
   text_representation:
@@ -1379,6 +1379,7 @@ really want is the **unabsorbed** flux (i.e. what we think the object is emittin
 prior to the wider Universe getting in the way) then we redefine the model by:
 
 ```{code-cell} python
+# Extracting results from a previous fit
 abs_pl_par_vals = (
     abs_pl_mod(1).values[0],
     abs_pl_mod(2).values[0],
@@ -1864,7 +1865,7 @@ Author: Keith Arnaud, XSPEC Lead, Associate Research Scientist
 
 Author: David Turner, HEASARC Staff Scientist
 
-Updated On: 2026-10-16
+Updated On: 2026-12-07
 
 +++
 
