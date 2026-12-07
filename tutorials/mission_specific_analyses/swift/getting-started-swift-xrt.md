@@ -9,7 +9,7 @@ authors:
   affiliations: ["Michigan State University"]
   orcid: 0000-0002-3673-0668
   website: https://adkpete.github.io/
-date: '2026-07-30'
+date: '2026-12-06'
 file_format: mystnb
 jupytext:
   text_representation:
@@ -1134,7 +1134,7 @@ observations (around a week). As such, we 'untie' all the model parameters, maki
 them completely independent:
 
 ```{code-cell} python
-# Set up the pyXspec model
+# Set up the PyXspec model
 xs.Model("tbabs*(bb+brems)")
 
 # Setting start values for model parameters
@@ -1524,7 +1524,7 @@ Author: David Turner, HEASARC Staff Scientist
 
 Author: Peter Craig, Michigan State University Research Associate
 
-Updated On: 2026-07-30
+Updated On: 2026-12-06
 
 +++
 
