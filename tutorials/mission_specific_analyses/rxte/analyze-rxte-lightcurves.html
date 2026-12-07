@@ -668,7 +668,7 @@ observations across a wide energy band (~2–250 keV).</p>
 <p>Though neither PCA nor HEXTE had any imaging capability (they collected photons from their whole FoV without any further spatial information), their time resolution was such that they were very well suited to observations of pulsars; rotating neutron stars with high-energy emission that can vary on the millisecond scale.</p>
 <p>We’re going to use a particularly notable pulsar in a low-mass X-ray binary (LMXB) system discovered using RXTE as the subject of our demonstration, ‘<strong>IGR J17480–2446</strong>’ or ‘<strong>T5X2</strong>’.</p>
 <p>Though it actually rotates quite slowly for a pulsar (“only” ~11 times per second), it displays a number of very interesting behaviors; these include ‘bursts’ of emission caused by infalling gas from its binary companion, and X-ray emission caused by sustained thermonuclear reactions from a large build-up of material possible because of the high accretion rate from its companion.</p>
-<p>This behavior had been predicted and modeled, but the first real example was identified in RXTE observations of T5X2, see <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a> for full analysis and results.</p>
+<p>This behavior had been predicted and modeled, but the first real example was identified in RXTE observations of T5X2, see <a class="reference external" href="https://scixplorer.org/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a> for full analysis and results.</p>
 <section id="inputs">
 <h3>Inputs<a class="headerlink" href="#inputs" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -720,19 +720,7 @@ observations across a wide energy band (~2–250 keV).</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.12/site-packages/xga/utils.py:39: DeprecationWarning: The XGA 'find_all_wcs' function should be imported from imagetools.misc, in the future it will be removed from utils.
-  warn(message, DeprecationWarning)
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/utils.py:619: UserWarning: SAS_DIR environment variable is not set, unable to verify SAS is present on system, as such all functions in xga.sas will not work.
-  warn("SAS_DIR environment variable is not set, unable to verify SAS is present on system, as such "
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/__init__.py:6: UserWarning: This is the first time you've used XGA; to use most functionality you will need to configure /home/jovyan/.config/xga/xga.cfg to match your setup, though you can use product classes regardless.
-  from .utils import xga_conf, CENSUS, OUTPUT, NUM_CORES, XGA_EXTRACT, BASE_XSPEC_SCRIPT, CROSS_ARF_XSPEC_SCRIPT, \
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/products/relation.py:12: DeprecationWarning: `scipy.odr` is deprecated as of version 1.17.0 and will be removed in SciPy 1.19.0. Please use `https://pypi.org/project/odrpack/` instead.
-  import scipy.odr as odr
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/utils.py:619: UserWarning: SAS_DIR environment variable is not set, unable to verify SAS is present on system, as such all functions in xga.sas will not work.
-  warn("SAS_DIR environment variable is not set, unable to verify SAS is present on system, as such "
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/__init__.py:6: UserWarning: This is the first time you've used XGA; to use most functionality you will need to configure /home/jovyan/.config/xga/xga.cfg to match your setup, though you can use product classes regardless.
-  from .utils import xga_conf, CENSUS, OUTPUT, NUM_CORES, XGA_EXTRACT, BASE_XSPEC_SCRIPT, CROSS_ARF_XSPEC_SCRIPT, \
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/products/relation.py:12: DeprecationWarning: `scipy.odr` is deprecated as of version 1.17.0 and will be removed in SciPy 1.19.0. Please use `https://pypi.org/project/odrpack/` instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/site-packages/xga/products/relation.py:13: DeprecationWarning: `scipy.odr` is deprecated as of version 1.17.0 and will be removed in SciPy 1.19.0. Please use `https://pypi.org/project/odrpack/` instead.
   import scipy.odr as odr
 </pre></div>
 </div>
@@ -1490,7 +1478,7 @@ the ‘Global Setup: Constants’ section of this notebook:</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;SkyCoord (ICRS): (ra, dec) in deg
-    (267.0201292, -24.7802417)&gt;
+    (267.02012917, -24.78024167)&gt;
 </pre></div>
 </div>
 </div>
@@ -1511,7 +1499,7 @@ search radius you use for your own science case!</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=160</i>
-<table id="table139859869473664" class="table-striped table-bordered table-condensed">
+<table id="table139234284368784" class="table-striped table-bordered table-condensed">
 <thead><tr><th>obsid</th><th>prnb</th><th>status</th><th>pi_lname</th><th>pi_fname</th><th>target_name</th><th>ra</th><th>dec</th><th>time</th><th>duration</th><th>exposure</th><th>__row</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th></th><th></th><th>deg</th><th>deg</th><th>d</th><th>s</th><th>s</th><th></th></tr></thead>
 <thead><tr><th>object</th><th>int32</th><th>object</th><th>object</th><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>object</th></tr></thead>
@@ -1553,7 +1541,7 @@ the exposure time entry is greater than zero:</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=154</i>
-<table id="table139859786492544" class="table-striped table-bordered table-condensed">
+<table id="table139234284370224" class="table-striped table-bordered table-condensed">
 <thead><tr><th>obsid</th><th>prnb</th><th>status</th><th>pi_lname</th><th>pi_fname</th><th>target_name</th><th>ra</th><th>dec</th><th>time</th><th>duration</th><th>exposure</th><th>__row</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th></th><th></th><th>deg</th><th>deg</th><th>d</th><th>s</th><th>s</th><th></th></tr></thead>
 <thead><tr><th>object</th><th>int32</th><th>object</th><th>object</th><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>object</th></tr></thead>
@@ -1641,7 +1629,7 @@ is the form required to pass to the <code class="docutils literal notranslate"><
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=153</i>
-<table id="table139859876188896" class="table-striped table-bordered table-condensed">
+<table id="table139234302030896" class="table-striped table-bordered table-condensed">
 <thead><tr><th>__row</th><th>pi_lname</th><th>pi_fname</th><th>pi_no</th><th>prnb</th><th>cycle</th><th>subject_category</th><th>target_name</th><th>time_awarded</th><th>ra</th><th>dec</th><th>priority</th><th>tar_no</th><th>obsid</th><th>time</th><th>duration</th><th>exposure</th><th>status</th><th>scheduled_date</th><th>observed_date</th><th>processed_date</th><th>archived_date</th><th>hexte_anglea</th><th>hexte_angleb</th><th>hexte_dwella</th><th>hexte_dwellb</th><th>hexte_energya</th><th>hexte_energyb</th><th>hexte_modea</th><th>hexte_modeb</th><th>pca_config1</th><th>pca_config2</th><th>pca_config3</th><th>pca_config4</th><th>pca_config5</th><th>pca_config6</th><th>lii</th><th>bii</th><th>__x_ra_dec</th><th>__y_ra_dec</th><th>__z_ra_dec</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th>s</th><th>deg</th><th>deg</th><th></th><th></th><th></th><th>d</th><th>s</th><th>s</th><th></th><th>d</th><th>d</th><th>d</th><th>d</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th>deg</th><th>deg</th><th></th><th></th><th></th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>object</th><th>int32</th><th>int32</th><th>int16</th><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int16</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>object</th><th>float64</th><th>float64</th><th>int32</th><th>int32</th><th>object</th><th>object</th><th>object</th><th>object</th><th>object</th><th>object</th><th>object</th><th>object</th><th>object</th><th>object</th><th>object</th><th>object</th><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
@@ -1716,7 +1704,7 @@ the meanings of the characters we discussed above.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=10</i>
-<table id="table139859867812832" class="table-striped table-bordered table-condensed">
+<table id="table139234284368464" class="table-striped table-bordered table-condensed">
 <thead><tr><th>ID</th><th>access_url</th><th>sciserver</th><th>aws</th><th>content_length</th><th>error_message</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th>byte</th><th></th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>str50</th><th>str63</th><th>int64</th><th>object</th></tr></thead>
@@ -1757,7 +1745,6 @@ INFO: Enabling anonymous cloud data access ... [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/xte/data/archive/AO14/P95437/95437-01-01-00/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/xte/data/archive/AO14/P95437/95437-01-02-00/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/xte/data/archive/AO14/P95437/95437-01-02-01/ [astroquery.heasarc.core]
-INFO: downloading s3://nasa-heasarc/xte/data/archive/AO14/P95437/95437-01-01-00/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/xte/data/archive/AO14/P95437/95437-01-02-00/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/xte/data/archive/AO14/P95437/95437-01-02-01/ [astroquery.heasarc.core]
 </pre></div>
@@ -1951,6 +1938,12 @@ combination.</p>
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/site-packages/xga/products/lightcurve.py:94: UserWarning: Support for the RXTE telescope has not yet been added to this function.
+  self._pattern_expr, self._pattern_name = check_pattern(pattern_expr, telescope)
+</pre></div>
+</div>
+</div>
 </div>
 </section>
 <section id="examining-long-term-variability">
@@ -1998,14 +1991,14 @@ instruments, we’ll have to set up a few different <code class="docutils litera
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'PCA': {'2.0-9.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7f33a1241340&gt;,
-  '2.0-4.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7f33a107b9b0&gt;,
-  '4.0-9.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7f33a0eab5f0&gt;,
-  '9.0-20.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7f33a3e7e480&gt;,
-  '20.0-40.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7f33a0d27d40&gt;},
- 'HEXTE': {'15.0-30.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7f33a3e8e270&gt;,
-  '30.0-60.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7f33a0d27740&gt;,
-  '60.0-250.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7f33a0acddf0&gt;}}
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'PCA': {'2.0-9.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea1f9b22120&gt;,
+  '2.0-4.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea1f99cf4d0&gt;,
+  '4.0-9.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea1f99cf390&gt;,
+  '9.0-20.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea214e1b950&gt;,
+  '20.0-40.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea2151edf30&gt;},
+ 'HEXTE': {'15.0-30.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea1f97ce7b0&gt;,
+  '30.0-60.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea1fd41e030&gt;,
+  '60.0-250.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea21537e8b0&gt;}}
 </pre></div>
 </div>
 </div>
@@ -2026,7 +2019,7 @@ PCA aggregate light curve as an example.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;xga.products.lightcurve.AggregateLightCurve at 0x7f33a1241340&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea1f9b22120&gt;
 </pre></div>
 </div>
 </div>
@@ -2178,7 +2171,7 @@ particular time chunks:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;xga.products.lightcurve.LightCurve at 0x7f33a0ea9070&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;xga.products.lightcurve.LightCurve at 0x7ea1f99fcb90&gt;
 </pre></div>
 </div>
 </div>
@@ -2210,7 +2203,7 @@ ObsIDs, then the <code class="docutils literal notranslate"><span class="pre">in
 <h4>Accessing data for a specific time interval<a class="headerlink" href="#accessing-data-for-a-specific-time-interval" title="Link to this heading">#</a></h4>
 <p>This part of the demonstration will show you how to access data within specific
 time intervals of interest - we define the following start and stop times based
-on an interesting time window discussed in <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a>:</p>
+on an interesting time window discussed in <a class="reference external" href="https://scixplorer.org/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a>:</p>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">demo_agg_wind_start</span> <span class="o">=</span> <span class="n">Time</span><span class="p">(</span><span class="s2">"2010-10-16 09:00:00"</span><span class="p">)</span>
@@ -2360,7 +2353,11 @@ dataset covers a particularly long time period, you can end up with a very unhel
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../../_images/1251ebb4b9da11699200d49209de920c79b0c45a9f4c4fb1be70869cb5689db1.png" src="../../../_images/1251ebb4b9da11699200d49209de920c79b0c45a9f4c4fb1be70869cb5689db1.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  NaT_int = np.datetime64('NaT').astype(np.int64)
+</pre></div>
+</div>
+<img alt="../../../_images/385331d169d3ebe41dc47d57a7f5187990f6878adaf4e559cc3dec9684a14cb5.png" src="../../../_images/385331d169d3ebe41dc47d57a7f5187990f6878adaf4e559cc3dec9684a14cb5.png" />
 </div>
 </div>
 <p>To address the problems with the last figure, we could increase its size by passing a custom value to
@@ -2376,7 +2373,7 @@ the <code class="docutils literal notranslate"><span class="pre">figsize</span><
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../../_images/70e105850516d5a738fb175f2207a7c8aea7b9e255194b21b9ebb10c4ad6305c.png" src="../../../_images/70e105850516d5a738fb175f2207a7c8aea7b9e255194b21b9ebb10c4ad6305c.png" />
+<img alt="../../../_images/82dea7a8c8eedbda5d96bf4aad3878d9f67c71f1388def39192ce51c628a0cd1.png" src="../../../_images/82dea7a8c8eedbda5d96bf4aad3878d9f67c71f1388def39192ce51c628a0cd1.png" />
 </div>
 </div>
 </section>
@@ -2387,7 +2384,7 @@ the <code class="docutils literal notranslate"><span class="pre">figsize</span><
 <p>The time bin size of archived RXTE light curves is relatively coarse, particularly compared to the time resolution
 that the PCA and HEXTE instruments can achieve. Given the type of object we are investigating, we might reasonably
 expect that significant emission variations might be happening at smaller time scales than our time bin size.</p>
-<p>Our inspiration for this demonstration, the work by <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a>,
+<p>Our inspiration for this demonstration, the work by <a class="reference external" href="https://scixplorer.org/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a>,
 generated RXTE-PCA light curves with different time bin sizes (2-second and 1-second bins) to search for different features.</p>
 <p>Also, while light curves generated within several different energy bands are included in the RXTE archive, many
 science cases will require that light curves be generated in very specific energy bands.</p>
@@ -2494,7 +2491,7 @@ it easy for us to identify problem ObsIDs.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=2039) is multi-threaded, use of fork() may lead to deadlocks in the child.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=29664) is multi-threaded, use of fork() may lead to deadlocks in the child.
   self.pid = os.fork()
 </pre></div>
 </div>
@@ -2766,9 +2763,13 @@ dictionary for easy (and dynamic) access:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'2.0-10.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7f337b43fb30&gt;,
- '10.0-30.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7f337b5538f0&gt;,
- '2.0-60.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7f337bd0ea20&gt;}
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/site-packages/xga/products/lightcurve.py:94: UserWarning: Support for the RXTE telescope has not yet been added to this function.
+  self._pattern_expr, self._pattern_name = check_pattern(pattern_expr, telescope)
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'2.0-10.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea1e2ee1050&gt;,
+ '10.0-30.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea1e2ee0150&gt;,
+ '2.0-60.0keV': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea1f98c8d70&gt;}
 </pre></div>
 </div>
 </div>
@@ -2792,7 +2793,11 @@ energy band, but for demonstrative purposes we’ll look at a two-week time wind
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../../_images/f9205a93e5d5f4b8a5b8ca1eb68d5f4db6fd2ca18fbfb5bb9d76be8be49d9193.png" src="../../../_images/f9205a93e5d5f4b8a5b8ca1eb68d5f4db6fd2ca18fbfb5bb9d76be8be49d9193.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  NaT_int = np.datetime64('NaT').astype(np.int64)
+</pre></div>
+</div>
+<img alt="../../../_images/ccd2c422a871a3c7911dd911c618fb80d4c5ae3ec1d8d1421e4a5ac6e7d187e1.png" src="../../../_images/ccd2c422a871a3c7911dd911c618fb80d4c5ae3ec1d8d1421e4a5ac6e7d187e1.png" />
 </div>
 </div>
 </section>
@@ -2927,7 +2932,7 @@ smaller variations in emission we see elsewhere in the light curves.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/16c4f54c0901429aedced31c17d88546a427763c9df324a1a9ae655dc7b91a83.png" src="../../../_images/16c4f54c0901429aedced31c17d88546a427763c9df324a1a9ae655dc7b91a83.png" />
+<img alt="../../../_images/a3f845d8e4b375eb870d5e4e75ee53879e4351d8b9d6b7546d56abfd5a13106e.png" src="../../../_images/a3f845d8e4b375eb870d5e4e75ee53879e4351d8b9d6b7546d56abfd5a13106e.png" />
 </div>
 </div>
 </section>
@@ -2937,7 +2942,7 @@ smaller variations in emission we see elsewhere in the light curves.</p>
 <p>Addressing our other reason for generating new light curves, we can now use the
 ‘Standard-1’ data mode to achieve a much finer temporal resolution than the ‘Standard-2’ mode.</p>
 <p>We select a time bin size of 2 seconds to match the temporal resolution of the
-RXTE-PCA light curves that <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a>
+RXTE-PCA light curves that <a class="reference external" href="https://scixplorer.org/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a>
 used to identify T5X2 bursts:</p>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
@@ -2962,7 +2967,8 @@ take minimum and maximum channel arguments - <strong>do not use them</strong>.</
 <p>Here we wrap and run the <code class="docutils literal notranslate"><span class="pre">pcaextlc1</span></code> task in parallel, just as we did <code class="docutils literal notranslate"><span class="pre">pcaextlc2</span></code> in the last section:</p>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">form_sel_pcu</span> <span class="o">=</span> <span class="n">pca_pcu_check</span><span class="p">(</span><span class="n">chos_pcu_id</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Runs the PCU validation function</span>
+<span class="n">form_sel_pcu</span> <span class="o">=</span> <span class="n">pca_pcu_check</span><span class="p">(</span><span class="n">chos_pcu_id</span><span class="p">)</span>
 
 <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">NUM_CORES</span><span class="p">)</span> <span class="k">as</span> <span class="n">p</span><span class="p">:</span>
     <span class="n">arg_combs</span> <span class="o">=</span> <span class="p">[</span>
@@ -2980,7 +2986,7 @@ take minimum and maximum channel arguments - <strong>do not use them</strong>.</
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=2039) is multi-threaded, use of fork() may lead to deadlocks in the child.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=29664) is multi-threaded, use of fork() may lead to deadlocks in the child.
   self.pid = os.fork()
 </pre></div>
 </div>
@@ -3045,8 +3051,12 @@ into an AggregateLightCurve per time-bin-size:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'1.0s': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7f33cce366c0&gt;,
- '2.0s': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7f33ccd89340&gt;}
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/site-packages/xga/products/lightcurve.py:94: UserWarning: Support for the RXTE telescope has not yet been added to this function.
+  self._pattern_expr, self._pattern_name = check_pattern(pattern_expr, telescope)
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'1.0s': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea348b2e5d0&gt;,
+ '2.0s': &lt;xga.products.lightcurve.AggregateLightCurve at 0x7ea1e106d1d0&gt;}
 </pre></div>
 </div>
 </div>
@@ -3080,7 +3090,11 @@ to increase the interpretability of the output figure:</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/2a9e5509676dc2dba40c6940074331f427570dc069a2dd7ee4abdcf4aaa90d54.png" src="../../../_images/2a9e5509676dc2dba40c6940074331f427570dc069a2dd7ee4abdcf4aaa90d54.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  NaT_int = np.datetime64('NaT').astype(np.int64)
+</pre></div>
+</div>
+<img alt="../../../_images/3de521c9649f4fa6272bd5f37a82b5641abcd51354a6c0829ef4650750aba44c.png" src="../../../_images/3de521c9649f4fa6272bd5f37a82b5641abcd51354a6c0829ef4650750aba44c.png" />
 </div>
 </div>
 <p>To give a sense of how the finer temporal bins might affect our interpretation of
@@ -3243,7 +3257,13 @@ of interesting features:</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/6b83b882cc7f48bf5760496f4bbfe0bdab75ff902b6ff6a523bd1055677ef1db.png" src="../../../_images/6b83b882cc7f48bf5760496f4bbfe0bdab75ff902b6ff6a523bd1055677ef1db.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  NaT_int = np.datetime64('NaT').astype(np.int64)
+/opt/envs/heasoft/lib/python3.13/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  NaT_int = np.datetime64('NaT').astype(np.int64)
+</pre></div>
+</div>
+<img alt="../../../_images/0122057e92f6412c64bb4ed1f2a4a39439a6c2a7a946d554e97b5e8f8f071eab.png" src="../../../_images/0122057e92f6412c64bb4ed1f2a4a39439a6c2a7a946d554e97b5e8f8f071eab.png" />
 </div>
 </div>
 </section>
@@ -3252,7 +3272,7 @@ of interesting features:</p>
 <section id="experimenting-with-an-automated-method-to-identify-bursts">
 <span id="5-experimenting-with-an-automated-method-to-identify-bursts"></span><h2>5. Experimenting with an automated method to identify bursts<a class="headerlink" href="#experimenting-with-an-automated-method-to-identify-bursts" title="Link to this heading">#</a></h2>
 <p>For the final step of this demonstration, we will experiment with automated ways to
-identify when T5X2 bursts occur. The work by <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a>
+identify when T5X2 bursts occur. The work by <a class="reference external" href="https://scixplorer.org/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a>
 that inspired this tutorial identified bursts by manual inspection of light curves with
 two-second time resolution.</p>
 <p>Manual inspection by experts is often the most reliable way to identify features like
@@ -3265,7 +3285,7 @@ over the course of the task.</p>
 <p>As such, and because it is an interesting thing to do with the light curves we have
 just generated, we will attempt the same task algorithmically.</p>
 <p>We match the light curves used for burst identification by
-<a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a>,
+<a class="reference external" href="https://scixplorer.org/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a>,
 choosing our new two-second time bin light curves to experiment with. An individual
 light curve from that aggregated light curve is also selected for testing purposes:</p>
 <div class="cell config_scroll_outputs docutils container">
@@ -3418,7 +3438,7 @@ fast process, which brings its own advantages when applying it at scale.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/f996d717665b737c6d68c79426fe91ec68ffb9a6c7d6f048ca5aa4fef23a40fa.png" src="../../../_images/f996d717665b737c6d68c79426fe91ec68ffb9a6c7d6f048ca5aa4fef23a40fa.png" />
+<img alt="../../../_images/e9e0be2be7cd80a2921d44438f9ba846c353ffb0741ca5914039728a6c8474f7.png" src="../../../_images/e9e0be2be7cd80a2921d44438f9ba846c353ffb0741ca5914039728a6c8474f7.png" />
 </div>
 </div>
 </section>
@@ -3617,7 +3637,7 @@ time period of an observation).</p>
 <h4>Count rates at potential burst times<a class="headerlink" href="#count-rates-at-potential-burst-times" title="Link to this heading">#</a></h4>
 <p>Our first step is to examine the distribution of count rates (within the 2–60 keV band that the
 high-time-resolution light curves were generated within) at the times identified by the peak-finding method.</p>
-<p>T5X2 is a complex X-ray emitter, and work by <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a> found
+<p>T5X2 is a complex X-ray emitter, and work by <a class="reference external" href="https://scixplorer.org/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a> found
 that the bursting caused by accretion of material onto the neutron star evolved over the course of their RXTE observations. One of
 the most significant effects (and a key finding of their study) was that the persistent X-ray emission (the ‘base’
 count rate when a burst is not occurring) increases as the bursts become more frequent.</p>
@@ -3628,7 +3648,7 @@ finding in this case) is multi-modal, reflecting the different levels of persist
 in T5X2’s accretion?</p>
 <p>Looking at this distribution, we can see that there appear to be at least two distinct populations of bursts, at
 least when considering the burst-count-rates. This could represent two different modes of accretion and bursting,
-just as was seen by <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a>.</p>
+just as was seen by <a class="reference external" href="https://scixplorer.org/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a>.</p>
 <div class="cell tag_hide-input config_scroll_outputs docutils container">
 <details class="admonition hide above-input">
 <summary aria-label="Toggle hidden content">
@@ -3662,7 +3682,7 @@ just as was seen by <a class="reference external" href="https://ui.adsabs.harvar
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/e43a85cfb80eaaec6aa23bc6c53c6b088b3ad5050f56215ddce72de191de255a.png" src="../../../_images/e43a85cfb80eaaec6aa23bc6c53c6b088b3ad5050f56215ddce72de191de255a.png" />
+<img alt="../../../_images/4de67d0da7c74334c536c397beaea1b0480e572a399ab8fab70d9fc9d8094838.png" src="../../../_images/4de67d0da7c74334c536c397beaea1b0480e572a399ab8fab70d9fc9d8094838.png" />
 </div>
 </div>
 </section>
@@ -3967,7 +3987,7 @@ segment of the hardness ratio distribution seems to become softer with increasin
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/d3775fc7e0aa61b82dc852f815d0c30236d92527b53b41819629d90ec2731a46.png" src="../../../_images/d3775fc7e0aa61b82dc852f815d0c30236d92527b53b41819629d90ec2731a46.png" />
+<img alt="../../../_images/a71df8ab37805aed3fab9f9e538a51e155714ab3bf7db46854e663572fefc3d0.png" src="../../../_images/a71df8ab37805aed3fab9f9e538a51e155714ab3bf7db46854e663572fefc3d0.png" />
 </div>
 </div>
 </section>
@@ -4052,18 +4072,18 @@ burst, and the color of the line communicating the interpolated hardness ratio:<
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/06bdbd882175cdbf5a0425f7af16c6a368bd6cfc56ad4dad7bf4e0d1f2015db0.png" src="../../../_images/06bdbd882175cdbf5a0425f7af16c6a368bd6cfc56ad4dad7bf4e0d1f2015db0.png" />
-<img alt="../../../_images/23bf5209432dbdf41c59af856014b1ae41d1abc436189b7fa4c6d7ed63f76cf6.png" src="../../../_images/23bf5209432dbdf41c59af856014b1ae41d1abc436189b7fa4c6d7ed63f76cf6.png" />
-<img alt="../../../_images/4baab1854dd0d48eccc594f93aa3462b0e24b7868f1301a2827eef5d3100e416.png" src="../../../_images/4baab1854dd0d48eccc594f93aa3462b0e24b7868f1301a2827eef5d3100e416.png" />
-<img alt="../../../_images/067b3e608bfc9444ff79ea281b76beab9acf143bf967fc13618ef1efdd9e6cc8.png" src="../../../_images/067b3e608bfc9444ff79ea281b76beab9acf143bf967fc13618ef1efdd9e6cc8.png" />
-<img alt="../../../_images/4f081d8e061ee2eb3c129f76b680d43b23abf8f95040d2280bb7ff413a774e5c.png" src="../../../_images/4f081d8e061ee2eb3c129f76b680d43b23abf8f95040d2280bb7ff413a774e5c.png" />
-<img alt="../../../_images/2f144293bb4257be10fbd1f8c9b748bfb98b8673047240124a999795c5be4b43.png" src="../../../_images/2f144293bb4257be10fbd1f8c9b748bfb98b8673047240124a999795c5be4b43.png" />
-<img alt="../../../_images/d0aabc8ead7651307a855cc765f764112c67a12e9d134e3c8ba421e3f13b4b9a.png" src="../../../_images/d0aabc8ead7651307a855cc765f764112c67a12e9d134e3c8ba421e3f13b4b9a.png" />
-<img alt="../../../_images/6211a244cc7db6a81ca39fe5aa83cebc9f3aa03f1ef93a35b8b6f07e4bae53a0.png" src="../../../_images/6211a244cc7db6a81ca39fe5aa83cebc9f3aa03f1ef93a35b8b6f07e4bae53a0.png" />
-<img alt="../../../_images/b796715d21e710faf0694b19c921c4356b591a9285c858908b7b5409a11754ae.png" src="../../../_images/b796715d21e710faf0694b19c921c4356b591a9285c858908b7b5409a11754ae.png" />
-<img alt="../../../_images/100267cd17e7a35e2d7d08c2b17e77063e0d66a460680f2a8ee5e0aff31c49b3.png" src="../../../_images/100267cd17e7a35e2d7d08c2b17e77063e0d66a460680f2a8ee5e0aff31c49b3.png" />
-<img alt="../../../_images/eeb4e9b3143bb4effd750f61ebb136da26ebdb049cb28b1e137e2435e65377b0.png" src="../../../_images/eeb4e9b3143bb4effd750f61ebb136da26ebdb049cb28b1e137e2435e65377b0.png" />
-<img alt="../../../_images/0243e3c42eb10a2b62b44dcf7e31260b4aabf7d260974b6ce6a1eb61ae5540b3.png" src="../../../_images/0243e3c42eb10a2b62b44dcf7e31260b4aabf7d260974b6ce6a1eb61ae5540b3.png" />
+<img alt="../../../_images/f81ff1502075212445b65f9e329532c32f69a42f384fc78eebe1eb0b075871bd.png" src="../../../_images/f81ff1502075212445b65f9e329532c32f69a42f384fc78eebe1eb0b075871bd.png" />
+<img alt="../../../_images/7bccc0cac4fb332426d4cbc2d0c0eaf0ad08a590d164a2829671d29835818d45.png" src="../../../_images/7bccc0cac4fb332426d4cbc2d0c0eaf0ad08a590d164a2829671d29835818d45.png" />
+<img alt="../../../_images/1ee69bd94e3836a4547b05304dce358ff8884871b2dd8bd73a6817d0aa769be5.png" src="../../../_images/1ee69bd94e3836a4547b05304dce358ff8884871b2dd8bd73a6817d0aa769be5.png" />
+<img alt="../../../_images/d5b6f5ef0fb0bc560c37ee4b2d5ae84aa01454cd66c5cd257dcfbc55ee69a33d.png" src="../../../_images/d5b6f5ef0fb0bc560c37ee4b2d5ae84aa01454cd66c5cd257dcfbc55ee69a33d.png" />
+<img alt="../../../_images/61ed18f0ccc999267a835f36bd5a63e894817231f0d97f5e29e324643c61ac0f.png" src="../../../_images/61ed18f0ccc999267a835f36bd5a63e894817231f0d97f5e29e324643c61ac0f.png" />
+<img alt="../../../_images/a7c604b377dca0d0e824e996fa8b9f8f3d3cb44c0177f34def894a857969f422.png" src="../../../_images/a7c604b377dca0d0e824e996fa8b9f8f3d3cb44c0177f34def894a857969f422.png" />
+<img alt="../../../_images/65efee88c795c1ba4e902dabccb255dd3b9939a4bfb262919a194bbf249c8e43.png" src="../../../_images/65efee88c795c1ba4e902dabccb255dd3b9939a4bfb262919a194bbf249c8e43.png" />
+<img alt="../../../_images/0bc04431961495376908287da4dc2833d521b7bcd368d52d6ed0fdb8ef3cd2e9.png" src="../../../_images/0bc04431961495376908287da4dc2833d521b7bcd368d52d6ed0fdb8ef3cd2e9.png" />
+<img alt="../../../_images/6d8569c94ed4bf5ff859eacec9e5dc3b705decd5f84f7ec8763276a24ece7511.png" src="../../../_images/6d8569c94ed4bf5ff859eacec9e5dc3b705decd5f84f7ec8763276a24ece7511.png" />
+<img alt="../../../_images/7336776d07fbea2a572d4c4dc0cc5273bc2f9e77416bcfb2a2df494fcae1ab2e.png" src="../../../_images/7336776d07fbea2a572d4c4dc0cc5273bc2f9e77416bcfb2a2df494fcae1ab2e.png" />
+<img alt="../../../_images/82b706cec4a0cbe2afb3258e636a475fc0f0c3ec758909eee5aed22aa510e646.png" src="../../../_images/82b706cec4a0cbe2afb3258e636a475fc0f0c3ec758909eee5aed22aa510e646.png" />
+<img alt="../../../_images/8a72fad6fae7cff189de282632d9a630f06bf76edad430119b3f6231eec6ae69.png" src="../../../_images/8a72fad6fae7cff189de282632d9a630f06bf76edad430119b3f6231eec6ae69.png" />
 </div>
 </div>
 </section>
@@ -4240,7 +4260,7 @@ outliers with much higher peak detection frequencies.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/0999477f10a990555009c9de3bb934de8c9c3afd70ef994411f6a8c82ee0b6fd.png" src="../../../_images/0999477f10a990555009c9de3bb934de8c9c3afd70ef994411f6a8c82ee0b6fd.png" />
+<img alt="../../../_images/9f5a644003609739d356bd429d51727b4ac530bb2b428ed602f44d1bb0f7cfe7.png" src="../../../_images/9f5a644003609739d356bd429d51727b4ac530bb2b428ed602f44d1bb0f7cfe7.png" />
 </div>
 </div>
 </section>
@@ -4366,7 +4386,17 @@ peak detection frequencies than those from 2001.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/4bc4ec1f47ab3a2222fc1b815411410a229f65717cbd0a718327ce6184dbbc9b.png" src="../../../_images/4bc4ec1f47ab3a2222fc1b815411410a229f65717cbd0a718327ce6184dbbc9b.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  NaT_int = np.datetime64('NaT').astype(np.int64)
+/opt/envs/heasoft/lib/python3.13/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  NaT_int = np.datetime64('NaT').astype(np.int64)
+/opt/envs/heasoft/lib/python3.13/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  NaT_int = np.datetime64('NaT').astype(np.int64)
+/opt/envs/heasoft/lib/python3.13/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  NaT_int = np.datetime64('NaT').astype(np.int64)
+</pre></div>
+</div>
+<img alt="../../../_images/7f73d0a25a4c373d7e8f3b6970d316bb12256d4c924588dbea4668cc965a4b04.png" src="../../../_images/7f73d0a25a4c373d7e8f3b6970d316bb12256d4c924588dbea4668cc965a4b04.png" />
 </div>
 </div>
 </section>
@@ -4460,7 +4490,7 @@ fairly similar:</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/57a86d4aeae1779a35e8e3d3ef1f5887b06434576324429d7195e5d8a463ead3.png" src="../../../_images/57a86d4aeae1779a35e8e3d3ef1f5887b06434576324429d7195e5d8a463ead3.png" />
+<img alt="../../../_images/cef13a23ce805785db02fa07f3f4bdc3e9650df94000caec58e560e7c0a79ebd.png" src="../../../_images/cef13a23ce805785db02fa07f3f4bdc3e9650df94000caec58e560e7c0a79ebd.png" />
 </div>
 </div>
 <p>When we view the ‘harder’ and ‘softer’ burst frequencies as a function of time,
@@ -4608,7 +4638,17 @@ time, though more exploration of the data, the techniques we use, and the choice
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/f62322400172e6e54a02959395be673a7202701b8e29d8dfcd569a416e1a9a19.png" src="../../../_images/f62322400172e6e54a02959395be673a7202701b8e29d8dfcd569a416e1a9a19.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  NaT_int = np.datetime64('NaT').astype(np.int64)
+/opt/envs/heasoft/lib/python3.13/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  NaT_int = np.datetime64('NaT').astype(np.int64)
+/opt/envs/heasoft/lib/python3.13/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  NaT_int = np.datetime64('NaT').astype(np.int64)
+/opt/envs/heasoft/lib/python3.13/site-packages/matplotlib/dates.py:328: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  NaT_int = np.datetime64('NaT').astype(np.int64)
+</pre></div>
+</div>
+<img alt="../../../_images/db1a1cf3f1663865bb9ad37383bd9d7c1bce2b18e6e2f1923660d09d693ac499.png" src="../../../_images/db1a1cf3f1663865bb9ad37383bd9d7c1bce2b18e6e2f1923660d09d693ac499.png" />
 </div>
 </div>
 </section>
@@ -4619,7 +4659,7 @@ time, though more exploration of the data, the techniques we use, and the choice
 <h2>About this notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p>Author: David J Turner, HEASARC Staff Scientist.</p>
 <p>Author: Tess Jaffe, HEASARC Chief Archive Scientist.</p>
-<p>Updated On: 2026-02-03</p>
+<p>Updated On: 2026-12-07</p>
 <section id="additional-resources">
 <h3>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h3>
 <p><a class="reference external" href="https://heasarc.gsfc.nasa.gov/docs/xte/rxte.html">HEASARC RXTE mission page</a></p>
@@ -4634,7 +4674,7 @@ time, though more exploration of the data, the techniques we use, and the choice
 </section>
 <section id="references">
 <h3>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h3>
-<p><a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a> - <em>Millihertz Quasi-periodic Oscillations and Thermonuclear Bursts from Terzan 5: A Showcase of Burning Regimes</em></p>
+<p><a class="reference external" href="https://scixplorer.org/abs/2012ApJ...748...82L/abstract">M. Linares et al. (2012)</a> - <em>Millihertz Quasi-periodic Oscillations and Thermonuclear Bursts from Terzan 5: A Showcase of Burning Regimes</em></p>
 <p><a class="reference external" href="https://www.tandfonline.com/doi/full/10.1080/17437199.2025.2513916">M. Maier et al. (2024)</a> - <em>Systematic review of the effects of decision fatigue in healthcare professionals on medical decision-making</em></p>
 </section>
 </section>

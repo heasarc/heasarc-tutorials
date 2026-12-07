@@ -637,7 +637,7 @@ visible with Swift-XRT for reasonably nearby Galactic novae like T Pyx, and the 
 under 0.01 ct s<span class="math notranslate nohighlight">\(^{-1}\)</span> to ~300 ct s<span class="math notranslate nohighlight">\(^{-1}\)</span>.</p>
 <p>Using a recurrent nova as an example, we will take you, from first principles, through the process of identifying
 Swift-XRT observations of an object of interest, downloading and processing the data, generating common X-ray data
-products, and performing a simple spectral analysis. Work undertaken by <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014)</a> inspired many
+products, and performing a simple spectral analysis. Work undertaken by <a class="reference external" href="https://scixplorer.org/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014)</a> inspired many
 of the demonstrations in this notebook.</p>
 <p>We will use the Python interface to HEASoft (HEASoftPy) throughout this notebook.</p>
 <section id="inputs">
@@ -690,19 +690,11 @@ of the demonstrations in this notebook.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.12/site-packages/xga/utils.py:39: DeprecationWarning: The XGA 'find_all_wcs' function should be imported from imagetools.misc, in the future it will be removed from utils.
-  warn(message, DeprecationWarning)
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/utils.py:619: UserWarning: SAS_DIR environment variable is not set, unable to verify SAS is present on system, as such all functions in xga.sas will not work.
-  warn("SAS_DIR environment variable is not set, unable to verify SAS is present on system, as such "
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/__init__.py:6: UserWarning: This is the first time you've used XGA; to use most functionality you will need to configure /home/jovyan/.config/xga/xga.cfg to match your setup, though you can use product classes regardless.
-  from .utils import xga_conf, CENSUS, OUTPUT, NUM_CORES, XGA_EXTRACT, BASE_XSPEC_SCRIPT, CROSS_ARF_XSPEC_SCRIPT, \
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/products/relation.py:12: DeprecationWarning: `scipy.odr` is deprecated as of version 1.17.0 and will be removed in SciPy 1.19.0. Please use `https://pypi.org/project/odrpack/` instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/site-packages/xga/__init__.py:32: UserWarning: This is the first time you've used XGA; to use most functionality you will need to configure /home/jovyan/.config/xga/xga.cfg to match your setup, though you can use product classes regardless.
+  _prep_xga_config_file()
+/opt/envs/heasoft/lib/python3.13/site-packages/xga/products/relation.py:19: DeprecationWarning: `scipy.odr` is deprecated as of version 1.17.0 and will be removed in SciPy 1.19.0. Please use `https://pypi.org/project/odrpack/` instead.
   import scipy.odr as odr
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/utils.py:619: UserWarning: SAS_DIR environment variable is not set, unable to verify SAS is present on system, as such all functions in xga.sas will not work.
-  warn("SAS_DIR environment variable is not set, unable to verify SAS is present on system, as such "
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/__init__.py:6: UserWarning: This is the first time you've used XGA; to use most functionality you will need to configure /home/jovyan/.config/xga/xga.cfg to match your setup, though you can use product classes regardless.
-  from .utils import xga_conf, CENSUS, OUTPUT, NUM_CORES, XGA_EXTRACT, BASE_XSPEC_SCRIPT, CROSS_ARF_XSPEC_SCRIPT, \
-/opt/envs/heasoft/lib/python3.12/site-packages/xga/products/relation.py:12: DeprecationWarning: `scipy.odr` is deprecated as of version 1.17.0 and will be removed in SciPy 1.19.0. Please use `https://pypi.org/project/odrpack/` instead.
+/opt/envs/heasoft/lib/python3.13/site-packages/xga/products/relation.py:19: DeprecationWarning: `scipy.odr` is deprecated as of version 1.17.0 and will be removed in SciPy 1.19.0. Please use `https://pypi.org/project/odrpack/` instead.
   import scipy.odr as odr
 </pre></div>
 </div>
@@ -1067,29 +1059,29 @@ changed over time.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=224</i>
-<table id="table138137529283264" class="table-striped table-bordered table-condensed">
+<table id="table126800978857808" class="table-striped table-bordered table-condensed">
 <thead><tr><th>name</th><th>obsid</th><th>ra</th><th>dec</th><th>start_time</th><th>processing_date</th><th>xrt_exposure</th><th>uvot_exposure</th><th>bat_exposure</th><th>archive_date</th><th>__row</th></tr></thead>
 <thead><tr><th></th><th></th><th>deg</th><th>deg</th><th>d</th><th>d</th><th>s</th><th>s</th><th>s</th><th>d</th><th></th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int32</th><th>object</th></tr></thead>
-<tr><td>TPyx</td><td>00031968001</td><td>136.15226</td><td>-32.37080</td><td>55665.587349537</td><td>57643.0</td><td>2597.30600</td><td>0.00000</td><td>2616.00000</td><td>55676</td><td>145125</td></tr>
-<tr><td>TPyx</td><td>00031968002</td><td>136.14748</td><td>-32.36878</td><td>55666.7291666667</td><td>57643.0</td><td>1201.15300</td><td>0.00000</td><td>1218.00000</td><td>55677</td><td>145135</td></tr>
-<tr><td>TPyx</td><td>00031968003</td><td>136.14294</td><td>-32.36096</td><td>55667.7388888889</td><td>57829.0</td><td>1474.82100</td><td>0.00000</td><td>1492.00000</td><td>55678</td><td>145176</td></tr>
-<tr><td>TPyx</td><td>00031968004</td><td>136.09599</td><td>-32.36940</td><td>55668.7347222222</td><td>57643.0</td><td>1060.73900</td><td>0.00000</td><td>1077.00000</td><td>55679</td><td>145131</td></tr>
-<tr><td>TPyx</td><td>00031968005</td><td>136.14678</td><td>-32.36484</td><td>55669.7458333333</td><td>57829.0</td><td>1438.27800</td><td>0.00000</td><td>1456.00000</td><td>55680</td><td>145152</td></tr>
-<tr><td>TPyx</td><td>00031968006</td><td>136.14076</td><td>-32.37281</td><td>55670.6833333333</td><td>57829.0</td><td>2404.49000</td><td>0.00000</td><td>2438.00000</td><td>55681</td><td>145117</td></tr>
-<tr><td>TPyx</td><td>00031968007</td><td>136.09743</td><td>-32.37885</td><td>55671.4797106481</td><td>57644.0</td><td>1011.84600</td><td>0.00000</td><td>1159.00000</td><td>55682</td><td>145079</td></tr>
-<tr><td>TPyx</td><td>00031968008</td><td>136.16624</td><td>-32.38262</td><td>55672.6215162037</td><td>57644.0</td><td>252.47500</td><td>253.30500</td><td>600.00000</td><td>55683</td><td>145056</td></tr>
-<tr><td>TPyx</td><td>00031968009</td><td>136.17396</td><td>-32.38026</td><td>55672.6243055556</td><td>57644.0</td><td>2174.58900</td><td>2133.33400</td><td>1908.00000</td><td>55683</td><td>145066</td></tr>
+<tr><td>TPyx</td><td>00031968001</td><td>136.15226</td><td>-32.37080</td><td>55665.587349537</td><td>57643.0</td><td>2597.30600</td><td>0.00000</td><td>2616.00000</td><td>55676</td><td>148563</td></tr>
+<tr><td>TPyx</td><td>00031968002</td><td>136.14748</td><td>-32.36878</td><td>55666.7291666667</td><td>57643.0</td><td>1201.15300</td><td>0.00000</td><td>1218.00000</td><td>55677</td><td>148573</td></tr>
+<tr><td>TPyx</td><td>00031968003</td><td>136.14294</td><td>-32.36096</td><td>55667.7388888889</td><td>57829.0</td><td>1474.82100</td><td>0.00000</td><td>1492.00000</td><td>55678</td><td>148614</td></tr>
+<tr><td>TPyx</td><td>00031968004</td><td>136.09599</td><td>-32.36940</td><td>55668.7347222222</td><td>57643.0</td><td>1060.73900</td><td>0.00000</td><td>1077.00000</td><td>55679</td><td>148569</td></tr>
+<tr><td>TPyx</td><td>00031968005</td><td>136.14678</td><td>-32.36484</td><td>55669.7458333333</td><td>57829.0</td><td>1438.27800</td><td>0.00000</td><td>1456.00000</td><td>55680</td><td>148590</td></tr>
+<tr><td>TPyx</td><td>00031968006</td><td>136.14076</td><td>-32.37281</td><td>55670.6833333333</td><td>57829.0</td><td>2404.49000</td><td>0.00000</td><td>2438.00000</td><td>55681</td><td>148555</td></tr>
+<tr><td>TPyx</td><td>00031968007</td><td>136.09743</td><td>-32.37885</td><td>55671.4797106481</td><td>57644.0</td><td>1011.84600</td><td>0.00000</td><td>1159.00000</td><td>55682</td><td>148517</td></tr>
+<tr><td>TPyx</td><td>00031968008</td><td>136.16624</td><td>-32.38262</td><td>55672.6215162037</td><td>57644.0</td><td>252.47500</td><td>253.30500</td><td>600.00000</td><td>55683</td><td>148494</td></tr>
+<tr><td>TPyx</td><td>00031968009</td><td>136.17396</td><td>-32.38026</td><td>55672.6243055556</td><td>57644.0</td><td>2174.58900</td><td>2133.33400</td><td>1908.00000</td><td>55683</td><td>148504</td></tr>
 <tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
-<tr><td>TPyx</td><td>00031968156</td><td>136.15184</td><td>-32.35719</td><td>55990.506400463</td><td>57859.0</td><td>1837.08200</td><td>1799.89800</td><td>1850.00000</td><td>56001</td><td>145198</td></tr>
-<tr><td>TPyx</td><td>00031968157</td><td>136.14956</td><td>-32.36261</td><td>55993.0965277778</td><td>57859.0</td><td>2253.56100</td><td>2197.52200</td><td>2277.00000</td><td>56004</td><td>145166</td></tr>
-<tr><td>TPyx</td><td>00031968158</td><td>136.13731</td><td>-32.35809</td><td>55994.1659606481</td><td>57859.0</td><td>3045.52100</td><td>2972.94200</td><td>3074.00000</td><td>56005</td><td>145191</td></tr>
-<tr><td>TPyx</td><td>00031968159</td><td>136.16011</td><td>-32.40473</td><td>56002.6583333333</td><td>57859.0</td><td>77.31700</td><td>77.14200</td><td>84.00000</td><td>56013</td><td>144972</td></tr>
-<tr><td>TPyx</td><td>00031968160</td><td>136.10975</td><td>-32.35739</td><td>56010.2152777778</td><td>57859.0</td><td>3194.91300</td><td>3153.44100</td><td>3209.00000</td><td>56021</td><td>145197</td></tr>
-<tr><td>TPyx</td><td>00031968161</td><td>136.12736</td><td>-32.40198</td><td>56018.9118055556</td><td>57865.0</td><td>2820.94800</td><td>2780.90400</td><td>2836.00000</td><td>56029</td><td>144984</td></tr>
-<tr><td>TPyx</td><td>00031968162</td><td>136.14563</td><td>-32.36482</td><td>56026.1201388889</td><td>57865.0</td><td>3158.35600</td><td>3042.03300</td><td>3195.00000</td><td>56037</td><td>145153</td></tr>
-<tr><td>TPyx</td><td>00031968163</td><td>136.14416</td><td>-32.36998</td><td>56034.3395833333</td><td>57865.0</td><td>2772.56300</td><td>2677.27100</td><td>2809.00000</td><td>56045</td><td>145129</td></tr>
-<tr><td>TPyx</td><td>00031968164</td><td>136.15470</td><td>-32.36690</td><td>56384.2117939815</td><td>58065.0</td><td>5183.62400</td><td>5146.10700</td><td>5204.00000</td><td>56395</td><td>145139</td></tr>
+<tr><td>TPyx</td><td>00031968156</td><td>136.15184</td><td>-32.35719</td><td>55990.506400463</td><td>57859.0</td><td>1837.08200</td><td>1799.89800</td><td>1850.00000</td><td>56001</td><td>148636</td></tr>
+<tr><td>TPyx</td><td>00031968157</td><td>136.14956</td><td>-32.36261</td><td>55993.0965277778</td><td>57859.0</td><td>2253.56100</td><td>2197.52200</td><td>2277.00000</td><td>56004</td><td>148604</td></tr>
+<tr><td>TPyx</td><td>00031968158</td><td>136.13731</td><td>-32.35809</td><td>55994.1659606481</td><td>57859.0</td><td>3045.52100</td><td>2972.94200</td><td>3074.00000</td><td>56005</td><td>148629</td></tr>
+<tr><td>TPyx</td><td>00031968159</td><td>136.16011</td><td>-32.40473</td><td>56002.6583333333</td><td>57859.0</td><td>77.31700</td><td>77.14200</td><td>84.00000</td><td>56013</td><td>148063</td></tr>
+<tr><td>TPyx</td><td>00031968160</td><td>136.10975</td><td>-32.35739</td><td>56010.2152777778</td><td>57859.0</td><td>3194.91300</td><td>3153.44100</td><td>3209.00000</td><td>56021</td><td>148635</td></tr>
+<tr><td>TPyx</td><td>00031968161</td><td>136.12736</td><td>-32.40198</td><td>56018.9118055556</td><td>57865.0</td><td>2820.94800</td><td>2780.90400</td><td>2836.00000</td><td>56029</td><td>148075</td></tr>
+<tr><td>TPyx</td><td>00031968162</td><td>136.14563</td><td>-32.36482</td><td>56026.1201388889</td><td>57865.0</td><td>3158.35600</td><td>3042.03300</td><td>3195.00000</td><td>56037</td><td>148591</td></tr>
+<tr><td>TPyx</td><td>00031968163</td><td>136.14416</td><td>-32.36998</td><td>56034.3395833333</td><td>57865.0</td><td>2772.56300</td><td>2677.27100</td><td>2809.00000</td><td>56045</td><td>148567</td></tr>
+<tr><td>TPyx</td><td>00031968164</td><td>136.15470</td><td>-32.36690</td><td>56384.2117939815</td><td>58065.0</td><td>5183.62400</td><td>5146.10700</td><td>5204.00000</td><td>56395</td><td>148577</td></tr>
 </table></div></div></div>
 </div>
 </section>
@@ -1143,18 +1135,18 @@ out our selected ObsIDs into another variable, for later use:</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=8</i>
-<table id="table138137447288992" class="table-striped table-bordered table-condensed">
+<table id="table126800978859088" class="table-striped table-bordered table-condensed">
 <thead><tr><th>name</th><th>obsid</th><th>ra</th><th>dec</th><th>start_time</th><th>processing_date</th><th>xrt_exposure</th><th>uvot_exposure</th><th>bat_exposure</th><th>archive_date</th><th>__row</th></tr></thead>
 <thead><tr><th></th><th></th><th>deg</th><th>deg</th><th>d</th><th>d</th><th>s</th><th>s</th><th>s</th><th>d</th><th></th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int32</th><th>object</th></tr></thead>
-<tr><td>TPyx</td><td>00031968059</td><td>136.20108</td><td>-32.38330</td><td>55807.7458333333</td><td>57660.0</td><td>1132.55700</td><td>1070.21100</td><td>1500.00000</td><td>55818</td><td>145055</td></tr>
-<tr><td>TPyx</td><td>00032089001</td><td>136.04758</td><td>-32.31409</td><td>55807.7513888889</td><td>57660.0</td><td>3269.49300</td><td>3078.11900</td><td>3019.00000</td><td>55818</td><td>145319</td></tr>
-<tr><td>TPyx</td><td>00031968060</td><td>136.15998</td><td>-32.38590</td><td>55809.6173611111</td><td>57660.0</td><td>1020.44500</td><td>960.60400</td><td>1294.00000</td><td>55820</td><td>145044</td></tr>
-<tr><td>TPyx</td><td>00032089002</td><td>136.04691</td><td>-32.31299</td><td>55809.6229050926</td><td>57660.0</td><td>2017.86600</td><td>1858.87000</td><td>1839.00000</td><td>55820</td><td>145324</td></tr>
-<tr><td>TPyx</td><td>00031968061</td><td>136.22223</td><td>-32.37604</td><td>55811.4979166667</td><td>57660.0</td><td>1294.37800</td><td>1238.56600</td><td>1800.00000</td><td>55822</td><td>145095</td></tr>
-<tr><td>TPyx</td><td>00032089004</td><td>136.04593</td><td>-32.31546</td><td>55811.5048611111</td><td>57660.0</td><td>3414.31100</td><td>3268.16000</td><td>2993.00000</td><td>55822</td><td>145315</td></tr>
-<tr><td>TPyx</td><td>00031968062</td><td>136.16252</td><td>-32.38602</td><td>55813.8319444444</td><td>57660.0</td><td>937.09900</td><td>898.66900</td><td>1200.00000</td><td>55824</td><td>145042</td></tr>
-<tr><td>TPyx</td><td>00032089005</td><td>136.05578</td><td>-32.31443</td><td>55813.8388888889</td><td>57660.0</td><td>2326.41500</td><td>2231.70600</td><td>2150.00000</td><td>55824</td><td>145318</td></tr>
+<tr><td>TPyx</td><td>00031968059</td><td>136.20108</td><td>-32.38330</td><td>55807.7458333333</td><td>57660.0</td><td>1132.55700</td><td>1070.21100</td><td>1500.00000</td><td>55818</td><td>148493</td></tr>
+<tr><td>TPyx</td><td>00032089001</td><td>136.04758</td><td>-32.31409</td><td>55807.7513888889</td><td>57660.0</td><td>3269.49300</td><td>3078.11900</td><td>3019.00000</td><td>55818</td><td>148290</td></tr>
+<tr><td>TPyx</td><td>00031968060</td><td>136.15998</td><td>-32.38590</td><td>55809.6173611111</td><td>57660.0</td><td>1020.44500</td><td>960.60400</td><td>1294.00000</td><td>55820</td><td>148482</td></tr>
+<tr><td>TPyx</td><td>00032089002</td><td>136.04691</td><td>-32.31299</td><td>55809.6229050926</td><td>57660.0</td><td>2017.86600</td><td>1858.87000</td><td>1839.00000</td><td>55820</td><td>148295</td></tr>
+<tr><td>TPyx</td><td>00031968061</td><td>136.22223</td><td>-32.37604</td><td>55811.4979166667</td><td>57660.0</td><td>1294.37800</td><td>1238.56600</td><td>1800.00000</td><td>55822</td><td>148533</td></tr>
+<tr><td>TPyx</td><td>00032089004</td><td>136.04593</td><td>-32.31546</td><td>55811.5048611111</td><td>57660.0</td><td>3414.31100</td><td>3268.16000</td><td>2993.00000</td><td>55822</td><td>148286</td></tr>
+<tr><td>TPyx</td><td>00031968062</td><td>136.16252</td><td>-32.38602</td><td>55813.8319444444</td><td>57660.0</td><td>937.09900</td><td>898.66900</td><td>1200.00000</td><td>55824</td><td>148480</td></tr>
+<tr><td>TPyx</td><td>00032089005</td><td>136.05578</td><td>-32.31443</td><td>55813.8388888889</td><td>57660.0</td><td>2326.41500</td><td>2231.70600</td><td>2150.00000</td><td>55824</td><td>148289</td></tr>
 </table></div></div></div>
 </div>
 <p>To put them into context, we plot the selected time-window-limited subset of relevant
@@ -1228,18 +1220,18 @@ Amazon Web Services (AWS) S3 bucket</a>.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=8</i>
-<table id="table138137444643808" class="table-striped table-bordered table-condensed">
+<table id="table126800976036240" class="table-striped table-bordered table-condensed">
 <thead><tr><th>ID</th><th>access_url</th><th>sciserver</th><th>aws</th><th>content_length</th><th>error_message</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th>byte</th><th></th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>str40</th><th>str53</th><th>int64</th><th>object</th></tr></thead>
-<tr><td>ivo://nasa.heasarc/swiftmastr?145042</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00031968062/</td><td>/FTP/swift/data/obs/2011_09/00031968062/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00031968062/</td><td>9989972</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/swiftmastr?145044</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00031968060/</td><td>/FTP/swift/data/obs/2011_09/00031968060/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00031968060/</td><td>11146423</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/swiftmastr?145055</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00031968059/</td><td>/FTP/swift/data/obs/2011_09/00031968059/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00031968059/</td><td>16683297</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/swiftmastr?145095</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00031968061/</td><td>/FTP/swift/data/obs/2011_09/00031968061/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00031968061/</td><td>33950072</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/swiftmastr?145315</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00032089004/</td><td>/FTP/swift/data/obs/2011_09/00032089004/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00032089004/</td><td>134191346</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/swiftmastr?145318</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00032089005/</td><td>/FTP/swift/data/obs/2011_09/00032089005/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00032089005/</td><td>72037009</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/swiftmastr?145319</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00032089001/</td><td>/FTP/swift/data/obs/2011_09/00032089001/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00032089001/</td><td>134506155</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/swiftmastr?145324</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00032089002/</td><td>/FTP/swift/data/obs/2011_09/00032089002/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00032089002/</td><td>97760516</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/swiftmastr?148286</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00032089004/</td><td>/FTP/swift/data/obs/2011_09/00032089004/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00032089004/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/swiftmastr?148289</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00032089005/</td><td>/FTP/swift/data/obs/2011_09/00032089005/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00032089005/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/swiftmastr?148290</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00032089001/</td><td>/FTP/swift/data/obs/2011_09/00032089001/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00032089001/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/swiftmastr?148295</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00032089002/</td><td>/FTP/swift/data/obs/2011_09/00032089002/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00032089002/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/swiftmastr?148480</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00031968062/</td><td>/FTP/swift/data/obs/2011_09/00031968062/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00031968062/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/swiftmastr?148482</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00031968060/</td><td>/FTP/swift/data/obs/2011_09/00031968060/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00031968060/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/swiftmastr?148493</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00031968059/</td><td>/FTP/swift/data/obs/2011_09/00031968059/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00031968059/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/swiftmastr?148533</td><td>https://heasarc.gsfc.nasa.gov/FTP/swift/data/obs/2011_09//00031968061/</td><td>/FTP/swift/data/obs/2011_09/00031968061/</td><td>s3://nasa-heasarc/swift/data/obs/2011_09/00031968061/</td><td>--</td><td></td></tr>
 </table></div></div></div>
 </div>
 <p>Passing the data links to the <code class="docutils literal notranslate"><span class="pre">Heasarc.download_data</span></code> function, and setting the
@@ -1257,21 +1249,21 @@ to this tutorial.</p>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>INFO: Downloading data AWS S3 ... [astroquery.heasarc.core]
 INFO: Enabling anonymous cloud data access ... [astroquery.heasarc.core]
+INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00032089004/ [astroquery.heasarc.core]
+INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00032089005/ [astroquery.heasarc.core]
+INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00032089001/ [astroquery.heasarc.core]
+INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00032089002/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00031968062/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00031968060/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00031968059/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00031968061/ [astroquery.heasarc.core]
-INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00032089004/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00032089005/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00032089001/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00032089002/ [astroquery.heasarc.core]
+INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00031968062/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00031968060/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00031968059/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00031968061/ [astroquery.heasarc.core]
-INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00032089004/ [astroquery.heasarc.core]
-INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00032089005/ [astroquery.heasarc.core]
-INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00032089001/ [astroquery.heasarc.core]
-INFO: downloading s3://nasa-heasarc/swift/data/obs/2011_09/00032089002/ [astroquery.heasarc.core]
 </pre></div>
 </div>
 </div>
@@ -1403,7 +1395,7 @@ it from the list of relevant observations.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=885) is multi-threaded, use of fork() may lead to deadlocks in the child.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=873) is multi-threaded, use of fork() may lead to deadlocks in the child.
   self.pid = os.fork()
 </pre></div>
 </div>
@@ -1780,7 +1772,7 @@ applied to the image, by passing an astropy <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../../_images/fea32e4c5a2c32d0741e17dc6aa4b216c9bb595835149fa2fdfe891660820435.png" src="../../../_images/fea32e4c5a2c32d0741e17dc6aa4b216c9bb595835149fa2fdfe891660820435.png" />
+<img alt="../../../_images/7ac14b453826cf1c0038368b5555f4fcc832ba32cff8066ca6496e391320a8e2.png" src="../../../_images/7ac14b453826cf1c0038368b5555f4fcc832ba32cff8066ca6496e391320a8e2.png" />
 </div>
 </div>
 </section>
@@ -1893,13 +1885,13 @@ could have happened in the processing/generation of our X-ray data products.</p>
 </section>
 <section id="fitting-a-model-to-all-spectra-individually">
 <h3>Fitting a model to all spectra individually<a class="headerlink" href="#fitting-a-model-to-all-spectra-individually" title="Link to this heading">#</a></h3>
-<p>Somewhat following the example of <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014)</a>, we will fit
+<p>Somewhat following the example of <a class="reference external" href="https://scixplorer.org/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014)</a>, we will fit
 a model with two additive components, a blackbody and a bremsstrahlung continuum, and
-an absorption component. Unlike <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014)</a>, we do
+an absorption component. Unlike <a class="reference external" href="https://scixplorer.org/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014)</a>, we do
 not include a Gaussian component to model the O VIII emission line.</p>
 <p>Another model difference is that they used the <code class="docutils literal notranslate"><span class="pre">tbnew</span></code> plasma absorption model, whereas
 we use <code class="docutils literal notranslate"><span class="pre">tbabs</span></code>.</p>
-<p>Our approach is not entirely comparable to that of <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014)</a>, as they
+<p>Our approach is not entirely comparable to that of <a class="reference external" href="https://scixplorer.org/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014)</a>, as they
 generated week-averaged Swift-XRT spectra, not spectra from individual
 observations; creating combined Swift-XRT spectra is outside the scope of this demonstration,
 however.</p>
@@ -1915,11 +1907,11 @@ observations (around a week). As such, we ‘untie’ all the model parameters, 
 them completely independent:</p>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set up the pyXspec model</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set up the PyXspec model</span>
 <span class="n">xs</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"tbabs*(bb+brems)"</span><span class="p">)</span>
 
 <span class="c1"># Setting start values for model parameters</span>
-<span class="n">xs</span><span class="o">.</span><span class="n">AllModels</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">setPars</span><span class="p">({</span><span class="mi">1</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+<span class="n">xs</span><span class="o">.</span><span class="n">AllModels</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">setPars</span><span class="p">({</span><span class="mi">1</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
 
 <span class="k">for</span> <span class="n">mod_id</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rel_obsids</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
     <span class="n">xs</span><span class="o">.</span><span class="n">AllModels</span><span class="p">(</span><span class="n">mod_id</span><span class="p">)</span><span class="o">.</span><span class="n">untie</span><span class="p">()</span>
@@ -2105,6 +2097,75 @@ you will also have to set the abundances:
 
 Note that this routine ignores the current cross section setting
 as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HO
+ME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
 Creating a $HOME/.xspec directory for you
 tbvabs Version 2.3
 Cosmic absorption with grains and H2, modified from
@@ -2174,6 +2235,244 @@ you will also have to set the abundances:
 Note that this routine ignores the current cross section setting
 as it always HAS to use the Verner cross sections as a baseline.
 Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+Creating a $HOME/.xspec directory for you
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
+ME/.xspec directory for you
 tbvabs Version 2.3
 Cosmic absorption with grains and H2, modified from
 Wilms, Allen, &amp; McCray, 2000, ApJ 542, 914-924
@@ -2589,101 +2888,99 @@ Model TBabs&lt;1&gt;(bbody&lt;2&gt; + bremss&lt;3&gt;) Source No.: 1   Active/On
 Model Model Component  Parameter  Unit     Value
  par  comp
                            Data group: 1
-   1    1   TBabs      nH         10^22    0.109146     +/-  3.09077E-02  
-   2    2   bbody      kT         keV      4.98714E-02  +/-  3.88628E-03  
-   3    2   bbody      norm                5.89567E-03  +/-  4.23741E-03  
-   4    3   bremss     kT         keV      1.40212      +/-  0.269461     
-   5    3   bremss     norm                2.09659E-03  +/-  4.73090E-04  
+   1    1   TBabs      nH         10^22    1.24194E-205 +/-  1.57728E-02  
+   2    2   bbody      kT         keV      3.18093E-03  +/-  -1.00000
+   3    2   bbody      norm                0.451972     +/-  -1.00000     
+   4    3   bremss     kT         keV      0.223045     +/-  1.83756E-02  
+   5    3   bremss     norm                5.02085E-02  +/-  1.59678E-02  
                            Data group: 2
-   6    1   TBabs      nH         10^22    0.143126     +/-  2.13488E-02  
-   7    2   bbody      kT         keV      4.60205E-02  +/-  2.36086E-03  
-   8    2   bbody      norm                1.20866E-02  +/-  6.22295E-03  
-   9    3   bremss     kT         keV      1.62225      +/-  0.224638     
-  10    3   bremss     norm                2.61929E-03  +/-  3.62162E-04  
+   6    1   TBabs      nH         10^22    0.144453     +/-  2.14274E-02  
+   7    2   bbody      kT         keV      4.58524E-02  +/-  2.35493E-03  
+   8    2   bbody      norm                1.25323E-02  +/-  6.49469E-03  
+   9    3   bremss     kT         keV      1.61565      +/-  0.222946     
+  10    3   bremss     norm                2.63472E-03  +/-  3.65087E-04  
                            Data group: 3
-  11    1   TBabs      nH         10^22    8.85727E-02  +/-  2.50749E-02  
-  12    2   bbody      kT         keV      4.98731E-02  +/-  3.52445E-03  
-  13    2   bbody      norm                7.31006E-03  +/-  4.56903E-03  
-  14    3   bremss     kT         keV      1.58525      +/-  0.397334     
-  15    3   bremss     norm                2.50274E-03  +/-  5.85702E-04  
+  11    1   TBabs      nH         10^22    3.61684E-03  +/-  1.33251E-02  
+  12    2   bbody      kT         keV      3.48066E-03  +/-  -1.00000     
+  13    2   bbody      norm                0.214481     +/-  -1.00000     
+  14    3   bremss     kT         keV      0.156036     +/-  1.06538E-02  
+  15    3   bremss     norm                0.218188     +/-  7.06030E-02  
                            Data group: 4
-  16    1   TBabs      nH         10^22    0.142886     +/-  2.43870E-02  
-  17    2   bbody      kT         keV      4.30093E-02  +/-  2.65168E-03  
-  18    2   bbody      norm                2.80382E-02  +/-  1.83100E-02  
-  19    3   bremss     kT         keV      1.26972      +/-  0.183847     
-  20    3   bremss     norm                3.59041E-03  +/-  6.56354E-04  
+  16    1   TBabs      nH         10^22    0.154976     +/-  2.51410E-02  
+  17    2   bbody      kT         keV      4.16214E-02  +/-  2.56584E-03  
+  18    2   bbody      norm                3.98905E-02  +/-  2.73383E-02  
+  19    3   bremss     kT         keV      1.22439      +/-  0.172141     
+  20    3   bremss     norm                3.82127E-03  +/-  7.07690E-04  
                            Data group: 5
-  21    1   TBabs      nH         10^22    0.138989     +/-  3.79592E-02  
-  22    2   bbody      kT         keV      4.61061E-02  +/-  4.58728E-03  
-  23    2   bbody      norm                9.44736E-03  +/-  9.09029E-03  
-  24    3   bremss     kT         keV      0.992651     +/-  0.199343     
-  25    3   bremss     norm                3.67431E-03  +/-  1.11635E-03  
+  21    1   TBabs      nH         10^22    0.140031     +/-  3.80920E-02  
+  22    2   bbody      kT         keV      4.59676E-02  +/-  4.58005E-03  
+  23    2   bbody      norm                9.72660E-03  +/-  9.41325E-03  
+  24    3   bremss     kT         keV      0.989292     +/-  0.198263     
+  25    3   bremss     norm                3.69848E-03  +/-  1.12610E-03  
                            Data group: 6
-  26    1   TBabs      nH         10^22    0.168362     +/-  2.41903E-02  
-  27    2   bbody      kT         keV      4.49303E-02  +/-  2.54694E-03  
-  28    2   bbody      norm                1.55974E-02  +/-  9.17445E-03  
-  29    3   bremss     kT         keV      1.47123      +/-  0.211958     
-  30    3   bremss     norm                2.63791E-03  +/-  4.08549E-04  
+  26    1   TBabs      nH         10^22    0.170637     +/-  2.43133E-02  
+  27    2   bbody      kT         keV      4.46771E-02  +/-  2.53401E-03  
+  28    2   bbody      norm                1.65563E-02  +/-  9.82606E-03  
+  29    3   bremss     kT         keV      1.46131      +/-  0.209269     
+  30    3   bremss     norm                2.66456E-03  +/-  4.13180E-04  
                            Data group: 7
-  31    1   TBabs      nH         10^22    0.129795     +/-  4.66308E-02  
-  32    2   bbody      kT         keV      5.02683E-02  +/-  5.71598E-03  
-  33    2   bbody      norm                6.11996E-03  +/-  6.40132E-03  
-  34    3   bremss     kT         keV      1.91864      +/-  0.969900     
-  35    3   bremss     norm                1.84228E-03  +/-  6.75996E-04  
+  31    1   TBabs      nH         10^22    0.130284     +/-  4.67136E-02  
+  32    2   bbody      kT         keV      5.01998E-02  +/-  5.71353E-03  
+  33    2   bbody      norm                6.19566E-03  +/-  6.49953E-03  
+  34    3   bremss     kT         keV      1.91138      +/-  0.965479     
+  35    3   bremss     norm                1.84821E-03  +/-  6.78530E-04  
                            Data group: 8
-  36    1   TBabs      nH         10^22    0.165242     +/-  2.87802E-02  
-  37    2   bbody      kT         keV      5.02741E-02  +/-  3.20452E-03  
-  38    2   bbody      norm                8.12018E-03  +/-  4.92323E-03  
-  39    3   bremss     kT         keV      1.38293      +/-  0.239943     
-  40    3   bremss     norm                2.90468E-03  +/-  5.75051E-04  
+  36    1   TBabs      nH         10^22    0.166003     +/-  2.88440E-02  
+  37    2   bbody      kT         keV      5.01839E-02  +/-  3.20143E-03  
+  38    2   bbody      norm                8.26319E-03  +/-  5.02841E-03  
+  39    3   bremss     kT         keV      1.37975      +/-  0.238952     
+  40    3   bremss     norm                2.91523E-03  +/-  5.77889E-04  
 ________________________________________________________________________
-   1    1   TBabs      nH         10^22    0.109146     +/-  3.09077E-02  
-   2    2   bbody      kT         keV      4.98714E-02  +/-  3.88628E-03  
-   3    2   bbody      norm                5.89567E-03  +/-  4.23741E-03  
-   4    3   bremss     kT         keV      1.40212      +/-  0.269461     
-   5    3   bremss     norm                2.09659E-03  +/-  4.73090E-04  
+   3    2   bbody      norm                0.451972     +/-  -1.00000     
+   4    3   bremss     kT         keV      0.223045     +/-  1.83756E-02  
+   5    3   bremss     norm                5.02085E-02  +/-  1.59678E-02  
                            Data group: 2
-   6    1   TBabs      nH         10^22    0.143126     +/-  2.13488E-02  
-   7    2   bbody      kT         keV      4.60205E-02  +/-  2.36086E-03  
-   8    2   bbody      norm                1.20866E-02  +/-  6.22295E-03  
-   9    3   bremss     kT         keV      1.62225      +/-  0.224638     
-  10    3   bremss     norm                2.61929E-03  +/-  3.62162E-04  
+   6    1   TBabs      nH         10^22    0.144453     +/-  2.14274E-02  
+   7    2   bbody      kT         keV      4.58524E-02  +/-  2.35493E-03  
+   8    2   bbody      norm                1.25323E-02  +/-  6.49469E-03  
+   9    3   bremss     kT         keV      1.61565      +/-  0.222946     
+  10    3   bremss     norm                2.63472E-03  +/-  3.65087E-04  
                            Data group: 3
-  11    1   TBabs      nH         10^22    8.85727E-02  +/-  2.50749E-02  
-  12    2   bbody      kT         keV      4.98731E-02  +/-  3.52445E-03  
-  13    2   bbody      norm                7.31006E-03  +/-  4.56903E-03  
-  14    3   bremss     kT         keV      1.58525      +/-  0.397334     
-  15    3   bremss     norm                2.50274E-03  +/-  5.85702E-04  
+  11    1   TBabs      nH         10^22    3.61684E-03  +/-  1.33251E-02  
+  12    2   bbody      kT         keV      3.48066E-03  +/-  -1.00000     
+  13    2   bbody      norm                0.214481     +/-  -1.00000     
+  14    3   bremss     kT         keV      0.156036     +/-  1.06538E-02  
+  15    3   bremss     norm                0.218188     +/-  7.06030E-02  
                            Data group: 4
-  16    1   TBabs      nH         10^22    0.142886     +/-  2.43870E-02  
-  17    2   bbody      kT         keV      4.30093E-02  +/-  2.65168E-03  
-  18    2   bbody      norm                2.80382E-02  +/-  1.83100E-02  
-  19    3   bremss     kT         keV      1.26972      +/-  0.183847     
-  20    3   bremss     norm                3.59041E-03  +/-  6.56354E-04  
+  16    1   TBabs      nH         10^22    0.154976     +/-  2.51410E-02  
+  17    2   bbody      kT         keV      4.16214E-02  +/-  2.56584E-03  
+  18    2   bbody      norm                3.98905E-02  +/-  2.73383E-02  
+  19    3   bremss     kT         keV      1.22439      +/-  0.172141     
+  20    3   bremss     norm                3.82127E-03  +/-  7.07690E-04  
                            Data group: 5
-  21    1   TBabs      nH         10^22    0.138989     +/-  3.79592E-02  
-  22    2   bbody      kT         keV      4.61061E-02  +/-  4.58728E-03  
-  23    2   bbody      norm                9.44736E-03  +/-  9.09029E-03  
-  24    3   bremss     kT         keV      0.992651     +/-  0.199343     
-  25    3   bremss     norm                3.67431E-03  +/-  1.11635E-03  
+  21    1   TBabs      nH         10^22    0.140031     +/-  3.80920E-02  
+  22    2   bbody      kT         keV      4.59676E-02  +/-  4.58005E-03  
+  23    2   bbody      norm                9.72660E-03  +/-  9.41325E-03  
+  24    3   bremss     kT         keV      0.989292     +/-  0.198263     
+  25    3   bremss     norm                3.69848E-03  +/-  1.12610E-03  
                            Data group: 6
-  26    1   TBabs      nH         10^22    0.168362     +/-  2.41903E-02  
-  27    2   bbody      kT         keV      4.49303E-02  +/-  2.54694E-03  
-  28    2   bbody      norm                1.55974E-02  +/-  9.17445E-03  
-  29    3   bremss     kT         keV      1.47123      +/-  0.211958     
-  30    3   bremss     norm                2.63791E-03  +/-  4.08549E-04  
+  26    1   TBabs      nH         10^22    0.170637     +/-  2.43133E-02  
+  27    2   bbody      kT         keV      4.46771E-02  +/-  2.53401E-03  
+  28    2   bbody      norm                1.65563E-02  +/-  9.82606E-03  
+  29    3   bremss     kT         keV      1.46131      +/-  0.209269     
+  30    3   bremss     norm                2.66456E-03  +/-  4.13180E-04  
                            Data group: 7
-  31    1   TBabs      nH         10^22    0.129795     +/-  4.66308E-02  
-  32    2   bbody      kT         keV      5.02683E-02  +/-  5.71598E-03  
-  33    2   bbody      norm                6.11996E-03  +/-  6.40132E-03  
-  34    3   bremss     kT         keV      1.91864      +/-  0.969900     
-  35    3   bremss     norm                1.84228E-03  +/-  6.75996E-04  
+  31    1   TBabs      nH         10^22    0.130284     +/-  4.67136E-02  
+  32    2   bbody      kT         keV      5.01998E-02  +/-  5.71353E-03  
+  33    2   bbody      norm                6.19566E-03  +/-  6.49953E-03  
+  34    3   bremss     kT         keV      1.91138      +/-  0.965479     
+  35    3   bremss     norm                1.84821E-03  +/-  6.78530E-04  
                            Data group: 8
-  36    1   TBabs      nH         10^22    0.165242     +/-  2.87802E-02  
-  37    2   bbody      kT         keV      5.02741E-02  +/-  3.20452E-03  
-  38    2   bbody      norm                8.12018E-03  +/-  4.92323E-03  
-  39    3   bremss     kT         keV      1.38293      +/-  0.239943     
-  40    3   bremss     norm                2.90468E-03  +/-  5.75051E-04  
+  36    1   TBabs      nH         10^22    0.166003     +/-  2.88440E-02  
+  37    2   bbody      kT         keV      5.01839E-02  +/-  3.20143E-03  
+  38    2   bbody      norm                8.26319E-03  +/-  5.02841E-03  
+  39    3   bremss     kT         keV      1.37975      +/-  0.238952     
+  40    3   bremss     norm                2.91523E-03  +/-  5.77889E-04  
 ________________________________________________________________________
 </pre></div>
 </div>
@@ -2799,7 +3096,7 @@ low-energy (&lt;0.5 keV) X-ray emission, compared to the other spectra.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/3746b7139f87615f851219e4900a62f063cce21b45d5ff74dc47b0c8e0aa2a26.png" src="../../../_images/3746b7139f87615f851219e4900a62f063cce21b45d5ff74dc47b0c8e0aa2a26.png" />
+<img alt="../../../_images/93b4d63335a8f7237b456df5499e3f255e7df098410769e530851741a50fd08e.png" src="../../../_images/93b4d63335a8f7237b456df5499e3f255e7df098410769e530851741a50fd08e.png" />
 </div>
 </div>
 </section>
@@ -2808,12 +3105,12 @@ low-energy (&lt;0.5 keV) X-ray emission, compared to the other spectra.</p>
 <p>Of course, being scientists, we care very much about the uncertainties of our
 fitted parameter values - to get a better idea of their confidence ranges, we
 can use the <code class="docutils literal notranslate"><span class="pre">Fit.error()</span></code> pyXspec function (which runs the XSPEC <code class="docutils literal notranslate"><span class="pre">error</span></code> command).</p>
-<p>For the sake of brevity, we will focus on the errors for the column density (nH), the
-black body temperature, and the bremsstrahlung temperature; these are the
-first, second, and fourth parameters of the combined model, respectively.</p>
+<p>For the sake of brevity, we will focus on the errors for the black body temperature,
+and the bremsstrahlung temperature; these are the second and fourth parameters of the
+combined model, respectively.</p>
 <p>When dealing with multiple data groups however, we must pass the ‘global’ parameter
 index to the error function. Extracting the number of parameters in a single model
-instance from pyXspec is simple (and of course, you could just count them), and we
+instance from PyXspec is simple (and of course, you could just count them), and we
 can use that to set up the global parameter index for every column density and
 temperature we constrained.</p>
 <p>In this case we calculate the 90% confidence range for our parameters (by
@@ -2839,7 +3136,12 @@ passing 2.706 to <code class="docutils literal notranslate"><span class="pre">er
 <span class="p">]</span>
 
 <span class="c1"># Run the error calculation!</span>
-<span class="n">xs</span><span class="o">.</span><span class="n">Fit</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"2.706 "</span> <span class="o">+</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">err_par_ids</span><span class="p">))</span>
+<span class="k">with</span> <span class="n">tqdm</span><span class="p">(</span>
+    <span class="n">desc</span><span class="o">=</span><span class="s2">"Calculating parameter uncertainties"</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">err_par_ids</span><span class="p">)</span>
+<span class="p">)</span> <span class="k">as</span> <span class="n">onwards</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">cur_par_id</span> <span class="ow">in</span> <span class="n">err_par_ids</span><span class="p">:</span>
+        <span class="n">xs</span><span class="o">.</span><span class="n">Fit</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"2.706 </span><span class="si">{</span><span class="n">cur_par_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">onwards</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 
 <span class="c1"># Retrieve the parameter values and uncertainties for plotting later</span>
 <span class="n">indiv_pars</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">local_pars</span><span class="o">.</span><span class="n">values</span><span class="p">()}</span>
@@ -2864,6 +3166,14 @@ passing 2.706 to <code class="docutils literal notranslate"><span class="pre">er
 <span class="c1"># Make sure the parameters are in a numpy array, easier to interact with</span>
 <span class="c1">#  than lists of lists</span>
 <span class="n">indiv_pars</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">pars</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">pars</span> <span class="ow">in</span> <span class="n">indiv_pars</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/envs/heasoft/lib/python3.13/site-packages/IPython/core/interactiveshell.py:3823: UserWarning: Error calculation for the bb_kT parameter of model 3 indicated a possible problem (FFFFFFTFF)
+  exec(code_obj, self.user_global_ns, self.user_ns)
+/opt/envs/heasoft/lib/python3.13/site-packages/IPython/core/interactiveshell.py:3823: UserWarning: Error calculation for the br_kT parameter of model 4 indicated a possible problem (FFFFFFFTF)
+  exec(code_obj, self.user_global_ns, self.user_ns)
 </pre></div>
 </div>
 </div>
@@ -2967,7 +3277,7 @@ resolve.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/be6fa609d1de54e624c64278d51ee20a06eaf9a3136f91d41091d1aaac1d45e9.png" src="../../../_images/be6fa609d1de54e624c64278d51ee20a06eaf9a3136f91d41091d1aaac1d45e9.png" />
+<img alt="../../../_images/85ec8238f10347797a216fcad10c706f69ef7c37f4ce38a123656dddc3b542eb.png" src="../../../_images/85ec8238f10347797a216fcad10c706f69ef7c37f4ce38a123656dddc3b542eb.png" />
 </div>
 </div>
 </section>
@@ -2977,7 +3287,7 @@ resolve.</p>
 <p>Though we found some success in the previous approach of fitting all spectra
 individually, it is clear that the individual observations may not have the
 constraining power necessary to fit our chosen model.</p>
-<p><a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014)</a> also came to the conclusion
+<p><a class="reference external" href="https://scixplorer.org/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014)</a> also came to the conclusion
 that individual observations were insufficient, and decided to combine Swift-XRT observations
 within week-long bins. The generation of combined Swift products is beyond the scope of
 this demonstration, so we will attempt something similar by fitting a single model to
@@ -3037,7 +3347,7 @@ Model Model Component  Parameter  Unit     Value
    8    2   bbody      norm                1.06497E-02  = p3
    9    3   bremss     kT         keV      1.43407      = p4
   10    3   bremss     norm                2.70474E-03  = p5
-                           Data group: 3
+      Data group: 3
   11    1   TBabs      nH         10^22    0.136428     = p1
   12    2   bbody      kT         keV      4.69219E-02  = p2
   13    2   bbody      norm                1.06497E-02  = p3
@@ -3074,18 +3384,7 @@ Model Model Component  Parameter  Unit     Value
   39    3   bremss     kT         keV      1.43407      = p4
   40    3   bremss     norm                2.70474E-03  = p5
 ________________________________________________________________________
-   1    1   TBabs      nH         10^22    0.136428     +/-  9.70306E-03  
-   2    2   bbody      kT         keV      4.69219E-02  +/-  1.13454E-03  
-   3    2   bbody      norm                1.06497E-02  +/-  2.52076E-03  
-   4    3   bremss     kT         keV      1.43407      +/-  9.06427E-02  
-   5    3   bremss     norm                2.70474E-03  +/-  1.87111E-04  
-                           Data group: 2
-   6    1   TBabs      nH         10^22    0.136428     = p1
-   7    2   bbody      kT         keV      4.69219E-02  = p2
-   8    2   bbody      norm                1.06497E-02  = p3
-   9    3   bremss     kT         keV      1.43407      = p4
-  10    3   bremss     norm                2.70474E-03  = p5
-                           Data group: 3
+      Data group: 3
   11    1   TBabs      nH         10^22    0.136428     = p1
   12    2   bbody      kT         keV      4.69219E-02  = p2
   13    2   bbody      norm                1.06497E-02  = p3
@@ -3163,14 +3462,14 @@ ________________________________________________________________________
 </div>
 </div>
 <div class="cell_output docutils container">
-<p>bb_kT = $46.922_{-1.915}^{+1.969}$ eV</p>
+<p>bb_kT = $46.922_{-1.915}^{+1.970}$ eV</p>
 <p>br_kT = $1.434_{-0.131}^{+0.151}$ keV</p>
 </div>
 </div>
 <p>From this we can see that the temperature of the black body component is significantly
 lower than the bremsstrahlung temperature. This finding, and the values of the
 temperatures that we measure, are broadly consistent with the results for the
-day 142-149 period results presented by <a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014)</a>.</p>
+day 142-149 period results presented by <a class="reference external" href="https://scixplorer.org/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014)</a>.</p>
 </section>
 </section>
 </section>
@@ -3178,7 +3477,7 @@ day 142-149 period results presented by <a class="reference external" href="http
 <h2>About this notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p>Author: David Turner, HEASARC Staff Scientist</p>
 <p>Author: Peter Craig, Michigan State University Research Associate</p>
-<p>Updated On: 2026-07-30</p>
+<p>Updated On: 2026-12-06</p>
 <section id="additional-resources">
 <h3>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h3>
 </section>
@@ -3189,7 +3488,7 @@ of his favourite Swift-XRT sources for this demonstration.</p>
 </section>
 <section id="references">
 <h3>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h3>
-<p><a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014) - THE 2011 OUTBURST OF RECURRENT NOVA T Pyx: X-RAY OBSERVATIONS EXPOSE THE WHITE DWARF MASS AND EJECTION DYNAMICS</a></p>
+<p><a class="reference external" href="https://scixplorer.org/abs/2014ApJ...788..130C/abstract">Chomiuk et al. (2014) - THE 2011 OUTBURST OF RECURRENT NOVA T Pyx: X-RAY OBSERVATIONS EXPOSE THE WHITE DWARF MASS AND EJECTION DYNAMICS</a></p>
 </section>
 </section>
 </section>

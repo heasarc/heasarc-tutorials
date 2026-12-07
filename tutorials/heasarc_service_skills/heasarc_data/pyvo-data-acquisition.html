@@ -600,7 +600,8 @@ from a <em>specific</em> high-energy mission observation table.</p>
 </section>
 <section id="runtime">
 <h3>Runtime<a class="headerlink" href="#runtime" title="Link to this heading">#</a></h3>
-<p>As of 9th February 2026, this notebook takes ~60 s to run to completion on Fornax using the ‘Default Astrophysics’ image and the ‘small’ server with 8GB RAM/ 2 cores.</p>
+<p>As of 9th February 2026, this notebook takes ~60 s to run to completion on Fornax using the ‘Default Astrophysics’
+image and the ‘small’ server with 8GB RAM/ 2 cores.</p>
 </section>
 </section>
 <section id="imports">
@@ -723,6 +724,7 @@ Python’s built-in <code class="docutils literal notranslate"><span class="pre"
  '__dir__',
  '__doc__',
  '__eq__',
+ '__firstlineno__',
  '__format__',
  '__ge__',
  '__getattribute__',
@@ -741,6 +743,7 @@ Python’s built-in <code class="docutils literal notranslate"><span class="pre"
  '__repr__',
  '__setattr__',
  '__sizeof__',
+ '__static_attributes__',
  '__str__',
  '__subclasshook__',
  '__weakref__',
@@ -968,15 +971,15 @@ and displaying it by putting it at the end of the cell:</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table140246827895840" class="table-striped table-bordered table-condensed">
+<table id="table130255691639568" class="table-striped table-bordered table-condensed">
 <thead><tr><th>__row</th><th>name</th><th>ra</th><th>dec</th><th>time</th><th>obsid</th><th>status</th><th>exposure_a</th><th>observation_mode</th><th>obs_type</th><th>processing_date</th><th>public_date</th><th>issue_flag</th><th>Search_Offset</th></tr></thead>
 <thead><tr><th></th><th></th><th>deg</th><th>deg</th><th>d</th><th></th><th></th><th>s</th><th></th><th></th><th>d</th><th>d</th><th></th><th></th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>object</th><th>object</th><th>float64</th><th>object</th><th>object</th><th>float64</th><th>int32</th><th>int16</th><th>float64</th></tr></thead>
-<tr><td>3578</td><td>3C105</td><td>61.8022</td><td>3.6837</td><td>56338.0876</td><td>60061044002</td><td>archived</td><td>4807</td><td>SCIENCE</td><td>EGS</td><td>59168.6000</td><td>57112</td><td>0</td><td>1.7172</td></tr>
-<tr><td>3579</td><td>3C105</td><td>61.8059</td><td>3.6858</td><td>56339.1640</td><td>60061044006</td><td>archived</td><td>5583</td><td>SCIENCE</td><td>EGS</td><td>59168.5000</td><td>57112</td><td>0</td><td>1.4912</td></tr>
-<tr><td>3580</td><td>3C105</td><td>61.8034</td><td>3.6859</td><td>56338.6258</td><td>60061044004</td><td>archived</td><td>6208</td><td>SCIENCE</td><td>EGS</td><td>59168.6000</td><td>57112</td><td>0</td><td>1.5680</td></tr>
-<tr><td>3581</td><td>3C105</td><td>61.8020</td><td>3.6872</td><td>57826.4661</td><td>60261003004</td><td>archived</td><td>20703</td><td>SCIENCE</td><td>ELS</td><td>59110.3000</td><td>57836</td><td>0</td><td>1.5573</td></tr>
-<tr><td>3583</td><td>3C105</td><td>61.8410</td><td>3.7349</td><td>57621.2994</td><td>60261003002</td><td>archived</td><td>20737</td><td>SCIENCE</td><td>ELS</td><td>59113.7000</td><td>57625</td><td>0</td><td>2.1365</td></tr>
+<tr><td>3809</td><td>3C105</td><td>61.8022</td><td>3.6837</td><td>56338.0876</td><td>60061044002</td><td>archived</td><td>4807</td><td>SCIENCE</td><td>EGS</td><td>59168.6000</td><td>57112</td><td>0</td><td>1.7172</td></tr>
+<tr><td>3810</td><td>3C105</td><td>61.8059</td><td>3.6858</td><td>56339.1640</td><td>60061044006</td><td>archived</td><td>5583</td><td>SCIENCE</td><td>EGS</td><td>59168.5000</td><td>57112</td><td>0</td><td>1.4912</td></tr>
+<tr><td>3811</td><td>3C105</td><td>61.8034</td><td>3.6859</td><td>56338.6258</td><td>60061044004</td><td>archived</td><td>6208</td><td>SCIENCE</td><td>EGS</td><td>59168.6000</td><td>57112</td><td>0</td><td>1.5680</td></tr>
+<tr><td>3812</td><td>3C105</td><td>61.8020</td><td>3.6872</td><td>57826.4661</td><td>60261003004</td><td>archived</td><td>20703</td><td>SCIENCE</td><td>ELS</td><td>59110.3000</td><td>57836</td><td>0</td><td>1.5573</td></tr>
+<tr><td>3814</td><td>3C105</td><td>61.8410</td><td>3.7349</td><td>57621.2994</td><td>60261003002</td><td>archived</td><td>20737</td><td>SCIENCE</td><td>ELS</td><td>59113.7000</td><td>57625</td><td>0</td><td>2.1365</td></tr>
 </table></div></div></div>
 </div>
 </section>
@@ -993,15 +996,16 @@ call, we have to loop through the results to filter them, rather than applying a
 boolean mask as we might for Astropy <code class="docutils literal notranslate"><span class="pre">Table</span></code> or Pandas <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> objects:</p>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">obs_to_explore</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">search_result</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"exposure_a"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">10000</span><span class="p">]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># List comprehension is the easiest way to filter these objects</span>
+<span class="n">obs_to_explore</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">search_result</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"exposure_a"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">10000</span><span class="p">]</span>
 <span class="n">obs_to_explore</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[('3578', '3C105', '61.8022', '3.6837', '56338.0876', '60061044002', 'archived', '4807.3775', 'SCIENCE', 'EGS', '59168.6', '57112', '0', '1.7172299582982673'),
- ('3579', '3C105', '61.8059', '3.6858', '56339.164', '60061044006', 'archived', '5582.6419', 'SCIENCE', 'EGS', '59168.5', '57112', '0', '1.4911511920888738'),
- ('3580', '3C105', '61.8034', '3.6859', '56338.6258', '60061044004', 'archived', '6208.4217', 'SCIENCE', 'EGS', '59168.6', '57112', '0', '1.5679511763430094')]
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[('3809', '3C105', '61.8022', '3.6837', '56338.0876', '60061044002', 'archived', '4807.3775', 'SCIENCE', 'EGS', '59168.6', '57112', '0', '1.7172298112249422'),
+ ('3810', '3C105', '61.8059', '3.6858', '56339.164', '60061044006', 'archived', '5582.6419', 'SCIENCE', 'EGS', '59168.5', '57112', '0', '1.4911510407147772'),
+ ('3811', '3C105', '61.8034', '3.6859', '56338.6258', '60061044004', 'archived', '6208.4217', 'SCIENCE', 'EGS', '59168.6', '57112', '0', '1.567951029955586')]
 </pre></div>
 </div>
 </div>
@@ -1034,11 +1038,10 @@ one of them.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html"><div><i>Table length=3</i>
-<table id="table140246823808048" class="table-striped table-bordered table-condensed">
+<div class="output text_html"><div><i>Table length=2</i>
+<table id="table130255688530640" class="table-striped table-bordered table-condensed">
 <thead><tr><th>ID</th><th>access_url</th><th>content_type</th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>object</th></tr></thead>
-<tr><td>ivo://nasa.heasarc/numaster?60061044002</td><td>https://heasarc.gsfc.nasa.gov/xamin/bib?table=numaster&amp;id=60061044002</td><td>text/html</td></tr>
 <tr><td>ivo://nasa.heasarc/numaster?60061044002</td><td>https://heasarc.gsfc.nasa.gov/xamin/vo/datalink?datalink_key&amp;id=ivo://nasa.heasarc/numaster?60061044002/nustar.obs</td><td>application/x-votable+xml;content=datalink</td></tr>
 <tr><td>ivo://nasa.heasarc/numaster?60061044002</td><td>https://heasarc.gsfc.nasa.gov/FTP/nustar/data/obs/00/6//60061044002/</td><td>directory</td></tr>
 </table></div></div></div>
@@ -1148,7 +1151,7 @@ could be split on ‘FTP’, and then have ‘/FTP/’ prepended, to get the Sci
 <h2>About this notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p>Author: Abdu Zoghbi, HEASARC Staff Scientist</p>
 <p>Author: David Turner, HEASARC Staff Scientist</p>
-<p>Updated On: 2026-02-09</p>
+<p>Updated On: 2026-12-06</p>
 <section id="additional-resources">
 <h3>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h3>
 <p>Contact the <a class="reference external" href="https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback">HEASARC helpdesk</a> for further assistance.</p>
@@ -1159,7 +1162,7 @@ could be split on ‘FTP’, and then have ‘/FTP/’ prepended, to get the Sci
 </section>
 <section id="references">
 <h3>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h3>
-<p><a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2020A%26C....3300412T/abstract">Taghizadeh-Popp M.,  Kim J. W., Lemson G. et al. (2020)</a> - <em>SciServer: A science platform for astronomy and beyond</em></p>
+<p><a class="reference external" href="https://scixplorer.org/abs/2020A%26C....3300412T/abstract">Taghizadeh-Popp M.,  Kim J. W., Lemson G. et al. (2020)</a> - <em>SciServer: A science platform for astronomy and beyond</em></p>
 </section>
 </section>
 </section>

@@ -663,14 +663,15 @@ match. See the ‘<a class="reference internal" href="../heasarc_catalogs/findin
 tutorial for an explanation of keyword searches):</p>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">filt_obs_cat</span> <span class="o">=</span> <span class="n">Heasarc</span><span class="o">.</span><span class="n">list_catalogs</span><span class="p">(</span><span class="n">keywords</span><span class="o">=</span><span class="s2">"suzaku"</span><span class="p">,</span> <span class="n">master</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fetching Suzaku X-ray telescope's observation catalog</span>
+<span class="n">filt_obs_cat</span> <span class="o">=</span> <span class="n">Heasarc</span><span class="o">.</span><span class="n">list_catalogs</span><span class="p">(</span><span class="n">keywords</span><span class="o">=</span><span class="s2">"suzaku"</span><span class="p">,</span> <span class="n">master</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">filt_obs_cat</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=1</i>
-<table id="table127174549578160" class="table-striped table-bordered table-condensed">
+<table id="table123693962798976" class="table-striped table-bordered table-condensed">
 <thead><tr><th>name</th><th>description</th></tr></thead>
 <thead><tr><th>str10</th><th>str21</th></tr></thead>
 <tr><td>suzamaster</td><td>Suzaku Master Catalog</td></tr>
@@ -793,7 +794,7 @@ exactly what coordinate has been returned.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table127174548223184" class="table-striped table-bordered table-condensed">
+<table id="table123693884299088" class="table-striped table-bordered table-condensed">
 <thead><tr><th>name</th><th>ra</th><th>dec</th><th>time</th><th>obsid</th><th>exposure</th><th>processing_date</th><th>public_date</th><th>__row</th></tr></thead>
 <thead><tr><th></th><th>deg</th><th>deg</th><th>d</th><th></th><th>s</th><th>d</th><th>d</th><th></th></tr></thead>
 <thead><tr><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>object</th></tr></thead>
@@ -828,15 +829,15 @@ actually stored, and provide us an easy way of accessing them:</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table127174453538032" class="table-striped table-bordered table-condensed">
+<table id="table123693962847696" class="table-striped table-bordered table-condensed">
 <thead><tr><th>ID</th><th>access_url</th><th>sciserver</th><th>aws</th><th>content_length</th><th>error_message</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th>byte</th><th></th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>str33</th><th>str46</th><th>int64</th><th>object</th></tr></thead>
-<tr><td>ivo://nasa.heasarc/suzamaster?1283</td><td>https://heasarc.gsfc.nasa.gov/FTP/suzaku/data/obs/7//707035020/</td><td>/FTP/suzaku/data/obs/7/707035020/</td><td>s3://nasa-heasarc/suzaku/data/obs/7/707035020/</td><td>5196242980</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/suzamaster?1284</td><td>https://heasarc.gsfc.nasa.gov/FTP/suzaku/data/obs/7//707035030/</td><td>/FTP/suzaku/data/obs/7/707035030/</td><td>s3://nasa-heasarc/suzaku/data/obs/7/707035030/</td><td>2688162469</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/suzamaster?1285</td><td>https://heasarc.gsfc.nasa.gov/FTP/suzaku/data/obs/7//707035010/</td><td>/FTP/suzaku/data/obs/7/707035010/</td><td>s3://nasa-heasarc/suzaku/data/obs/7/707035010/</td><td>5097270881</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/suzamaster?1286</td><td>https://heasarc.gsfc.nasa.gov/FTP/suzaku/data/obs/7//701056010/</td><td>/FTP/suzaku/data/obs/7/701056010/</td><td>s3://nasa-heasarc/suzaku/data/obs/7/701056010/</td><td>4423025493</td><td></td></tr>
-<tr><td>ivo://nasa.heasarc/suzamaster?1287</td><td>https://heasarc.gsfc.nasa.gov/FTP/suzaku/data/obs/7//705041010/</td><td>/FTP/suzaku/data/obs/7/705041010/</td><td>s3://nasa-heasarc/suzaku/data/obs/7/705041010/</td><td>3790196712</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/suzamaster?1283</td><td>https://heasarc.gsfc.nasa.gov/FTP/suzaku/data/obs/7//707035020/</td><td>/FTP/suzaku/data/obs/7/707035020/</td><td>s3://nasa-heasarc/suzaku/data/obs/7/707035020/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/suzamaster?1284</td><td>https://heasarc.gsfc.nasa.gov/FTP/suzaku/data/obs/7//707035030/</td><td>/FTP/suzaku/data/obs/7/707035030/</td><td>s3://nasa-heasarc/suzaku/data/obs/7/707035030/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/suzamaster?1285</td><td>https://heasarc.gsfc.nasa.gov/FTP/suzaku/data/obs/7//707035010/</td><td>/FTP/suzaku/data/obs/7/707035010/</td><td>s3://nasa-heasarc/suzaku/data/obs/7/707035010/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/suzamaster?1286</td><td>https://heasarc.gsfc.nasa.gov/FTP/suzaku/data/obs/7//701056010/</td><td>/FTP/suzaku/data/obs/7/701056010/</td><td>s3://nasa-heasarc/suzaku/data/obs/7/701056010/</td><td>--</td><td></td></tr>
+<tr><td>ivo://nasa.heasarc/suzamaster?1287</td><td>https://heasarc.gsfc.nasa.gov/FTP/suzaku/data/obs/7//705041010/</td><td>/FTP/suzaku/data/obs/7/705041010/</td><td>s3://nasa-heasarc/suzaku/data/obs/7/705041010/</td><td>--</td><td></td></tr>
 </table></div></div></div>
 </div>
 <p>The table has several columns, including:</p>
@@ -873,8 +874,6 @@ INFO: downloading s3://nasa-heasarc/suzaku/data/obs/7/707035030/ [astroquery.hea
 INFO: downloading s3://nasa-heasarc/suzaku/data/obs/7/707035010/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/suzaku/data/obs/7/701056010/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/suzaku/data/obs/7/705041010/ [astroquery.heasarc.core]
-INFO: Enabling anonymous cloud data access ... [astroquery.heasarc.core]
-INFO: downloading s3://nasa-heasarc/suzaku/data/obs/7/707035020/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/suzaku/data/obs/7/707035030/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/suzaku/data/obs/7/707035010/ [astroquery.heasarc.core]
 INFO: downloading s3://nasa-heasarc/suzaku/data/obs/7/701056010/ [astroquery.heasarc.core]
@@ -937,7 +936,7 @@ overwrite them.</p>
 <section id="about-this-notebook">
 <h2>About this notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p>Author: David Turner, HEASARC Staff Scientist</p>
-<p>Updated On: 2026-07-16</p>
+<p>Updated On: 2026-12-07</p>
 <section id="additional-resources">
 <h3>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h3>
 <p>Support: <a class="reference external" href="https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback?selected=heasarc">HEASARC Helpdesk</a></p>
@@ -954,7 +953,7 @@ overwrite them.</p>
 </section>
 <section id="references">
 <h3>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h3>
-<p><a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2019AJ....157...98G/abstract">Ginsburg, Sipőcz, Brasseur et al. (2019)</a> – <em>astroquery: An Astronomical Web-querying Package in Python</em></p>
+<p><a class="reference external" href="https://scixplorer.org/abs/2019AJ....157...98G/abstract">Ginsburg, Sipőcz, Brasseur et al. (2019)</a> – <em>astroquery: An Astronomical Web-querying Package in Python</em></p>
 </section>
 </section>
 </section>

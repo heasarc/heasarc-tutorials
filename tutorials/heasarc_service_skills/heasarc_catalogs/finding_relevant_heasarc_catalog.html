@@ -571,14 +571,16 @@ catalog relevant to your use case from HEASARC’s holdings.</p>
 finding (let alone using) the right catalog can be challenging.</p>
 <section id="runtime">
 <h3>Runtime<a class="headerlink" href="#runtime" title="Link to this heading">#</a></h3>
-<p>As of 4th February 2026, this notebook takes ~30 s to run to completion on Fornax using the ‘Default Astrophysics’ image and the ‘small’ server with 8GB RAM/ 2 cores.</p>
+<p>As of 4th February 2026, this notebook takes ~30 s to run to completion on Fornax using the ‘Default Astrophysics’
+image and the ‘small’ server with 8GB RAM/ 2 cores.</p>
 </section>
 </section>
 <section id="imports">
 <h2>Imports<a class="headerlink" href="#imports" title="Link to this heading">#</a></h2>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">astroquery.heasarc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Heasarc</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Loading astroquery's HEASARC submodule</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astroquery.heasarc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Heasarc</span>
 </pre></div>
 </div>
 </div>
@@ -654,8 +656,8 @@ nice visualization of the contents:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html"><div><i>Table length=1027</i>
-<table id="table139974135343552" class="table-striped table-bordered table-condensed">
+<div class="output text_html"><div><i>Table length=1029</i>
+<table id="table140644876061584" class="table-striped table-bordered table-condensed">
 <thead><tr><th>name</th><th>description</th></tr></thead>
 <thead><tr><th>str27</th><th>str64</th></tr></thead>
 <tr><td>&quot;first&quot;</td><td>Faint Images of the Radio Sky at Twenty cm (FIRST)</td></tr>
@@ -671,12 +673,12 @@ nice visualization of the contents:</p>
 <tr><td>zcat</td><td>CfA Redshift Catalog (June 1995 Version)</td></tr>
 <tr><td>zwclusters</td><td>Zwicky Clusters</td></tr>
 <tr><td>zzbib</td><td>METADATA: Bibliography Codes</td></tr>
+<tr><td>MASTER_TABLE.&quot;time&quot;</td><td>Time only queries</td></tr>
 <tr><td>MASTER_TABLE.indexview</td><td>View of metainfo table data as table</td></tr>
 <tr><td>MASTER_TABLE.pos_big</td><td>Position only queries, &gt; 1 degree FOV</td></tr>
 <tr><td>MASTER_TABLE.pos_small</td><td>Position only queries, &lt;= 1 degree FOV</td></tr>
 <tr><td>MASTER_TABLE.pos_time_big</td><td>Position/time  queries, &gt; 1 degree FOV</td></tr>
 <tr><td>MASTER_TABLE.pos_time_small</td><td>Position/time queries, &lt;= 1 degree FOV</td></tr>
-<tr><td>MASTER_TABLE.time</td><td>Time only queries</td></tr>
 <tr><td>ivoa.obscore</td><td>Generic HEASARC data resources</td></tr>
 </table></div></div></div>
 </div>
@@ -804,37 +806,37 @@ word ‘NuSTAR’, produce a boolean array, and use it as a mask for the origina
   </thead>
   <tbody>
     <tr>
-      <th>608</th>
+      <th>612</th>
       <td>nuaftl</td>
       <td>NuSTAR As-Flown Timeline</td>
     </tr>
     <tr>
-      <th>609</th>
+      <th>613</th>
       <td>nucosmosfc</td>
       <td>NuSTAR COSMOS Field X-Ray Source Catalog</td>
     </tr>
     <tr>
-      <th>610</th>
+      <th>614</th>
       <td>nuecdfscat</td>
       <td>NuSTAR Survey of Extended Chandra Deep Field S...</td>
     </tr>
     <tr>
-      <th>611</th>
+      <th>615</th>
       <td>nugalcen</td>
       <td>NuSTAR Hard X-Ray Survey of the Galactic Center</td>
     </tr>
     <tr>
-      <th>612</th>
+      <th>616</th>
       <td>numaster</td>
       <td>NuSTAR Master Catalog</td>
     </tr>
     <tr>
-      <th>613</th>
+      <th>617</th>
       <td>nustarssc</td>
       <td>NuSTAR Serendipitous Survey 40-Month Primary S...</td>
     </tr>
     <tr>
-      <th>614</th>
+      <th>618</th>
       <td>nustarssc2</td>
       <td>NuSTAR Serendipitous Survey 40-Month Secondary...</td>
     </tr>
@@ -884,17 +886,17 @@ XMM and Chandra, but <strong>not</strong> ROSAT:</p>
   </thead>
   <tbody>
     <tr>
-      <th>313</th>
+      <th>318</th>
       <td>gmrt1hxcsf</td>
       <td>Giant Metrewave Radio Telescope 1h XMM/Chandra...</td>
     </tr>
     <tr>
-      <th>379</th>
+      <th>384</th>
       <td>ic10xmmcxo</td>
       <td>IC 10 XMM-Newton and Chandra X-Ray Point Sourc...</td>
     </tr>
     <tr>
-      <th>985</th>
+      <th>987</th>
       <td>xmmomcdfs</td>
       <td>XMM-Newton Optical Monitor Chandra Deep Field-...</td>
     </tr>
@@ -940,22 +942,22 @@ are selected.</p>
   </thead>
   <tbody>
     <tr>
-      <th>313</th>
+      <th>318</th>
       <td>gmrt1hxcsf</td>
       <td>Giant Metrewave Radio Telescope 1h XMM/Chandra...</td>
     </tr>
     <tr>
-      <th>379</th>
+      <th>384</th>
       <td>ic10xmmcxo</td>
       <td>IC 10 XMM-Newton and Chandra X-Ray Point Sourc...</td>
     </tr>
     <tr>
-      <th>724</th>
+      <th>728</th>
       <td>ros13hrcxo</td>
       <td>ROSAT/XMM-Newton 13-hour Field Chandra X-Ray S...</td>
     </tr>
     <tr>
-      <th>985</th>
+      <th>987</th>
       <td>xmmomcdfs</td>
       <td>XMM-Newton Optical Monitor Chandra Deep Field-...</td>
     </tr>
@@ -977,8 +979,8 @@ we thought we needed a catalog based on Chandra observations:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html"><div><i>Table length=188</i>
-<table id="table139973932242592" class="table-striped table-bordered table-condensed">
+<div class="output text_html"><div><i>Table length=192</i>
+<table id="table140644602781488" class="table-striped table-bordered table-condensed">
 <thead><tr><th>name</th><th>description</th></tr></thead>
 <thead><tr><th>str11</th><th>str64</th></tr></thead>
 <tr><td>acceptcat</td><td>Archive of Chandra Cluster Entropy Profile Tables (ACCEPT) Catal</td></tr>
@@ -1018,7 +1020,7 @@ words to the <code class="docutils literal notranslate"><span class="pre">keywor
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=10</i>
-<table id="table139973954427584" class="table-striped table-bordered table-condensed">
+<table id="table140644602783008" class="table-striped table-bordered table-condensed">
 <thead><tr><th>name</th><th>description</th></tr></thead>
 <thead><tr><th>str10</th><th>str64</th></tr></thead>
 <tr><td>acceptcat</td><td>Archive of Chandra Cluster Entropy Profile Tables (ACCEPT) Catal</td></tr>
@@ -1047,7 +1049,7 @@ cluster catalogs that we already know the names of:</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=6</i>
-<table id="table139974049744704" class="table-striped table-bordered table-condensed">
+<table id="table140644603676144" class="table-striped table-bordered table-condensed">
 <thead><tr><th>name</th><th>description</th></tr></thead>
 <thead><tr><th>str10</th><th>str64</th></tr></thead>
 <tr><td>acceptcat</td><td>Archive of Chandra Cluster Entropy Profile Tables (ACCEPT) Catal</td></tr>
@@ -1088,7 +1090,9 @@ names just by looking at the table or by retrieving the name column programmatic
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array(['gmrt1hxcsf', 'ic10xmmcxo', 'xmmomcdfs'], dtype=object)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;ArrowStringArray&gt;
+['gmrt1hxcsf', 'ic10xmmcxo', 'xmmomcdfs']
+Length: 3, dtype: str
 </pre></div>
 </div>
 </div>
@@ -1097,7 +1101,7 @@ names just by looking at the table or by retrieving the name column programmatic
 <section id="about-this-notebook">
 <h2>About this notebook<a class="headerlink" href="#about-this-notebook" title="Link to this heading">#</a></h2>
 <p>Author: David Turner, HEASARC Staff Scientist</p>
-<p>Updated On: 2026-02-04</p>
+<p>Updated On: 2026-12-07</p>
 <section id="additional-resources">
 <h3>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h3>
 <p>Support: <a class="reference external" href="https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback?selected=heasarc">HEASARC Helpdesk</a></p>
@@ -1107,9 +1111,9 @@ names just by looking at the table or by retrieving the name column programmatic
 </section>
 <section id="references">
 <h3>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h3>
-<p><a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2019AJ....157...98G/abstract">Ginsburg, Sipőcz, Brasseur et al. (2019)</a> - <em>astroquery: An Astronomical Web-querying Package in Python</em></p>
-<p><a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2009ApJS..182...12C/abstract">Cavagnolo K. W., Donahue M., Voit G. M., Sun M. (2009)</a> - <em>Intracluster Medium Entropy Profiles for a Chandra Archival Sample of Galaxy Clusters</em></p>
-<p><a class="reference external" href="https://ui.adsabs.harvard.edu/abs/2012MNRAS.423.1024M/abstract">Mehrtens N., Romer A. K., Hilton M. et al. (2012)</a> - <em>The XMM Cluster Survey: optical analysis methodology and the first data release</em></p>
+<p><a class="reference external" href="https://scixplorer.org/abs/2019AJ....157...98G/abstract">Ginsburg, Sipőcz, Brasseur et al. (2019)</a> - <em>astroquery: An Astronomical Web-querying Package in Python</em></p>
+<p><a class="reference external" href="https://scixplorer.org/abs/2009ApJS..182...12C/abstract">Cavagnolo K. W., Donahue M., Voit G. M., Sun M. (2009)</a> - <em>Intracluster Medium Entropy Profiles for a Chandra Archival Sample of Galaxy Clusters</em></p>
+<p><a class="reference external" href="https://scixplorer.org/abs/2012MNRAS.423.1024M/abstract">Mehrtens N., Romer A. K., Hilton M. et al. (2012)</a> - <em>The XMM Cluster Survey: optical analysis methodology and the first data release</em></p>
 </section>
 </section>
 </section>

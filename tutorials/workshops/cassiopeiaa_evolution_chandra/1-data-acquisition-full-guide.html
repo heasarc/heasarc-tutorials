@@ -718,7 +718,7 @@ from a <em>specific</em> high-energy mission observation table.</p>
 <p>Luckily, as we’ve already mentioned, Cas A is a very famous and recognizable object - that means it’s coordinates will be stored in one or more of the major astronomical object databases, and we can look up its position very easily. The most significant of those databases are:</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://ned.ipac.caltech.edu/">NASA/IPAC Extragalactic Database (NED)</a> - meant mostly, but not exclusively, for objects outside our galaxy (Cassiopeia A is within the Milky Way, but has an entry).</p></li>
-<li><p><a class="reference external" href="https://simbad.u-strasbg.fr/simbad/">SIMBAD Astronomical Database</a> - for objects outside of our solar system.</p></li>
+<li><p><a class="reference external" href="https://simbad.cfa.harvard.edu/simbad/">SIMBAD Astronomical Database</a> - for objects outside of our solar system.</p></li>
 <li><p><a class="reference external" href="https://vizier.unistra.fr/">VizieR Catalogue Service</a> - a database of <em>many</em> published catalogs.</p></li>
 </ul>
 <p>We can use a <strong>name resolver</strong> service (<a class="reference external" href="https://cds.unistra.fr/cgi-bin/Sesame">Sesame</a>, in this case) to take our target’s name and run queries through all of the above databases to retrieve its position. The <code class="docutils literal notranslate"><span class="pre">astropy</span></code> module (which is essentially the core astrophysics library for Python) provides a simple interface where we can just pass the <code class="docutils literal notranslate"><span class="pre">SRC_NAME</span></code> variable we defined earlier and get a coordinate back:</p>
@@ -835,7 +835,7 @@ exactly what coordinate has been returned.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=372</i>
-<table id="table123768259980912" class="table-striped table-bordered table-condensed">
+<table id="table136586890855920" class="table-striped table-bordered table-condensed">
 <thead><tr><th>__row</th><th>obsid</th><th>status</th><th>name</th><th>ra</th><th>dec</th><th>lii</th><th>bii</th><th>time</th><th>detector</th><th>grating</th><th>exposure</th><th>type</th><th>pi</th><th>cycle</th><th>proposal</th><th>public_date</th><th>sequence_number</th><th>data_mode</th><th>category</th><th>class</th><th>__x_ra_dec</th><th>__y_ra_dec</th><th>__z_ra_dec</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th>deg</th><th>deg</th><th>deg</th><th>deg</th><th>d</th><th></th><th></th><th>s</th><th></th><th></th><th></th><th></th><th>d</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead>
 <thead><tr><th>object</th><th>int32</th><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>object</th><th>object</th><th>float64</th><th>object</th><th>object</th><th>int16</th><th>object</th><th>int32</th><th>int32</th><th>object</th><th>object</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
@@ -1225,7 +1225,7 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(61381.036181021496)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(61381.96055376513)
 </pre></div>
 </div>
 </div>
@@ -1342,7 +1342,7 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table123768253778832" class="table-striped table-bordered table-condensed">
+<table id="table136586898926688" class="table-striped table-bordered table-condensed">
 <thead><tr><th>__row</th><th>obsid</th><th>status</th><th>name</th><th>ra</th><th>dec</th><th>lii</th><th>bii</th><th>time</th><th>detector</th><th>grating</th><th>exposure</th><th>type</th><th>pi</th><th>cycle</th><th>proposal</th><th>public_date</th><th>sequence_number</th><th>data_mode</th><th>category</th><th>class</th><th>__x_ra_dec</th><th>__y_ra_dec</th><th>__z_ra_dec</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th>deg</th><th>deg</th><th>deg</th><th>deg</th><th>d</th><th></th><th></th><th>s</th><th></th><th></th><th></th><th></th><th>d</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead>
 <thead><tr><th>object</th><th>str5</th><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>object</th><th>object</th><th>float64</th><th>object</th><th>object</th><th>int16</th><th>object</th><th>int32</th><th>int32</th><th>object</th><th>object</th><th>int16</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
@@ -1375,7 +1375,7 @@ scripts - there you would have to use the <code class="docutils literal notransl
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=5</i>
-<table id="table123768253715408" class="table-striped table-bordered table-condensed">
+<table id="table136586891269280" class="table-striped table-bordered table-condensed">
 <thead><tr><th>ID</th><th>access_url</th><th>sciserver</th><th>aws</th><th>content_length</th><th>error_message</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th>byte</th><th></th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>str34</th><th>str47</th><th>int64</th><th>object</th></tr></thead>
@@ -1629,15 +1629,15 @@ are all stored in a folder called <em>primary</em>, contained within a Chandra o
 </div>
 <div class="cell_output docutils container">
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['acisf12020N003_cntr_img2.fits.gz',
- 'acisf27100N002_cntr_img2.fits.gz',
- 'acisf14482N002_cntr_img2.fits.gz',
- 'acisf06690N003_cntr_img2.fits.gz',
- 'acisf13783N002_cntr_img2.fits.gz',
  'acisf01952N004_cntr_img2.fits.gz',
+ 'acisf06690N003_cntr_img2.fits.gz',
+ 'acisf14481N003_cntr_img2.fits.gz',
+ 'acisf13783N002_cntr_img2.fits.gz',
+ 'acisf14480N003_cntr_img2.fits.gz',
  'acisf05320N004_cntr_img2.fits.gz',
  'acisf19903N002_cntr_img2.fits.gz',
- 'acisf00114N006_cntr_img2.fits.gz',
- 'acisf14481N003_cntr_img2.fits.gz']
+ 'acisf14482N002_cntr_img2.fits.gz',
+ 'acisf27100N002_cntr_img2.fits.gz']
 </pre></div>
 </div>
 </div>
@@ -1665,7 +1665,6 @@ are all stored in a folder called <em>primary</em>, contained within a Chandra o
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">specific_img_file_names</span> <span class="o">=</span> <span class="p">[]</span>
 
 <span class="k">for</span> <span class="n">cur_obs</span> <span class="ow">in</span> <span class="n">selected_obs</span><span class="p">:</span>
-
     <span class="n">cur_obs_id</span> <span class="o">=</span> <span class="n">cur_obs</span><span class="p">[</span><span class="s2">"obsid"</span><span class="p">]</span>
 
     <span class="n">file_name_ind</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span>
@@ -1724,7 +1723,7 @@ are all stored in a folder called <em>primary</em>, contained within a Chandra o
 <p>Author: Antara Basu-Zych, HEASARC Archive Scientist.</p>
 <p>Author: Tess Jaffe, HEASARC Chief Archive Scientist.</p>
 <p>Author: Mike Corcoran, HEASARC Archive Scientist.</p>
-<p>Updated On: 2026-12-06</p>
+<p>Updated On: 2026-12-07</p>
 <section id="additional-resources">
 <h3>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h3>
 <p><strong>HEASARC Help Desk</strong>: <a class="reference external" href="https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback?selected=heasarc">https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback?selected=heasarc</a></p>
