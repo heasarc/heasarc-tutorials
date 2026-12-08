@@ -4,7 +4,7 @@ authors:
   affiliations: ['University of Maryland, College Park', 'HEASARC, NASA Goddard']
 - name: David Turner
   affiliations: ['University of Maryland, Baltimore County', 'HEASARC, NASA Goddard']
-date: '2026-02-03'
+date: '2026-12-06'
 file_format: mystnb
 jupytext:
   text_representation:
@@ -16,6 +16,11 @@ kernelspec:
   display_name: heasoft
   language: python
   name: heasoft
+execution:
+  cal-files:
+    xmm-ccf: False
+    chandra: False
+    xspec-models: False
 title: Analyzing a single NuSTAR observation
 ---
 
@@ -114,7 +119,7 @@ jupyter:
 ---
 # Defining some global input variables
 # The name of demonstration source
-SOURCE = "SWIFT J2127.4+5654"
+SRC_NAME = "SWIFT J2127.4+5654"
 
 # The ObsID of the observation we wish to use
 OBS_ID = "60001110002"
@@ -214,8 +219,8 @@ to look up the information:
 
 ```{code-cell} python
 # Find the coordinates of the source
-position = SkyCoord.from_name(SOURCE)
-position
+src_coord = SkyCoord.from_name(SRC_NAME)
+src_coord
 ```
 
 Now we perform our query using the default search radius assigned to the NuSTAR
@@ -223,7 +228,7 @@ observation summary table:
 
 ```{code-cell} python
 # Query the archive for a list of observations
-observations = Heasarc.query_region(position, catalog=catalog_name)
+observations = Heasarc.query_region(src_coord, catalog=catalog_name)
 observations
 ```
 
@@ -253,7 +258,7 @@ selected_obs
 To actually retrieve the data, we can use the `locate_data()` method of Astroquery's `Heasarc` to fetch download links:
 
 ```{code-cell} python
-# Find where the data are stored
+# Find where the NuSTAR data are stored
 links = Heasarc.locate_data(selected_obs)
 links
 ```
@@ -335,12 +340,14 @@ outer radii of $180^{\prime\prime}$ and $300^{\prime\prime}$ respectively.
 
 ```{code-cell} python
 # Write region files
-src_pos = position.to_string("hmsdms", sep=":").replace(" ", ", ")
+src_pos = src_coord.to_string("hmsdms", sep=":").replace(" ", ", ")
 src_region = f'circle({src_pos}, 150")'
 
+# The source region - where the object's spectrum is extracted from
 with open("src.reg", "w") as fp:
     fp.write(src_region)
 
+# Background region
 bgd_region = f'annulus({src_pos}, 180", 300")'
 with open("bgd.reg", "w") as fp:
     fp.write(bgd_region)
@@ -550,7 +557,7 @@ with contextlib.chdir(os.path.join(OUT_PATH, f"{OBS_ID}", "spectra")):
 
 ### Fitting a spectral model
 
-To demonstrate how to fit a spectral model, we perform an extremely simple fit to a powerlaw.
+To demonstrate how to fit a spectral model, we perform a simple fit to a powerlaw.
 
 In many situations you may want to set start values for the parameters of the
 model, and you should visit the [PyXspec documentation](https://heasarc.gsfc.nasa.gov/docs/software/xspec/python/html/index.html)
@@ -620,7 +627,7 @@ Author: Abdu Zoghbi, HEASARC Staff Scientist
 
 Author: David J Turner, HEASARC Staff Scientist
 
-Updated On: 2026-02-03
+Updated On: 2026-12-06
 
 +++
 
