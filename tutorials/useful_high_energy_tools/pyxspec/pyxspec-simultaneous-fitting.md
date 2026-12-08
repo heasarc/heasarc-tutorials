@@ -9,7 +9,7 @@ authors:
   email: djturner@umbc.edu
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
-date: '2026-11-19'
+date: '2026-12-08'
 execution:
   cal-files:
     xmm-ccf: false
@@ -46,27 +46,27 @@ This PyXspec tutorial follows on from the previous '{doc}`PyXspec basics <pyxspe
 demonstration (which we strongly encourage you to go through first), and focuses on how you
 can analyze multiple spectra at once.
 
-XSPEC has the very useful facility of allowing models to be fitted simultaneously to
-more than one data file. It is even possible to group files together and to fit
+XSPEC has the very useful facility of allowing models to be simultaneously fit to
+**more than one data file**. It is even possible to group files together and to fit
 different models simultaneously. Reasons for fitting in this manner include:
 
-- The same target has been observed at several epochs, but, although the source stays constant, the response matrix has changed. When this happens, the data files cannot be added together; they have to be fitted separately. Fitting the data files simultaneously yields tighter constraints.
-- The same target is observed with different instruments. All the instruments on Suzaku, for example, observe in the same direction simultaneously. As far as XSPEC is concerned, this is just like the previous case: two data files with two responses fitted simultaneously with the same model.
-- Different targets are observed, but the user wants to fit the same model to each data file with some parameters shared and some allowed to vary separately. For example, if we have a series of spectra from a variable AGN, we might want to fit them simultaneously with a model that has the same, common photon index but separately vary the normalization and absorption.
+- The same target has been observed at several epochs, but, although the source stays constant, the instrument's calibration and response matrix has changed. When this happens, the data files cannot be added together; they have to be fitted separately. Fitting the data files simultaneously yields tighter constraints.
+- The same target is observed with different instruments. All the instruments on Suzaku, for example, observed in the same direction simultaneously. As far as XSPEC is concerned, this is just like the previous case; two data files with two responses fitted simultaneously with the same model.
+- Different targets are observed, but the user wants to fit the same model to each data file with some parameters shared and some allowed to vary separately. For example, if we have a series of spectra from a variable AGN, we might want to fit them simultaneously with a model that has the same, common photon index but separately vary the normalization and absorption (**the scenario in this demonstration**).
 
 Other scenarios are possible – the important thing is to recognize the flexibility of XSPEC in this regard.
 
 As an example, we will look at a case of fitting the same model to two different data
-files but where not all the parameters are identical. Just as in the {doc}`first PyXspec tutorial <pyxspec-basics>`
+files but where not all the parameters are identical. Just as in the {doc}`first PyXspec tutorial <pyxspec-basics>`,
 we will make use of an old dataset, as it provides a simpler illustration than more modern data.
 
 In particular, we will use two observations of Centaurus X-3 (alternatively known as Cen X-3), a very
-well-studied high-mass X-ray binary (HMXRB), and which was the first X-ray pulsar ever discovered.
+well-studied high-mass X-ray binary (HMXRB); incidentally, Cen X-3 was the first X-ray pulsar ever discovered.
 
-The observations in question were taken by Ginga (originally known as ASTRO-C), a Japanese Space Agency (JAXA) X-ray
-telescope that was launched in 1987, using the 'Large Area Proportional Counter' (LAC) instrument. Ginga's
-observations of Cen X-3 were taken in 1989 and cover pre- and post-eclipse emission (note that there are more
-Ginga observations than we use in this tutorial, and they cover other phases).
+The observations in question were taken by Ginga (originally known as ASTRO-C), using its 'Large Area Proportional
+Counter' (LAC) instrument. Ginga was a Japanese Space Agency (JAXA) X-ray telescope that launched in 1987 and re-entered
+the atmosphere in late 1991. Ginga's observations of Cen X-3 were taken in 1989 and cover pre- and post-eclipse
+emission (note that there are more Ginga observations of Cen X-3 than we use in this tutorial, and they cover other phases).
 
 Cen X-3's flux level before eclipse was much lower than the level after eclipse. We're
 going to use PyXspec to explore how we can jointly fit these two spectra by linking some
@@ -88,7 +88,8 @@ The spectra and corresponding response matrix were obtained from the HEASARC and
 
 ### Runtime
 
-As of 17th November 2026, this notebook takes ~30-seconds to run to completion on Fornax using the 'small' server with 8GB RAM/2 cores.
+As of 17th November 2026, this notebook takes ~30-seconds to run to completion on Fornax using the 'small' server
+with 8GB RAM/2 cores.
 
 ## Imports
 
@@ -470,9 +471,9 @@ for req_file in REQUIRED_FILES:
     )
 # --------------------------------------------------------------
 
-# We set XSPEC's plot device to "/null", which means that it won't output figures at
-#  all - instead we'll construct our own figures with matplotlib, extracting data from
-#  PyXspec.
+# We set XSPEC's plot device to "/null", which means that it won't try to output
+#  figures at all - instead we'll construct our own figures with matplotlib, extracting
+#  data from PyXspec.
 xs.Plot.device = "/null"
 ```
 
@@ -553,8 +554,8 @@ xs.Plot.xAxis = "keV"
 
 ```{note}
 We set XSPEC's plot device to "/null" in the [Global Setup: Configuration](#configuration) section, which
-means that it won't output figures - instead we construct our own figures with matplotlib, extracting data
-from PyXspec.
+means that it won't try to output figures - instead we construct our own figures with matplotlib, extracting
+data from PyXspec.
 ```
 
 ### Examining the spectra
@@ -571,7 +572,7 @@ where we also talked more about the types of plotting data you can extract from 
 In _this_ tutorial, we have two spectra in two different data groups – that changes how we retrieve the
 plotting information slightly. You can see below that when we call PyXspec functions (such as `xs.Plot.x(...)`), we
 are passing a `plotGroup=` argument - the value passed is the index number (remembering XSPEC indexing starts
-at **one not zero**) of the data group who's plotting information we wish to retrieve (**1** for the
+at **one, not zero**) of the data group who's plotting information we wish to retrieve (**1** for the
 pre-eclipse spectrum and **2** for the post-eclipse).
 
 You'll note that we also pass `plotWindow=1` to every `xs.Plot.<>` call - this is because we are only
@@ -648,7 +649,7 @@ Looking at the spectra above, there are a few features we notice immediately:
 1. Cen X-3 in its _pre-eclipse_ phase had much lower overall flux than in its _post-eclipse_ phase.
 2. There is a prominent emission line evident in the _pre-eclipse_ spectrum, right around the energy we would expect for the iron complex. It seems very wide, which is easily explained by the poor (relative to modern missions) spectral/energy resolution of Ginga-LAC.
 3. Otherwise, the spectra are quite smooth, with little first-pass visual evidence of other emission lines, absorption edges, or absorption lines.
-4. The observed flux drops markedly below ${\sim}1.5-2.0$ keV, which is likely because Ginga-LACs recommended lower bound energy for analysis is 1.5 keV ([HEASARC 2026](https://heasarc.gsfc.nasa.gov/docs/heasarc/missions/ginga.html)).
+4. The observed flux drops markedly below ${\sim}1.5-2.0$ keV, which is likely because Ginga-LACs recommended lower bound energy for analysis is $1.5$ keV ([HEASARC 2026](https://heasarc.gsfc.nasa.gov/docs/heasarc/missions/ginga.html)).
 5. Somewhat relatedly, the signal-to-noise above ${\sim} 20$ keV is very low, and those portions of the spectra may hamper our fit.
 
 ### Excluding parts of the spectra from our fit
@@ -656,10 +657,10 @@ Looking at the spectra above, there are a few features we notice immediately:
 As we alluded to above, the whole energy range covered by our Ginga-LAC spectral files
 is not necessarily the energy range we wish to perform our analysis in. The lowest
 energy that can be analyzed in reality is ${\sim}1.5$ keV; this corresponds roughly to
-**channel 3** (1.16–1.74 keV).
+**channel 3** ($1.16–1.74$ keV).
 
 The low-signal-to-noise upper energies of our spectra don't seem like they will contribute
-much to our fits, so we will drop everything above and including **channel 37** (23.26–24.43 keV).
+much to our fits, so we will drop everything above and including **channel 37** ($23.26–24.43$ keV).
 
 We covered the ignore command in the '{doc}`PyXspec basics <pyxspec-basics>`' tutorial, and
 won't repeat that discussion of the whys and wherefores of ignoring channels. There is one
@@ -764,8 +765,8 @@ XSPEC use multiple cores for the model fit would actually _make the fit take lon
 <a id="fit-all-tied"></a>
 ### Performing the fit
 
-Our first demonstration is to fit the model exactly as we defined it, meaning that we've
-left the model configuration just as it was when it was declared. This means:
+Our first demonstration is to do the fit while leaving the model configuration just as
+it was when it was declared. This means:
 - We're using default starting values for fit parameters.
 - Every parameter in the second (post-eclipse) spectrum's model is tied to its counterpart in the first spectrum's model.
 
@@ -1308,7 +1309,7 @@ Author: Keith Arnaud, XSPEC Lead, Associate Research Scientist
 
 Author: David Turner, HEASARC Staff Scientist
 
-Updated On: 2026-11-19
+Updated On: 2026-12-08
 
 +++
 
