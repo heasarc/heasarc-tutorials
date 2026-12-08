@@ -575,7 +575,7 @@ are passing a `plotGroup=` argument - the value passed is the index number (reme
 at **one, not zero**) of the data group who's plotting information we wish to retrieve (**1** for the
 pre-eclipse spectrum and **2** for the post-eclipse).
 
-You'll note that we also pass `plotWindow=1` to every `xs.Plot.<>` call - this is because we are only
+You'll note that we also pass `plotWindow=1` to every `xs.Plot.<...>` call - this is because we are only
 asking PyXspec to generate plotting data for one 'window', the _data_ (`xs.Plot("data")`). In
 <a href="#vis-all-tied">the next section</a>, where we have fitted a model and want to plot
 the residuals as well, we will have a second plot window to retrieve data from:
@@ -660,7 +660,7 @@ energy that can be analyzed in reality is ${\sim}1.5$ keV; this corresponds roug
 **channel 3** ($1.16–1.74$ keV).
 
 The low-signal-to-noise upper energies of our spectra don't seem like they will contribute
-much to our fits, so we will drop everything above and including **channel 37** ($23.26–24.43$ keV).
+much to our model fits, so we'll drop everything above and including **channel 37** ($23.26–24.43$ keV).
 
 We covered the ignore command in the '{doc}`PyXspec basics <pyxspec-basics>`' tutorial, and
 won't repeat that discussion of the whys and wherefores of ignoring channels. There is one
@@ -876,8 +876,8 @@ What we want to do now is to **remove the link between the nH parameters of the 
 second data groups**; looking at the model summary above, you should be able to see that
 the parameter IDs for those nH variables are **1** and **6**.
 
-In PyXspec, there are several ways to break a parameter link, or 'untie', in XSPEC terminology:
-1. Call the `<model variable>.<component model>.<parameter name>.untie()` method (e.g. `spec_two_mod.TBabs.nH.untie()`) to unlink a specific parameter. It is important to note that XSPEC 'ties' are **directional**; for instance, in the model summary above, the second model's parameters are tied to the first models. If you called `untie()` on any of the first model's parameters, nothing would change.
+There are several ways to break a parameter link, or 'untie', in XSPEC terminology:
+1. Call the `<model variable>.<component model>.<parameter name>.untie()` method (e.g. `spec_two_mod.TBabs.nH.untie()`) to unlink a specific parameter. It is important to realize that XSPEC 'ties' are **directional**; for instance, in the model summary above, the second model's parameters are tied to the first models. If you called `untie()` on any of the first model's parameters, nothing would change.
 2. Be less targeted and call the `<model variable>.untie()` (e.g. `spec_two_mod.untie()`); this will untie _every parameter of that model_.
 3. Assign a value to a parameter that is currently tied to another parameter (e.g. `spec_two_mod.TBabs.nH = 1.0`); as a linked parameter does not have a value of its own (instead it mirrors the value of the parameter it is linked to), this implicitly breaks the link.
 
@@ -969,12 +969,12 @@ for grp_id in range(1, xs.AllData.nGroups + 1):
     untied_nh_plot_data.append(grp_data)
 ```
 
-Now that we've allowed the absorption applied to each data group's model to vary
+Now that we've allowed the absorption applied to each data group's emission model to vary
 separately, we can at least see that there are two distinct model lines, each _attempting_
 to describe the spectrum they are associated with.
 
 We have changed the y-axis scaling to `log`, which makes it easier to visually assess
-the model fit of the low-flux spectrum, but you could easily swap out `y_scale="log"` in the
+the model fit of the low-flux spectrum. However, you could easily swap out `y_scale="log"` in the
 function call below for `y_scale="linear"` if you wished to see this plot with the same scaling
 as the <a href="#fig-all-tied">first model figure</a>:
 <a id="fig-untied-nh"></a>
@@ -993,8 +993,8 @@ plot_fit_residual_spec(
 Takeaways from the visualization of the freed-nH model fit:
 1. Two separate model lines are now visible because the model parameters are not all identical across data groups.
 2. The model lines are not completely divorced from the shape of the spectra, but they are still a poor fit.
-3. The post-eclipse spectrum is well described by its model at lower energies (<4 keV), but over, and then under, predicts the flux of the data when we move up the energy scale.
-4. We severely underpredict the flux of the pre-eclipse spectrum at low energies – this is likely a consequence of the very large nH value arrived at <a href="#res-untied-nh">by our model fit</a>, which will preferentially supress low energies over high energies.
+3. The post-eclipse spectrum is well described by its model at lower energies (<4 keV), but over, and then under, predicts the flux of the data as we move up the energy scale.
+4. We severely underpredict the flux of the pre-eclipse spectrum at low energies – this is likely a consequence of the very large nH value arrived at <a href="#res-untied-nh">by our model fit</a>, which will preferentially suppress low energies over high energies.
 
 The models as they stand are a poor representation of the observed spectra, implying
 that our current hypothesis is incorrect, and the current model parameter values are
@@ -1015,7 +1015,7 @@ It is possible that, pre-eclipse, the normalization and shape of Cen X-3's spect
 being affected by something in the vicinity of the system (accreting material, for
 instance) scattering Cen X-3's emission out of our field of view.
 
-This could be modeled (simply at first) by allowing the normalization of the power law
+This could be modeled (approximately) by allowing the normalization of the power law
 to be smaller before eclipse than after eclipse.
 <a id="setup-untied-nh-norm"></a>
 ### Setting up
@@ -1063,7 +1063,7 @@ xs.Fit.perform()
 <a id="res-untied-nh-norm"></a>
 
 This decoupling improves things somewhat, taking us from the <a href="#fit-untied-nh">last model fit's</a> $\gt 1300$
-reduced-$\chi^{2}$ of, to a reduced-$\chi^{2}$ of $\gt 250$; however, we still clearly see that it **isn't a good fit**.
+reduced-$\chi^{2}$, to a reduced-$\chi^{2}$ of $\gt 250$; however, we still clearly see that it **isn't a good fit**.
 
 Takeaways from this fit:
 1. Comparing both group's nH values to those measured by <a href="#res-untied-nh">the previous fit</a>, we can see that the gulf between pre-eclipse (**group one**) and post-eclipse (**group two**) nH values has narrowed somewhat.
@@ -1113,7 +1113,7 @@ plot_fit_residual_spec(
 Comparing the visualization above to <a href="#fig-untied-nh">our last attempt</a>:
 1. There is an obvious, but not massive, improvement in the residuals of the pre-eclipse fit. Our model still does a very bad job of representing the spectrum at energies $\lesssim 4.0$ keV - it seems likely that we're still modeling too much absorption for the pre-eclipse spectrum (latest nH ${\sim}20\times10^{22}$ cm$^{-2}$).
 2. The post-eclipse spectrum's residuals have a markedly different shape, but seem improved over most of the energy range. The higher energy ($\gtrsim 10$ keV) parts of the spectrum in particular are much better represented by our current model than they were by our last.
-3. A very distinct, and very broad, Lorentzian-like shape has emerged in the post-eclipse residuals. It is centered approximately where we would expect an iron line to be (recall that we previously noticed a <a href="#fig-raw-spectra">visually obvious emission line in the _pre-eclipse_ spectrum</a>). Ginga-LAC had an energy resolution of 18% at ${\sim}$6 keV ([HEASARC 2026](https://heasarc.gsfc.nasa.gov/W3Browse/ginga/gingalac.html)), which equates to ${\sim}1.20$ keV at 6.5 keV; this seems like it would account for the very broad line shape we're seeing in the residuals.
+3. A very distinct, and very broad, Lorentzian-like shape has emerged in the post-eclipse residuals. It is centered approximately where we would expect an iron line to be (recall that we previously noticed a <a href="#fig-raw-spectra">visually obvious emission line in the _pre-eclipse_ spectrum</a>). Ginga-LAC had an energy resolution of 18% at ${\sim}$6 keV ([HEASARC 2026](https://heasarc.gsfc.nasa.gov/W3Browse/ginga/gingalac.html)), which equates to ${\sim}1.20$ keV at 6.5 keV; this seems like it could account for the very broad line shape we're seeing in the residuals.
 
 Our simple attempt to account for the spectral variability in terms of "blanket" cold
 absorption and scattering has not worked well. Clearly more sophisticated, physics-driven,
@@ -1133,7 +1133,7 @@ That we are missing a low-temperature thermal emission component, and that there
 <a id="setup-add-comps"></a>
 ### Setting up
 
-At this point, we should come to the conclusion that the model we decided on [near the
+At this point we should come to the conclusion that the model we decided on [near the
 beginning of the demonstration](#choosing-and-setting-up-a-model) cannot be used to accurately represent our spectra.
 
 In a final attempt to improve it, we will add two new additive emission components, though
@@ -1160,7 +1160,9 @@ The key points of the new model configuration are:
 - The blackbody temperature and normalization are free to vary, but tied across the two data groups.
 
 ```{code-cell} python
+# Keeping a record of the current PyXspec chatter setting
 ORIGINAL_XS_CHATTER = xs.Xset.chatter
+# Setting chatter to zero to avoid repeated outputs while altering model parameters
 xs.Xset.chatter = 0
 
 # --- Identical to the last model ---
@@ -1180,6 +1182,7 @@ spec_two_mod.lorentz.Width.untie()
 spec_two_mod.lorentz.norm.untie()
 
 # -------- Showing the model --------
+# Restoring the chatter to its prior value
 xs.Xset.chatter = ORIGINAL_XS_CHATTER
 xs.AllModels.show()
 ```
@@ -1256,7 +1259,7 @@ plot_fit_residual_spec(
 In the previous, '{doc}`PyXspec basics <pyxspec-basics>`', demonstration, we talked about
 how you make PyXspec calculate reliable uncertainties on your fitted model parameters.
 While we won't repeat that discussion, we will use our current bad fit as an excuse to
-explain how you can force PyXspec to run the error calculation even if your overall
+explain how you can force PyXspec to run an error calculation even if your overall
 reduced-$\chi^{2}$ is very poor.
 
 First, we'll tell PyXspec how many cores it is allowed to use for the error calculation
