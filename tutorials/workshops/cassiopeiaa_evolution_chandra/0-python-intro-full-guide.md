@@ -14,10 +14,10 @@ authors:
   orcid: 0000-0001-8525-4920
   website: https://science.gsfc.nasa.gov/sci/bio/antara.r.basu-zych/
 - name: Mike Corcoran
-  affiliations: [The Catholic University of America, 'HEASARC, NASA Goddard']
+  affiliations: ['The Catholic University of America', 'HEASARC, NASA Goddard']
   orcid: 0000-0002-7762-3172
   website: https://science.gsfc.nasa.gov/sci/bio/michael.f.corcoran
-date: '2026-10-15'
+date: '2026-12-06'
 execution:
   cal-files:
     xmm-ccf: false
@@ -1223,11 +1223,11 @@ Author: David J Turner, HEASARC Staff Scientist.
 
 Author: Antara Basu-Zych, HEASARC Archive Scientist.
 
-Author: Mike Corcoran, Associate Research Professor.
+Author: Mike Corcoran, HEASARC Archive Scientist.
 
 _This notebook was created with assistance from generative AI tools._
 
-Updated On: 2026-10-15
+Updated On: 2026-12-06
 
 +++
 

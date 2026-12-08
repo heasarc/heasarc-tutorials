@@ -58,6 +58,11 @@ def main():
     parser.add_argument("--commit", required=True)
     parser.add_argument("--repo", required=True)
     parser.add_argument("--files", required=True)
+    parser.add_argument(
+        "--allow-missing",
+        action="store_true",
+        help="Warn on missing CircleCI artifacts instead of exiting with code 1.",
+    )
     args = parser.parse_args()
 
     token = os.getenv("CIRCLE_TOKEN")
@@ -71,7 +76,8 @@ def main():
 
     # This keeps track of whether we've found an executed artifact for every
     #  altered markdown notebook. If any artifacts are missing, then this will
-    #  get flipped to False, and we'll exit with an error at the end.
+    #  get flipped to False, and we'll exit with an error at the end (unless
+    #  --allow-missing was passed).
     all_nb_art_match = True
     for md_path in args.files.split(','):
         if not md_path.startswith("tutorials/"):
@@ -96,7 +102,7 @@ def main():
             all_nb_art_match = False
             warn(f"No artifact found for {md_path}", stacklevel=2)
 
-    if not all_nb_art_match:
+    if not all_nb_art_match and not args.allow_missing:
         exit(1)
 
 if __name__ == "__main__":

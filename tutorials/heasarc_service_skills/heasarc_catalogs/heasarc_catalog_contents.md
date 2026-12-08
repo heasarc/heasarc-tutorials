@@ -5,7 +5,7 @@ authors:
   email: djturner@umbc.edu
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
-date: '2026-07-17'
+date: '2026-12-07'
 file_format: mystnb
 jupytext:
   text_representation:
@@ -46,20 +46,8 @@ As of 16th March 2026, this notebook takes ~30 s to run to completion on Fornax 
 
 ## Imports
 
-This notebook uses features from an Astroquery pre-release. You will need to install
-the latest version using the command below. We will remove this once Astroquery
-v0.4.12 is officially released.
-
 ```{code-cell} python
----
-tags: [hide-output]
-jupyter:
-  output_hidden: true
----
-%pip install --pre astroquery --upgrade
-```
-
-```{code-cell} python
+# Loading astroquery's HEASARC submodule
 from astroquery.heasarc import Heasarc
 ```
 
@@ -73,7 +61,7 @@ in mind; if not, you might find the
 tutorial useful.
 
 We will use the Archive of Chandra Cluster Entropy Profile Tables (ACCEPT) catalog
-([Cavagnolo K. W. et al. 2009](https://ui.adsabs.harvard.edu/abs/2009ApJS..182...12C/abstract))
+([Cavagnolo K. W. et al. 2009](https://scixplorer.org/abs/2009ApJS..182...12C/abstract))
 as an example.
 
 The best way to get an idea of a catalog's contents is to list the column
@@ -141,7 +129,7 @@ As the ACCEPT catalog is quite small (relatively speaking), we can retrieve the 
 about download time or memory issues.
 
 On the other hand, HEASARC hosts much larger catalogs than ACCEPT. The Chandra Source
-Catalog 2 (CSC 2; [Evans I. N. et al. 2024](https://ui.adsabs.harvard.edu/abs/2024ApJS..274...22E/abstract)),
+Catalog 2 (CSC 2; [Evans I. N. et al. 2024](https://scixplorer.org/abs/2024ApJS..274...22E/abstract)),
 for instance:
 
 ```{code-cell} python
@@ -237,7 +225,7 @@ accept_cat_higherz_lowk_pd
 
 Author: David Turner, HEASARC Staff Scientist
 
-Updated On: 2026-07-17
+Updated On: 2026-12-07
 
 +++
 
@@ -257,11 +245,11 @@ Support: [HEASARC Helpdesk](https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback?selec
 
 ### References
 
-[Ginsburg, Sipőcz, Brasseur et al. (2019)](https://ui.adsabs.harvard.edu/abs/2019AJ....157...98G/abstract) - _astroquery: An Astronomical Web-querying Package in Python_
+[Ginsburg, Sipőcz, Brasseur et al. (2019)](https://scixplorer.org/abs/2019AJ....157...98G/abstract) - _astroquery: An Astronomical Web-querying Package in Python_
 
-[Cavagnolo K. W., Donahue M., Voit G. M., Sun M. (2009)](https://ui.adsabs.harvard.edu/abs/2009ApJS..182...12C/abstract) - _Intracluster Medium Entropy Profiles for a Chandra Archival Sample of Galaxy Clusters_
+[Cavagnolo K. W., Donahue M., Voit G. M., Sun M. (2009)](https://scixplorer.org/abs/2009ApJS..182...12C/abstract) - _Intracluster Medium Entropy Profiles for a Chandra Archival Sample of Galaxy Clusters_
 
-[Evans I. N., Evans J. D., Martínez-Galarza J. R., Miller J. B. et al. (2024)](https://ui.adsabs.harvard.edu/abs/2024ApJS..274...22E/abstract) - _The Chandra Source Catalog Release 2 Series_
+[Evans I. N., Evans J. D., Martínez-Galarza J. R., Miller J. B. et al. (2024)](https://scixplorer.org/abs/2024ApJS..274...22E/abstract) - _The Chandra Source Catalog Release 2 Series_
 
 [Chandra Source Catalog 2 DOI - doi:10.25574/csc2](https://doi.org/10.25574/csc2)
 

@@ -6,10 +6,15 @@ authors:
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
 - name: Peter Craig
-  affiliations: ["Michigan State University"]
+  affiliations: [Michigan State University]
   orcid: 0000-0002-3673-0668
   website: https://adkpete.github.io/
-date: '2026-07-30'
+date: '2026-12-06'
+execution:
+  cal-files:
+    xmm-ccf: false
+    chandra: false
+    xspec-models: false
 file_format: mystnb
 jupytext:
   text_representation:
@@ -21,11 +26,6 @@ kernelspec:
   display_name: heasoft
   language: python
   name: heasoft
-execution:
-  cal-files:
-    xmm-ccf: False
-    chandra: False
-    xspec-models: False
 title: Getting started with Swift-XRT
 ---
 
@@ -69,7 +69,7 @@ under 0.01 ct s$^{-1}$ to ~300 ct s$^{-1}$.
 
 Using a recurrent nova as an example, we will take you, from first principles, through the process of identifying
 Swift-XRT observations of an object of interest, downloading and processing the data, generating common X-ray data
-products, and performing a simple spectral analysis. Work undertaken by [Chomiuk et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract) inspired many
+products, and performing a simple spectral analysis. Work undertaken by [Chomiuk et al. (2014)](https://scixplorer.org/abs/2014ApJ...788..130C/abstract) inspired many
 of the demonstrations in this notebook.
 
 We will use the Python interface to HEASoft (HEASoftPy) throughout this notebook.
@@ -126,7 +126,6 @@ tags: [hide-input]
 jupyter:
   source_hidden: true
 ---
-
 def process_swift_xrt(
     cur_obs_id: str, out_dir: str, rel_coord: SkyCoord
 ) -> Tuple[str, Union[str, hsp.core.HSPResult], bool]:
@@ -293,7 +292,6 @@ tags: [hide-input]
 jupyter:
   source_hidden: true
 ---
-
 # The name of the recurrent nova we will analyze in this tutorial
 SRC_NAME = "T Pyx"
 # The MJD discovery time of the 6th historical outburst of the nova
@@ -314,7 +312,6 @@ tags: [hide-input]
 jupyter:
   source_hidden: true
 ---
-
 # ------------- Configure global package settings --------------
 # Raise Python exceptions if a heasoftpy task fails
 # TODO Remove once this becomes a default in heasoftpy
@@ -498,7 +495,6 @@ tags: [hide-input]
 jupyter:
   source_hidden: true
 ---
-
 plt.figure(figsize=(9, 3.5))
 
 plt.minorticks_on()
@@ -928,7 +924,6 @@ tags: [hide-input]
 jupyter:
   source_hidden: true
 ---
-
 num_ims = len(ims)
 num_cols = 3
 num_rows = int(np.ceil(num_ims / num_cols))
@@ -1107,15 +1102,15 @@ xs.AllData.ignore("bad")
 
 ### Fitting a model to all spectra individually
 
-Somewhat following the example of [Chomiuk et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract), we will fit
+Somewhat following the example of [Chomiuk et al. (2014)](https://scixplorer.org/abs/2014ApJ...788..130C/abstract), we will fit
 a model with two additive components, a blackbody and a bremsstrahlung continuum, and
-an absorption component. Unlike [Chomiuk et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract), we do
+an absorption component. Unlike [Chomiuk et al. (2014)](https://scixplorer.org/abs/2014ApJ...788..130C/abstract), we do
 not include a Gaussian component to model the O VIII emission line.
 
 Another model difference is that they used the `tbnew` plasma absorption model, whereas
 we use `tbabs`.
 
-Our approach is not entirely comparable to that of [Chomiuk et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract), as they
+Our approach is not entirely comparable to that of [Chomiuk et al. (2014)](https://scixplorer.org/abs/2014ApJ...788..130C/abstract), as they
 generated week-averaged Swift-XRT spectra, not spectra from individual
 observations; creating combined Swift-XRT spectra is outside the scope of this demonstration,
 however.
@@ -1134,11 +1129,11 @@ observations (around a week). As such, we 'untie' all the model parameters, maki
 them completely independent:
 
 ```{code-cell} python
-# Set up the pyXspec model
+# Set up the PyXspec model
 xs.Model("tbabs*(bb+brems)")
 
 # Setting start values for model parameters
-xs.AllModels(1).setPars({1: 1, 2: 0.1, 4: 1.0, 3: 1, 5: 1})
+xs.AllModels(1).setPars({1: 1.0, 2: 0.1, 4: 1.0, 3: 1, 5: 1})
 
 for mod_id in range(2, len(rel_obsids) + 1):
     xs.AllModels(mod_id).untie()
@@ -1200,7 +1195,6 @@ tags: [hide-input]
 jupyter:
   source_hidden: true
 ---
-
 num_sps = len(rel_obsids)
 num_cols = 2
 num_rows = int(np.ceil(num_sps / num_cols))
@@ -1276,13 +1270,13 @@ Of course, being scientists, we care very much about the uncertainties of our
 fitted parameter values - to get a better idea of their confidence ranges, we
 can use the `Fit.error()` pyXspec function (which runs the XSPEC `error` command).
 
-For the sake of brevity, we will focus on the errors for the column density (nH), the
-black body temperature, and the bremsstrahlung temperature; these are the
-first, second, and fourth parameters of the combined model, respectively.
+For the sake of brevity, we will focus on the errors for the black body temperature,
+and the bremsstrahlung temperature; these are the second and fourth parameters of the
+combined model, respectively.
 
 When dealing with multiple data groups however, we must pass the 'global' parameter
 index to the error function. Extracting the number of parameters in a single model
-instance from pyXspec is simple (and of course, you could just count them), and we
+instance from PyXspec is simple (and of course, you could just count them), and we
 can use that to set up the global parameter index for every column density and
 temperature we constrained.
 
@@ -1309,7 +1303,12 @@ err_par_ids = [
 ]
 
 # Run the error calculation!
-xs.Fit.error("2.706 " + " ".join(err_par_ids))
+with tqdm(
+    desc="Calculating parameter uncertainties", total=len(err_par_ids)
+) as onwards:
+    for cur_par_id in err_par_ids:
+        xs.Fit.error(f"2.706 {cur_par_id}")
+        onwards.update(1)
 
 # Retrieve the parameter values and uncertainties for plotting later
 indiv_pars = {n: [] for n in local_pars.values()}
@@ -1367,7 +1366,6 @@ tags: [hide-input]
 jupyter:
   source_hidden: true
 ---
-
 panel_y_size = 3
 
 fig, ax_arr = plt.subplots(
@@ -1438,7 +1436,7 @@ Though we found some success in the previous approach of fitting all spectra
 individually, it is clear that the individual observations may not have the
 constraining power necessary to fit our chosen model.
 
-[Chomiuk et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract) also came to the conclusion
+[Chomiuk et al. (2014)](https://scixplorer.org/abs/2014ApJ...788..130C/abstract) also came to the conclusion
 that individual observations were insufficient, and decided to combine Swift-XRT observations
 within week-long bins. The generation of combined Swift products is beyond the scope of
 this demonstration, so we will attempt something similar by fitting a single model to
@@ -1516,7 +1514,7 @@ for par_id, par_name in local_pars.items():
 From this we can see that the temperature of the black body component is significantly
 lower than the bremsstrahlung temperature. This finding, and the values of the
 temperatures that we measure, are broadly consistent with the results for the
-day 142-149 period results presented by [Chomiuk et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract).
+day 142-149 period results presented by [Chomiuk et al. (2014)](https://scixplorer.org/abs/2014ApJ...788..130C/abstract).
 
 ## About this notebook
 
@@ -1524,7 +1522,7 @@ Author: David Turner, HEASARC Staff Scientist
 
 Author: Peter Craig, Michigan State University Research Associate
 
-Updated On: 2026-07-30
+Updated On: 2026-12-06
 
 +++
 
@@ -1537,4 +1535,4 @@ of his favourite Swift-XRT sources for this demonstration.
 
 ### References
 
-[Chomiuk et al. (2014) - THE 2011 OUTBURST OF RECURRENT NOVA T Pyx: X-RAY OBSERVATIONS EXPOSE THE WHITE DWARF MASS AND EJECTION DYNAMICS](https://ui.adsabs.harvard.edu/abs/2014ApJ...788..130C/abstract)
+[Chomiuk et al. (2014) - THE 2011 OUTBURST OF RECURRENT NOVA T Pyx: X-RAY OBSERVATIONS EXPOSE THE WHITE DWARF MASS AND EJECTION DYNAMICS](https://scixplorer.org/abs/2014ApJ...788..130C/abstract)

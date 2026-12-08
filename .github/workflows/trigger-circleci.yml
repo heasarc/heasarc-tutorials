@@ -121,7 +121,7 @@ jobs:
           # Post request to CircleCI API v2 to trigger a new pipeline
           # We pass arguments to the pipeline via the 'parameters' field, which
           #  allows us to control exactly which notebooks are to built.
-          curl -X POST \
+          curl --fail-with-body -X POST \
             --url "https://circleci.com/api/v2/project/${PROJECT_SLUG}/pipeline/run" \
             --header "Content-Type: application/json" \
             --header "Circle-Token: ${CIRCLE_TOKEN}" \

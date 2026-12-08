@@ -8,7 +8,7 @@ authors:
   affiliations: ['University of Maryland, Baltimore County', 'HEASARC, NASA Goddard']
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
-date: '2026-01-19'
+date: '2026-12-07'
 jupytext:
   text_representation:
     extension: .md
@@ -19,6 +19,11 @@ kernelspec:
   display_name: heasoft
   language: python
   name: heasoft
+execution:
+  cal-files:
+    xmm-ccf: false
+    chandra: false
+    xspec-models: false
 title: Exploring RXTE spectral observations of Eta Car
 ---
 
@@ -646,6 +651,8 @@ jupyter:
 fig, ax_arr = plt.subplots(2, 1, sharex="col", figsize=(13, 10))
 fig.subplots_adjust(hspace=0.0)
 
+# Set the minorticks to visible, and turn on inward facing ticks on all sides, for
+#  both axes of the figure
 for ax_inds, ax in np.ndenumerate(ax_arr):
     ax.minorticks_on()
     ax.tick_params(which="both", direction="in", top=True, right=True)
@@ -731,7 +738,7 @@ two-dimensional (in our case) space.
 UMAP in particular is mathematically complex (compared to the other two techniques
 we're using) - a full explanation [by the UMAP Contributors](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html) is included in the documentation.
 
-The original paper describing UMAP ([McInnes et al. 2018](https://ui.adsabs.harvard.edu/link_gateway/2018arXiv180203426M/doi:10.48550/arXiv.1802.03426)) may also be useful.
+The original paper describing UMAP ([McInnes et al. 2018](https://scixplorer.org/link_gateway/2018arXiv180203426M/doi:10.48550/arXiv.1802.03426)) may also be useful.
 
 ```{code-cell} python
 um = UMAP(random_state=1, n_jobs=1)
@@ -975,7 +982,7 @@ Author: Tess Jaffe, HEASARC Chief Archive Scientist.
 
 Author: David J Turner, HEASARC Staff Scientist.
 
-Updated On: 2026-01-19
+Updated On: 2026-12-07
 
 +++
 
@@ -998,6 +1005,6 @@ Documents:
 
 [UMAP Contributors - 'How UMAP Works' [ACCESSED 19-JAN-2026]](https://umap-learn.readthedocs.io/en/latest/how_umap_works.html)
 
-[McInnes et al. (2018) - 'UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction'](https://ui.adsabs.harvard.edu/link_gateway/2018arXiv180203426M/doi:10.48550/arXiv.1802.03426)
+[McInnes et al. (2018) - 'UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction'](https://scixplorer.org/link_gateway/2018arXiv180203426M/doi:10.48550/arXiv.1802.03426)
 
 [Scikit-learn Contributors - Comparing different clustering algorithms on toy datasets [ACCESSED 19-JAN-2026]](https://scikit-learn.org/stable/auto_examples/cluster/plot_cluster_comparison.html)

@@ -1,4 +1,5 @@
 # HEASARC-tutorials-specific
+state_cache
 
 # Data and Output files
 # data and output files should not be committed to the code repository
@@ -25,6 +26,7 @@ CLAUDE.md
 htmlcov/
 .tox/
 .pytest_cache/
+.lycheecache
 .cache
 *no_upload*
 *noupload*

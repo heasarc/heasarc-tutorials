@@ -12,6 +12,12 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      allow_missing_artifacts:
+        description: "Skip missing CircleCI artifacts (with warnings) and commit available ones"
+        required: false
+        default: false
+        type: boolean
 
 
 # The overall goal of this workflow is to populate the production-notebooks orphan branch with
@@ -90,36 +96,34 @@ jobs:
           CIRCLE_TOKEN: ${{ secrets.DAVID_CIRCLECI_APIV2_PERSONAL_TOKEN }}
           PROJECT_SLUG: 'circleci/LdzbTUR6aexSM6vJCVrZk5/GRoaAeYuJNgCdifZviG612'
           NB_ARTIFACTS_TO_FETCH: ${{ steps.nb_artifacts_to_fetch.outputs.notebooks_to_update }}
+          ALLOW_MISSING_ARTIFACTS: ${{ inputs.allow_missing_artifacts == true && '--allow-missing' || '' }}
         run: |
           mkdir -p downloaded_artifacts
           python main-branch/.github/workflows/fetch_artifacts.py \
             --commit ${{ github.sha }} \
             --repo ${{ github.repository }} \
-            --files "$NB_ARTIFACTS_TO_FETCH"
+            --files "$NB_ARTIFACTS_TO_FETCH" \
+            $ALLOW_MISSING_ARTIFACTS
 
 
       - name: Update the production-notebooks branch
         if: success() && steps.nb_artifacts_to_fetch.outputs.notebooks_to_update != ''
         run: |
-          # Move executed notebooks from downloaded artifacts to production branch, whilst
-          #  ensuring the containing directory exists in production notebooks
+          # Move executed notebooks from downloaded artifacts to production branch and copy
+          #  their corresponding source markdown files from main-branch so that .md and .ipynb
+          #  files in production-notebooks never get out of sync when missing artifacts are skipped
           find downloaded_artifacts -name "*.ipynb" -type f -print0 | while IFS= read -r -d '' file; do
-            # 1. Strip the leading directory to get the relative path
+            # 1. Strip the leading directory to get the relative path (under tutorials/)
             rel_path="${file#downloaded_artifacts/}"
+            md_rel_path="${rel_path%.ipynb}.md"
 
             # 2. Determine the destination directory
             dest_dir="production-notebooks/$(dirname "$rel_path")"
 
-            # 3. Create the directory and move the file
+            # 3. Create the directory, move the executed .ipynb, and copy the matching .md
             mkdir -p "$dest_dir"
             mv "$file" "production-notebooks/$rel_path"
-          done
-
-
-          # Copy changed markdown files from main branch to production
-          for nb in $(echo "${{ steps.nb_artifacts_to_fetch.outputs.notebooks_to_update }}" | tr ',' '\n'); do
-
-            cp "main-branch/$nb" "production-notebooks/${nb#tutorials/}"
+            cp "main-branch/tutorials/$md_rel_path" "production-notebooks/$md_rel_path"
           done
 
 
@@ -130,5 +134,9 @@ jobs:
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add .
-          git commit -m "Update production notebooks [skip ci]"
-          git push origin production-notebooks
+          if ! git diff --cached --quiet; then
+            git commit -m "Update production notebooks [skip ci]"
+            git push origin production-notebooks
+          else
+            echo "No downloaded notebook artifacts to commit."
+          fi
