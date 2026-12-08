@@ -518,7 +518,7 @@ _post-eclipse_ spectrum into **group two: file number two**:
 with contextlib.chdir(ROOT_DATA_DIR):
     xs.AllData("1:1 losum.pha 2:2 hisum.pha")
 ```
-
+<a id="all-data-show-note"></a>
 ```{tip}
 The call to `AllData(...)` above should display a summary of the spectra currently in
 use (unless you have PyXspec's 'chatter' set to $<10$ using `xs.Xset.chatter=`).
@@ -727,7 +727,7 @@ parameter ID (first column) of the corresponding parameter in the first group's 
 ```{tip}
 Setting up the model above should also display an overview of its parameters currently in
 use (unless you have PyXspec's 'chatter' set too low, see
-[the previous note on viewing a summary of loaded spectra](#loading-multiple-spectra-into-separate-data-groups)).
+<a href="#all-data-show-note">the previous note on viewing a summary of loaded spectra</a>).
 
 You can also run `xs.AllModels.show()` to see that summary at any time.
 ```
@@ -934,7 +934,6 @@ to vary independently, and data group 1's nH starting value much higher than dat
 xs.Fit.perform()
 ```
 <a id="res-untied-nh"></a>
-
 We can see that this version of the model fit achieved a total fit statistic
 $\gt 8\times10^{4}$, and 60 degrees of freedom (DOF), leading to a
 reduced-$\chi^{2}$ of $\gt 1300$.
@@ -1063,9 +1062,8 @@ xs.Fit.perform()
 ```
 <a id="res-untied-nh-norm"></a>
 
-This decoupling improves things somewhat, taking us from the reduced-$\chi^{2}$ of $\gt 1300$ of
-the <a href="#fit-untied-nh">last model fit</a>, to a reduced-$\chi^{2}$ of $\gt 250$; however, we
-still clearly see that it **isn't a good fit**.
+This decoupling improves things somewhat, taking us from the <a href="#fit-untied-nh">last model fit's</a> $\gt 1300$
+reduced-$\chi^{2}$ of, to a reduced-$\chi^{2}$ of $\gt 250$; however, we still clearly see that it **isn't a good fit**.
 
 Takeaways from this fit:
 1. Comparing both group's nH values to those measured by <a href="#res-untied-nh">the previous fit</a>, we can see that the gulf between pre-eclipse (**group one**) and post-eclipse (**group two**) nH values has narrowed somewhat.
@@ -1135,13 +1133,12 @@ That we are missing a low-temperature thermal emission component, and that there
 <a id="setup-add-comps"></a>
 ### Setting up
 
-At this point, we've come to the conclusion that the model we decided on [near the
-beginning of the demonstration](#choosing-and-setting-up-a-model) cannot be used to
-accurately represent our spectra.
+At this point, we should come to the conclusion that the model we decided on [near the
+beginning of the demonstration](#choosing-and-setting-up-a-model) cannot be used to accurately represent our spectra.
 
-In our final attempt to improve it, we will add two new additive emission components, though
+In a final attempt to improve it, we will add two new additive emission components, though
 _we do not necessarily expect this to be enough to result in a 'good' fit to our data:_
-- **lorentz** – A Lorentzian emission model intended to represent the obvious ${\sim}6.4$ keV emission line in the <a href="#fig-raw-spectra">pre-eclipse</a> spectrum, and the line in the post=eclipse spectrum made obvious by the <a href="#fig-untied-nh-norm">residuals of the last fit</a>.
+- **lorentz** – A Lorentzian emission model intended to represent the obvious ${\sim}6.4$ keV emission line in the <a href="#fig-raw-spectra">pre-eclipse</a> spectrum, and the line in the post-eclipse spectrum made obvious by the <a href="#fig-untied-nh-norm">residuals of the last fit</a>.
 - **bbody** – Straightforward blackbody, which we hope will fill in the deficit of low-energy emission we see in our model of the pre-eclipse spectrum.
 
 Note that we are keeping the `tbabs` absorption component, and that it applies to both
@@ -1272,8 +1269,8 @@ xs.Xset.parallel.error = NUM_CORES
 ```
 
 Now we'll show you what happens when we call `xs.Fit.error(...)` for parameters 2, 3,
-12, and 13 (recalling that <a href="#res-add-comps">our final fit has
-reduced-$\chi^{2}{\sim}40$</a>) - note that we've wrapped this call in a `try except`,
+12, and 13 (recalling that <a href="#res-add-comps">our final fit has a
+reduced-$\chi^{2} of {\sim}40$</a>) - note that we've wrapped this call in a `try except`,
 with it set up to print any error message output by `xs.Fit.error()` (that should give
 you a good idea of how well we expect this to go):
 
@@ -1332,7 +1329,7 @@ Support: [XSPEC Helpdesk](https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback?selecte
 
 ### References
 
-[Nagase F., Corbet R.H.D., Day C.S.R., Inoue H., Takeshima T., Yoshida K. Mihara T. (1992)](https://ui.adsabs.harvard.edu/abs/1992ApJ...396..147N/abstract) - _GINGA Observations of Centaurus X-3_
+[Nagase F., Corbet R.H.D., Day C.S.R., Inoue H., Takeshima T., Yoshida K. Mihara T. (1992)](https://scixplorer.org/abs/1992ApJ...396..147N/abstract) - _GINGA Observations of Centaurus X-3_
 
 [HEASARC (2026) - _HEASARC: The Ginga Satellite_ [ACCESSED 23-NOV-2026]](https://heasarc.gsfc.nasa.gov/docs/heasarc/missions/ginga.html)
 
