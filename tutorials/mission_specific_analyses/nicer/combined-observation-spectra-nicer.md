@@ -794,7 +794,8 @@ for cur_name, cur_res in search_results.items():
 
 ## 2. Data Preparation
 
-Before generating spectral products, we must download the raw observation data and run standard level-2 processing. The following cells fetch a sample observation and clean the events using `nicerl2`.
+Before generating spectral products, we must download the raw observation data and run standard level-2 processing. The
+following cells fetch a sample observation and clean the events using `nicerl2`.
 
 ### Running Level-2 Processing in Parallel
 
@@ -821,25 +822,49 @@ with mp.Pool(NUM_CORES) as p:
         l2_results = [job.get() for job in jobs]
 
 l2_out_prods = {cur_res[0]: cur_res[3] for cur_res in l2_results if cur_res[2]}
+
+#
+failed_l2_logs = {cur_res[0]: cur_res[1] for cur_res in l2_results if not cur_res[2]}
+```
+
+Reprocessing pipelines are often complex, and thus are one of the parts of an analysis most likely to fail. We designed
+the `process_nicer_xti()` function to catch and report any errors without stopping, so our analysis can continue
+regardless of any issues.
+
+Here we can examine the logs for any NICER processing pipeline calls that failed:
+
+```{code-cell} python
+for cur_fail_oi, cur_fail_log in failed_l2_logs.items():
+    print(cur_fail_oi)
+    print(cur_fail_log, "\n\n")
 ```
 
 ## 3. Combining NICER observations
 
 ```{code-cell} python
 arg_combs_nicomb = []
-for cur_name, cur_ois in rel_obsids.items():
-    cur_args = [cur_name]
+for cur_src_name, cur_src_ois in rel_obsids.items():
+    cur_args = [cur_src_name]
 
-    cur_args.append([l2_out_prods[oi]["events"] for oi in cur_ois])
-    cur_args.append([l2_out_prods[oi]["uf_events"] for oi in cur_ois])
-    cur_args.append([l2_out_prods[oi]["make_filter"] for oi in cur_ois])
     cur_args.append(
-        [os.path.join(ROOT_DATA_DIR, oi, "auxil", f"ni{oi}.orb.gz") for oi in cur_ois]
+        [l2_out_prods[oi]["events"] for oi in cur_src_ois if oi in l2_out_prods]
+    )
+    cur_args.append(
+        [l2_out_prods[oi]["uf_events"] for oi in cur_src_ois if oi in l2_out_prods]
+    )
+    cur_args.append(
+        [l2_out_prods[oi]["make_filter"] for oi in cur_src_ois if oi in l2_out_prods]
+    )
+    cur_args.append(
+        [
+            os.path.join(ROOT_DATA_DIR, oi, "auxil", f"ni{oi}.orb.gz")
+            for oi in cur_src_ois
+            if oi in l2_out_prods
+        ]
     )
 
-    cur_args.append(os.path.join(OUT_PATH, cur_name, "combined"))
+    cur_args.append(os.path.join(OUT_PATH, cur_src_name, "combined"))
     arg_combs_nicomb.append(cur_args)
-
 
 with mp.Pool(NUM_CORES) as p:
     with tqdm(
@@ -854,6 +879,10 @@ with mp.Pool(NUM_CORES) as p:
         nicomb_results = [job.get() for job in jobs]
 
 nicomb_out_prods = {cur_res[0]: cur_res[4] for cur_res in nicomb_results if cur_res[3]}
+
+failed_nicomb_logs = {
+    cur_res[0]: cur_res[1] for cur_res in nicomb_results if not cur_res[2]
+}
 ```
 
 ## 4. Extracting NICER spectra
@@ -1020,7 +1049,6 @@ import xspec as xs  # noqa: E402
 
 # Limits the amount of output from XSPEC that PyXspec will display
 # xs.Xset.chatter = 0
-
 
 # Stops any XSPEC figure output on the usual plot devices
 xs.Plot.device = "/null"
