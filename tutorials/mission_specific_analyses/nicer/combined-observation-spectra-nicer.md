@@ -6,7 +6,8 @@ authors:
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
 - name: NICER Team
-date: '2026-12-01'
+  affiliations: ['NASA Goddard']
+date: '2026-12-08'
 execution:
   cal-files:
     xmm-ccf: false
@@ -28,7 +29,7 @@ title: Combining NICER observations and generating spectra
 
 # Combining NICER observations and generating spectra
 
-Learning Goals
+## Learning Goals
 
 By the end of this tutorial, you will be able to:
 - Understand the function of the `nicerl3-spect` pipeline.
@@ -38,7 +39,7 @@ By the end of this tutorial, you will be able to:
 - Generalize the analysis across multiple targets using multiprocessing.
 - Load and visualize the resulting spectral products using PyXspec and Matplotlib.
 
-Introduction
+## Introduction
 
 Spectroscopy is a fundamental pillar of most X-ray data analysis projects. An X-ray spectrum provides information about the X-ray target that usually cannot be found by any other means. Thus, extracting a spectrum is a fundamental task that almost all NICER users will need to do.
 
@@ -46,13 +47,13 @@ This thread describes how to extract all NICER spectral products using a single 
 
 The `nicerl3-spect` task became available with HEASoft 6.31, which was released in November, 2022. The task provides a straightforward and streamlined way to extract spectral products with NICER-recommended methods. While `nicerl3-spect` is targeted at the "new user" of NICER data, it is equally usable by advanced users. Many of the complicated and/or poorly documented steps are now done automatically.
 
-Inputs
+## Inputs
 
-- NICER Observation Data (Dynamically downloaded via Astroquery)
+- NICER observation data (downloaded using Astroquery)
 - Geomagnetic data required by `nicerl2`
 Both are downloaded directly from the HEASARC archive within this notebook.
 
-Outputs
+## Outputs
 
 - Source spectrum file (`*sr.pha`)
 - Background spectrum file (`*bg.pha`)
@@ -61,7 +62,7 @@ Outputs
 - Background response file (`*bkgrmf`)
 - XSPEC "load" file (`*_load.xcm`)
 
-Runtime
+## Runtime
 
 As of 25th June 2026, this notebook takes ~<span style="color:red">***??***</span>-minutes to run to completion on Fornax using the 'medium' server with 8GB RAM/ 2 cores.
 
@@ -614,7 +615,7 @@ TARGET_LIST = ["RXJ2143.0+0654", "RXJ1856.5-3754"]
 MAX_OBS_PER_TARGET = 5
 
 # Controls the verbosity of all HEASoftPy tasks
-TASK_CHATTER = 3
+TASK_CHATTER = 5
 ```
 
 ### Configuration
@@ -966,12 +967,16 @@ comb_spec_prods = {
 ```{code-cell} python
 arg_combs_indiv_sp = []
 
-for cur_name, cur_ois in rel_obsids.items():
-    for cur_oi in cur_ois:
+for cur_src_name, cur_src_ois in rel_obsids.items():
+
+    for cur_oi in cur_src_ois:
+        if cur_oi not in l2_out_prods:
+            continue
+
         cur_prods = l2_out_prods[cur_oi]
         arg_combs_indiv_sp.append(
             [
-                cur_name,
+                cur_src_name,
                 cur_prods["events"],
                 cur_prods["uf_events"],
                 cur_prods["make_filter"],
@@ -1145,7 +1150,7 @@ Author: David Turner, HEASARC Staff Scientist
 
 Author: NICER Team
 
-Updated On: 2026-12-01
+Updated On: 2026-12-08
 
 +++
 
