@@ -7,7 +7,7 @@ authors:
   website: https://davidt3.github.io/
 - name: NICER Team
   affiliations: [NASA Goddard]
-date: '2026-12-08'
+date: '2026-12-09'
 execution:
   cal-files:
     xmm-ccf: false
@@ -45,7 +45,7 @@ Spectroscopy is a fundamental pillar of most X-ray data analysis projects. An X-
 
 This thread describes how to extract all NICER spectral products using a single pipeline task called `nicerl3-spect`. This task generates all products needed for spectral analysis: spectrum, background estimate, responses (ARF and RMF), and some other script files to get you started with analysis.
 
-The `nicerl3-spect` task became available with HEASoft 6.31, which was released in November, 2022. The task provides a straightforward and streamlined way to extract spectral products with NICER-recommended methods. While `nicerl3-spect` is targeted at the "new user" of NICER data, it is equally usable by advanced users. Many of the complicated and/or poorly documented steps are now done automatically.
+The `nicerl3-spect` task became available with HEASoft 6.31, which was released in November 2022. The task provides a straightforward and streamlined way to extract spectral products with NICER-recommended methods. While `nicerl3-spect` is targeted at the "new user" of NICER data, it is equally usable by advanced users. Many of the complicated and/or poorly documented steps are now done automatically.
 
 ## Inputs
 
@@ -64,7 +64,8 @@ Both are downloaded directly from the HEASARC archive within this notebook.
 
 ## Runtime
 
-As of 25th June 2026, this notebook takes ~<span style="color:red">***??***</span>-minutes to run to completion on Fornax using the 'medium' server with 16GB RAM/ 4 cores.
+As of 9th December 2026, this notebook takes ~<span style="color:red">***??***</span>-minutes
+to run to completion on Fornax using the 'medium' server with 16GB RAM/ 4 cores.
 
 ## Imports
 
@@ -745,7 +746,7 @@ ARF_PATH_TEMP = os.path.join(
 # --------------------------------------------------------------
 ```
 
-## 1. Data Identification and Acquisition
+## 1. Data identification and acquisition
 
 *To make this analysis generalized, we first dynamically locate and download the data for our chosen targets. We use the `astroquery` python module to resolve the target coordinates and cross-reference them with the NICER master catalog.*
 
@@ -761,7 +762,7 @@ Heasarc.list_catalogs(keywords="nicer")
 catalog_name = "nicermastr"
 ```
 
-### Searching the NICER Master Catalog
+### Searching the NICER master catalog
 
 *We query the catalog for observations within the default search radius of our target coordinates, sorting the results by time. We store the relevant Observation IDs in a dictionary (`TARGET_LIST`), limiting the number of observations per target to keep runtime manageable.*
 
@@ -834,7 +835,7 @@ for cur_name, cur_ois in rel_obsids.items():
 
         arg_combs_l2.append([cur_obs_dir, cur_oi, cur_out_dir])
 
-with mp.Pool(1) as p:
+with mp.Pool(NUM_CORES) as p:
     with tqdm(total=len(arg_combs_l2), desc="Processing NICER XTI") as onwards:
         jobs = [
             p.apply_async(
@@ -916,7 +917,7 @@ Once you have your cleaned events, you are ready to make a spectrum.
 
 +++
 
-`nicerl3-spect` is designed by default to work with NICER observation data within its standard observation directory.
+By default, `nicerl3-spect` is designed to work with NICER observation data within its standard observation directory.
 
 However, in some cases the user will have done their "own" analysis and thus generated their own cleaned event files. It is still possible to use `nicerl3-spect` to generate spectral products. You can specify the exact name of the cleaned event file, UFA file, and MPU good time files using the `clfile`, `ufafile`, and `mkfile` parameters.
 
@@ -1172,7 +1173,7 @@ Author: David Turner, HEASARC Staff Scientist
 
 Author: NICER Team
 
-Updated On: 2026-12-08
+Updated On: 2026-12-09
 
 +++
 
