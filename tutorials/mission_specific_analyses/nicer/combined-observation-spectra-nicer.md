@@ -834,8 +834,7 @@ for cur_name, cur_ois in rel_obsids.items():
 
         arg_combs_l2.append([cur_obs_dir, cur_oi, cur_out_dir])
 
-
-with mp.Pool(NUM_CORES) as p:
+with mp.Pool(1) as p:
     with tqdm(total=len(arg_combs_l2), desc="Processing NICER XTI") as onwards:
         jobs = [
             p.apply_async(
@@ -1053,7 +1052,7 @@ Each of the background models has additional parameters or settings that allow m
 
 +++
 
-## 5. Fitting NICER spectra with PyXspec
+## 6. Fitting NICER spectra with PyXspec
 
 +++
 
