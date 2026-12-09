@@ -6,7 +6,7 @@ authors:
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
 - name: NICER Team
-  affiliations: ['NASA Goddard']
+  affiliations: [NASA Goddard]
 date: '2026-12-08'
 execution:
   cal-files:
@@ -64,7 +64,7 @@ Both are downloaded directly from the HEASARC archive within this notebook.
 
 ## Runtime
 
-As of 25th June 2026, this notebook takes ~<span style="color:red">***??***</span>-minutes to run to completion on Fornax using the 'medium' server with 8GB RAM/ 2 cores.
+As of 25th June 2026, this notebook takes ~<span style="color:red">***??***</span>-minutes to run to completion on Fornax using the 'medium' server with 16GB RAM/ 4 cores.
 
 ## Imports
 
@@ -82,6 +82,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from astropy.coordinates import SkyCoord
 from astropy.io import fits
+from astropy.time import Time
 from astroquery.heasarc import Heasarc
 from IPython.display import display
 from matplotlib.ticker import FuncFormatter
@@ -615,7 +616,10 @@ TARGET_LIST = ["RXJ2143.0+0654", "RXJ1856.5-3754"]
 MAX_OBS_PER_TARGET = 5
 
 # Controls the verbosity of all HEASoftPy tasks
-TASK_CHATTER = 5
+TASK_CHATTER = 3
+
+# Light leak date - it started around 13:15 UTC on May 22nd 2023
+NICER_DAMAGE_DATE = Time("2023-05-22T12:00:00").mjd
 ```
 
 ### Configuration
@@ -761,6 +765,15 @@ catalog_name = "nicermastr"
 
 *We query the catalog for observations within the default search radius of our target coordinates, sorting the results by time. We store the relevant Observation IDs in a dictionary (`TARGET_LIST`), limiting the number of observations per target to keep runtime manageable.*
 
+```{danger}
+We exclude all data taken after the 22nd May 2023, 12:00:00 UTC, which is approximately when NICER was damaged and
+developed a light leak. The light leak complicates analyses, and greatly increases the size of NICER event lists, which
+in turn means increased memory (RAM) usage during parallel processing.
+
+As this tutorial is intended as a general introduction to processing multiple observations of multiple targets, we
+will not be tackling post-damage analysis here.
+```
+
 ```{code-cell} python
 # Set up dictionaries to store the search results for the various sources in
 search_results = {}
@@ -768,8 +781,18 @@ rel_obsids = {}
 
 for cur_name in TARGET_LIST:
     cur_coord = SkyCoord.from_name(cur_name)
-    cur_res = Heasarc.query_region(cur_coord, catalog=catalog_name, columns="*")
+    cur_res = Heasarc.query_region(
+        cur_coord,
+        catalog=catalog_name,
+        columns="*",
+        column_filters={"time": ("<", NICER_DAMAGE_DATE)},
+    )
     cur_res.sort("exposure", reverse=True)
+
+    # Remove the abstract and title columns, they display across multiple lines and
+    #  make the table hard to interpret.
+    del cur_res["abstract"]
+    del cur_res["title"]
 
     display(cur_res)
     print("\n")
