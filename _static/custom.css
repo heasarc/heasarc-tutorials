@@ -115,11 +115,59 @@ html[data-theme="light"] {
     --pst-color-warning: var(--hds-color-international-orange);
     --pst-color-danger: var(--hds-color-nasa-red);
     --pst-color-danger-highlight: var(--hds-color-nasa-red-shade);
+    --pst-color-success: var(--hds-color-active-green);
 }
 
 /* Dark Mode Palette: Maps .hds-palette-dark tokens from @layer hds-tokens
-   onto PyData Sphinx Theme dark mode */
+   onto PyData Sphinx Theme dark mode, and activates HDS's own
+   --hds-palette-* dark custom properties (which HDS scopes to
+   .hds-palette-dark / [data-hds-palette="dark"]) so native HDS rules
+   automatically switch to dark mode alongside Sphinx's html[data-theme="dark"]. */
 html[data-theme="dark"] {
+    /* HDS .hds-palette-dark Custom Properties (@layer hds-tokens) */
+    --hds-palette-bg: #17171b;
+    --hds-palette-heading: #fff;
+    --hds-palette-text: #fff;
+    --hds-palette-muted: #b9b9bb;
+    --hds-palette-border: #58585b;
+    --hds-palette-link-text: #fff;
+    --hds-palette-link-underline: #b9b9bb;
+    --hds-palette-link-arrow: #959599;
+    --hds-palette-marker: #288bff;
+    --hds-palette-blockquote-icon: #fff;
+    --hds-palette-code: #288bff;
+    --hds-palette-btn-primary-bg: #f64137;
+    --hds-palette-btn-primary-bg-hover: #b60109;
+    --hds-palette-btn-secondary-bg: #1c67e3;
+    --hds-palette-btn-secondary-bg-hover: #0b3d91;
+    --hds-palette-btn-filled-text: #fff;
+    --hds-palette-btn-disabled-bg: #77777a;
+    --hds-palette-btn-disabled-stroke: #77777a;
+    --hds-palette-btn-disabled-text: #58585b;
+    --hds-palette-control-fill: #1c67e3;
+    --hds-palette-control-text: #d1d1d1;
+    --hds-palette-control-stroke: #288bff;
+    --hds-palette-control-border: #58585b;
+    --hds-palette-utility-fill: #000;
+    --hds-palette-utility-stroke: #58585b;
+    --hds-palette-utility-icon: #fff;
+    --hds-palette-utility-hover-fill: #000;
+    --hds-palette-utility-hover-stroke: #f6f6f6;
+    --hds-palette-utility-disabled-stroke: #2e2e32;
+    --hds-palette-icon: #fff;
+    --hds-palette-social-fill: #58585b;
+    --hds-palette-social-icon: #f6f6f6;
+    --hds-palette-social-hover-fill: #77777a;
+    --hds-palette-focus: #b9b9bb;
+    --hds-palette-focus-bold: #b9b9bb;
+    --hds-palette-focus-subtle: #959599;
+    --hds-palette-focus-minimal: #2e2e32;
+    --hds-palette-input-bg: #000;
+    --hds-palette-disabled: #58585b;
+    --hds-palette-disabled-bg: #17171b;
+    --hds-palette-error-indicator: #ff5c52;
+    --hds-palette-error-text: #ff5c52;
+
     /* Brand & Interactive Colors */
     --pst-color-primary: var(--hds-color-nasa-blue-tint);
     --pst-color-primary-highlight: var(--hds-color-nasa-blue);
@@ -157,9 +205,12 @@ html[data-theme="dark"] {
    Section B: Tier 2 HDS Component & Prose Plumbing
    -------------------------------------------------------------------------- */
 
-/* 1. HDS Prose Links (@layer hds-global-styles `a:not(:has(>img,>svg))`):
-   Renders a 1px repeating dotted underline by default that turns into a
-   solid 1px underline on hover. Scoped to .bd-article prose links. */
+/* 1. HDS Prose & External Links (@layer hds-global-styles `a:not(:has(>img,>svg))`
+      & @layer hds-components `.usa-link--external:after`):
+   - Renders a 1px repeating dotted underline by default that turns into a
+     solid 1px underline on hover. Scoped to .bd-article prose links.
+   - Appends HDS's diagonal external-link arrow mask (`arrow-line-diagonal.svg`)
+     to Sphinx external links (`a.external`). */
 .bd-article a:not(.headerlink):not(.btn):not([class*="sd-btn"]):not(.nav-link):not(.toc-link):not(.footnote-reference):not(:has(> img, > svg)) {
     text-decoration: none;
     background-image: repeating-linear-gradient(
@@ -181,6 +232,23 @@ html[data-theme="dark"] {
     background-position: 0 100%;
 }
 
+.bd-article a.external:not(.btn):not([class*="sd-btn"]):not(:has(> img, > svg))::after {
+    background-color: var(--hds-palette-link-arrow, #58585b);
+    content: "\a0";
+    display: inline;
+    margin: 0 0 0 2px;
+    padding-left: 1.75ex;
+    vertical-align: baseline;
+    -webkit-mask-image: url("hds-v0.10.0/assets/img/hds-icons/arrow-line-diagonal.svg"), linear-gradient(transparent, transparent);
+    mask-image: url("hds-v0.10.0/assets/img/hds-icons/arrow-line-diagonal.svg"), linear-gradient(transparent, transparent);
+    -webkit-mask-size: 0.75em;
+    mask-size: 0.75em;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
 /* 2. HDS List Markers (@layer hds-global-styles `li::marker` & `ol li::marker`):
    Colors unordered and ordered list markers in NASA Blue (--hds-palette-marker)
    and renders ordered list numerals in DM Mono (--hds-font-family-code). */
@@ -196,17 +264,50 @@ html[data-theme="dark"] {
 }
 
 /* 3. HDS Data Tables (@layer hds-components `.usa-table`):
-   Applies Inter semibold headers and tabular/lining numerals (`tnum`, `lnum`)
-   for astrophysics catalog and FITS table outputs. Excludes .author-table. */
-.bd-article table:not(.author-table) th {
-    font-family: var(--hds-font-family-heading);
-    font-weight: var(--hds-font-weight-semibold);
-    letter-spacing: var(--hds-letter-spacing-neg-1);
+   Applies HDS `.usa-table` specification to Markdown and Pandas/Astropy tables
+   (excluding `.author-table`):
+   - Header cells (`th`, `thead td`, `tfoot td`): Carbon 10 fill (`#e3e3e3`) in
+     light mode and Carbon 80 (`#2e2e31`) in dark mode, Inter semibold `0.88rem`,
+     negative letter-spacing, `0.5rem 0.75rem` padding, and no vertical borders.
+   - Body cells (`td`, `tbody th`): `0.88rem` size, `0.75rem` padding,
+     tabular/lining numerals (`tnum`, `lnum`), horizontal `1px` row dividers,
+     and no vertical borders. */
+.bd-article table:not(.author-table) {
+    border-collapse: collapse;
+    border-spacing: 0;
 }
 
-.bd-article table:not(.author-table) td {
+.bd-article table:not(.author-table) th,
+.bd-article table:not(.author-table) thead td,
+.bd-article table:not(.author-table) tfoot td {
+    background-color: var(--hds-color-carbon-10);
+    color: var(--pst-color-heading);
+    font-family: var(--hds-font-family-heading);
+    font-weight: var(--hds-font-weight-semibold);
+    font-size: 0.88rem;
+    letter-spacing: var(--hds-letter-spacing-neg-1);
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-bottom: var(--hds-border-width-thin) solid var(--pst-color-border);
+    text-align: left;
+}
+
+html[data-theme="dark"] .bd-article table:not(.author-table) th,
+html[data-theme="dark"] .bd-article table:not(.author-table) thead td,
+html[data-theme="dark"] .bd-article table:not(.author-table) tfoot td {
+    background-color: var(--hds-color-carbon-80);
+}
+
+.bd-article table:not(.author-table) td,
+.bd-article table:not(.author-table) tbody th {
+    background-color: transparent;
+    color: var(--pst-color-text-base);
+    font-size: 0.88rem;
     font-feature-settings: "tnum" on, "lnum" on;
+    padding: 0.75rem;
+    border: 0;
     border-top: var(--hds-border-width-thin) solid var(--pst-color-border);
+    border-bottom: var(--hds-border-width-thin) solid var(--pst-color-border);
 }
 
 /* 4. Sharp HDS Geometry (--hds-border-radius: 0px):
@@ -232,14 +333,15 @@ code.literal,
 }
 
 /* 5. HDS Alerts / Admonitions (@layer hds-components `.usa-alert`):
-   Uses flat surface fill, 0px border-radius, no drop-shadow, 2px left accent
-   border (--hds-border-width-thick), and Inter semibold heading. */
+   Uses flat surface fill, 0px border-radius, no drop-shadow, 4px (`0.25rem`)
+   left accent border (matching USWDS/HDS `.usa-alert`), and Inter semibold
+   heading. */
 .admonition,
 div.admonition {
     border-radius: var(--hds-border-radius);
     background-color: var(--pst-color-surface);
     box-shadow: none !important;
-    border-left-width: var(--hds-border-width-thick);
+    border-left-width: 0.25rem;
 }
 
 .admonition > .admonition-title,
@@ -249,7 +351,35 @@ div.admonition > .admonition-title {
     letter-spacing: var(--hds-letter-spacing-neg-1);
 }
 
-/* 6. HDS Side Navigation (@layer hds-components `.usa-sidenav` & `.usa-in-page-nav`):
+/* 6. HDS Figure & Table Captions (@layer hds-global-styles `figcaption` &
+      @layer hds-components `.hds-caption`):
+   Applies Public Sans `0.75rem` (`--hds-font-size-3xs`), `1.35` line-height,
+   `0.025em` letter-spacing, muted color (`--hds-palette-muted`), and `0.5rem`
+   top spacing to Sphinx figure and table captions. */
+.bd-article figcaption,
+.bd-article figcaption .caption-text,
+.bd-article table > caption,
+.bd-article table > caption .caption-text {
+    font-family: var(--hds-font-family-body);
+    font-size: var(--hds-font-size-3xs);
+    font-weight: var(--hds-font-weight-normal);
+    line-height: var(--hds-line-height-3);
+    letter-spacing: var(--hds-letter-spacing-1);
+    color: var(--hds-palette-muted);
+    margin-block-start: var(--hds-spacing-1);
+}
+
+/* 7. HDS Horizontal Rule / Divider (@layer hds-global-styles `hr`):
+   Applies 1px solid `--hds-palette-border` with `2rem` (`--hds-spacing-4`)
+   vertical margin and full opacity (overriding Bootstrap's `opacity: 0.25`). */
+.bd-article hr {
+    border: 0;
+    border-top: var(--hds-border-width-thin) solid var(--hds-palette-border);
+    margin-block: var(--hds-spacing-4);
+    opacity: 1;
+}
+
+/* 8. HDS Side Navigation (@layer hds-components `.usa-sidenav` & `.usa-in-page-nav`):
    Direct port of HDS side-navigation mechanics onto Sphinx's LHS (.bd-sidebar-primary)
    and RHS "Contents" (.bd-sidebar-secondary) navigation trees:
    - Inter font family, 12px uppercase bold section headings

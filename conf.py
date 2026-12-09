@@ -159,7 +159,11 @@ nb_execution_excludepatterns = BASE_EXCLUDE_PATTERNS + execution_disallow_list
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
-html_css_files = [f'hds-v{hds_version}/css/hds.min.css', 'custom.css']
+html_css_files = [
+    f'hds-v{hds_version}/css/hds.min.css',
+    f'hds-v{hds_version}/css/hds-dataviz.min.css',
+    'custom.css',
+]
 
 # Registering custom JS files
 #  1. Adds a surface level password-unlocked screen over the website
