@@ -1,4 +1,520 @@
 
+/* ==========================================================================
+   NASA Horizon Design System (HDS Core v0.10.0) Integration
+   Source stylesheet: _static/hds-v0.10.0/css/hds.min.css (https://github.com/nasa/hds-core)
+
+   Structure of this file:
+   - Section A (Tier 1 Token Bridge): Maps HDS CSS custom properties (--hds-*)
+     to PyData/Sphinx-Book-Theme variables (--pst-*) for light and dark modes.
+   - Section B (Tier 2 HDS Component & Prose Plumbing): Direct ports of rules
+     from @layer hds-global-styles and @layer hds-components in hds.min.css
+     onto Sphinx/MyST-NB DOM selectors.
+   - Section C (HEASARC Tutorials Theme Customizations): Intentional project
+     styling choices built with HDS tokens (persistent HDS-dark LHS sidebar,
+     borderless HDS Previous/Next footer buttons, author table, beta banner).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Section A: Tier 1 Token Bridge (--hds-* -> --pst-*)
+   -------------------------------------------------------------------------- */
+
+:root,
+html {
+    /* HDS Typography (@layer hds-tokens):
+       - Headings & UI: Inter (--hds-font-family-heading)
+       - Body copy: Public Sans Web (--hds-font-family-body)
+       - Code & metadata: DM Mono (--hds-font-family-code) */
+    --pst-font-family-base: var(--hds-font-family-body);
+    --pst-font-family-heading: var(--hds-font-family-heading);
+    --pst-font-family-monospace: var(--hds-font-family-code);
+    --pst-font-weight-heading: var(--hds-font-weight-bold);
+    --pst-admonition-font-weight-heading: var(--hds-font-weight-semibold);
+    --pst-sidebar-header-font-weight: var(--hds-font-weight-semibold);
+
+    /* HDS Heading Size Scale (--hds-font-size-2xl down to --hds-font-size-xs) */
+    --pst-font-size-h1: var(--hds-font-size-2xl);
+    --pst-font-size-h2: var(--hds-font-size-xl);
+    --pst-font-size-h3: var(--hds-font-size-lg);
+    --pst-font-size-h4: var(--hds-font-size-md);
+    --pst-font-size-h5: var(--hds-font-size-sm);
+    --pst-font-size-h6: var(--hds-font-size-xs);
+
+    /* HDS Sharp Geometry (--hds-border-radius: 0px) mapped to Bootstrap & MyST-NB */
+    --bs-border-radius: var(--hds-border-radius);
+    --bs-border-radius-sm: var(--hds-border-radius);
+    --bs-border-radius-lg: var(--hds-border-radius);
+    --mystnb-source-border-radius: var(--hds-border-radius);
+    --mystnb-scrollbar-thumb-border-radius: var(--hds-border-radius);
+}
+
+/* HDS Heading Typography (@layer hds-global-styles):
+   Applies HDS negative letter-spacing and tight line-heights to h1-h6 */
+h1, .h1 {
+    letter-spacing: var(--hds-letter-spacing-neg-3);
+    line-height: var(--hds-line-height-1);
+    font-weight: var(--hds-font-weight-bold);
+}
+
+h2, .h2,
+h3, .h3 {
+    letter-spacing: var(--hds-letter-spacing-neg-2);
+    line-height: var(--hds-line-height-2);
+    font-weight: var(--hds-font-weight-bold);
+}
+
+h4, .h4,
+h5, .h5 {
+    letter-spacing: var(--hds-letter-spacing-neg-2);
+    line-height: var(--hds-line-height-3);
+    font-weight: var(--hds-font-weight-semibold);
+}
+
+h6, .h6 {
+    letter-spacing: var(--hds-letter-spacing-neg-1);
+    line-height: var(--hds-line-height-3);
+    font-weight: var(--hds-font-weight-semibold);
+}
+
+/* Override USWDS base rule (`body { overflow-x: hidden }`) in @layer uswds,
+   which otherwise breaks position: sticky on Sphinx sidebars and headers */
+body {
+    overflow-x: visible;
+}
+
+/* Light Mode Palette: Maps .hds-palette-white / .hds-palette-light tokens
+   from @layer hds-tokens onto PyData Sphinx Theme light mode */
+html[data-theme="light"] {
+    /* Brand & Interactive Colors */
+    --pst-color-primary: var(--hds-color-nasa-blue);
+    --pst-color-primary-highlight: var(--hds-color-nasa-blue-shade);
+    --pst-color-primary-bg: #dce7fc;
+    --pst-color-secondary: var(--hds-color-nasa-red);
+    --pst-color-secondary-highlight: var(--hds-color-nasa-red-shade);
+    --pst-color-secondary-bg: #fde8e7;
+    --pst-color-accent: var(--hds-color-nasa-red);
+    --pst-color-link: var(--hds-color-nasa-blue);
+    --pst-color-link-hover: var(--hds-color-nasa-blue-shade);
+    --pst-color-link-higher-contrast: var(--hds-color-nasa-blue-shade);
+    --pst-color-inline-code: var(--hds-color-nasa-blue-shade);
+
+    /* Surfaces, Text & Borders */
+    --pst-color-background: var(--hds-color-spacesuit-white);
+    --pst-color-on-background: var(--hds-color-spacesuit-white);
+    --pst-color-surface: var(--hds-color-carbon-05);
+    --pst-color-on-surface: var(--hds-color-carbon-90);
+    --pst-color-heading: var(--hds-color-carbon-black);
+    --pst-color-muted: var(--hds-color-carbon-black);
+    --pst-color-text-base: var(--hds-color-carbon-90);
+    --pst-color-text-muted: var(--hds-color-carbon-60);
+    --pst-color-border: var(--hds-color-carbon-20);
+    --pst-color-table-inner-border: var(--hds-color-carbon-10);
+
+    /* Semantic / Admonition Colors */
+    --pst-color-info: var(--hds-color-nasa-blue);
+    --pst-color-info-highlight: var(--hds-color-nasa-blue-shade);
+    --pst-color-warning: var(--hds-color-international-orange);
+    --pst-color-danger: var(--hds-color-nasa-red);
+    --pst-color-danger-highlight: var(--hds-color-nasa-red-shade);
+}
+
+/* Dark Mode Palette: Maps .hds-palette-dark tokens from @layer hds-tokens
+   onto PyData Sphinx Theme dark mode */
+html[data-theme="dark"] {
+    /* Brand & Interactive Colors */
+    --pst-color-primary: var(--hds-color-nasa-blue-tint);
+    --pst-color-primary-highlight: var(--hds-color-nasa-blue);
+    --pst-color-primary-bg: #06245d;
+    --pst-color-secondary: var(--hds-color-nasa-red-tint);
+    --pst-color-secondary-highlight: var(--hds-color-nasa-red);
+    --pst-color-secondary-bg: #4e111b;
+    --pst-color-accent: var(--hds-color-nasa-red-tint);
+    --pst-color-link: var(--hds-color-nasa-blue-tint);
+    --pst-color-link-hover: var(--hds-color-nasa-red-tint);
+    --pst-color-link-higher-contrast: var(--hds-color-nasa-blue-tint);
+    --pst-color-inline-code: var(--hds-color-nasa-blue-tint);
+
+    /* Surfaces, Text & Borders */
+    --pst-color-background: var(--hds-color-carbon-90);
+    --pst-color-on-background: var(--hds-color-carbon-80);
+    --pst-color-surface: var(--hds-color-carbon-80);
+    --pst-color-on-surface: var(--hds-color-spacesuit-white);
+    --pst-color-heading: var(--hds-color-spacesuit-white);
+    --pst-color-muted: var(--hds-color-spacesuit-white);
+    --pst-color-text-base: var(--hds-color-carbon-10);
+    --pst-color-text-muted: var(--hds-color-carbon-30);
+    --pst-color-border: var(--hds-color-carbon-60);
+    --pst-color-border-muted: var(--hds-color-carbon-70);
+    --pst-color-table-inner-border: var(--hds-color-carbon-70);
+
+    /* Semantic / Admonition Colors */
+    --pst-color-info: var(--hds-color-nasa-blue-tint);
+    --pst-color-warning: var(--hds-color-international-orange);
+    --pst-color-danger: var(--hds-color-nasa-red-tint);
+    --pst-color-success: var(--hds-color-active-green);
+}
+
+/* --------------------------------------------------------------------------
+   Section B: Tier 2 HDS Component & Prose Plumbing
+   -------------------------------------------------------------------------- */
+
+/* 1. HDS Prose Links (@layer hds-global-styles `a:not(:has(>img,>svg))`):
+   Renders a 1px repeating dotted underline by default that turns into a
+   solid 1px underline on hover. Scoped to .bd-article prose links. */
+.bd-article a:not(.headerlink):not(.btn):not([class*="sd-btn"]):not(.nav-link):not(.toc-link):not(.footnote-reference):not(:has(> img, > svg)) {
+    text-decoration: none;
+    background-image: repeating-linear-gradient(
+        to right,
+        currentColor 0,
+        currentColor 2px,
+        transparent 2px,
+        transparent 5px
+    );
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+}
+
+.bd-article a:not(.headerlink):not(.btn):not([class*="sd-btn"]):not(.nav-link):not(.toc-link):not(.footnote-reference):not(:has(> img, > svg)):hover {
+    text-decoration: none;
+    background-image: linear-gradient(to right, currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+}
+
+/* 2. HDS List Markers (@layer hds-global-styles `li::marker` & `ol li::marker`):
+   Colors unordered and ordered list markers in NASA Blue (--hds-palette-marker)
+   and renders ordered list numerals in DM Mono (--hds-font-family-code). */
+.bd-article ul > li::marker {
+    color: var(--pst-color-primary);
+}
+
+.bd-article ol > li::marker {
+    color: var(--pst-color-primary);
+    font-family: var(--hds-font-family-code);
+    font-size: var(--hds-font-size-3xs);
+    font-weight: var(--hds-font-weight-medium);
+}
+
+/* 3. HDS Data Tables (@layer hds-components `.usa-table`):
+   Applies Inter semibold headers and tabular/lining numerals (`tnum`, `lnum`)
+   for astrophysics catalog and FITS table outputs. Excludes .author-table. */
+.bd-article table:not(.author-table) th {
+    font-family: var(--hds-font-family-heading);
+    font-weight: var(--hds-font-weight-semibold);
+    letter-spacing: var(--hds-letter-spacing-neg-1);
+}
+
+.bd-article table:not(.author-table) td {
+    font-feature-settings: "tnum" on, "lnum" on;
+    border-top: var(--hds-border-width-thin) solid var(--pst-color-border);
+}
+
+/* 4. Sharp HDS Geometry (--hds-border-radius: 0px):
+   Replaces PyData/MyST-NB rounded corners with HDS square corners on code
+   blocks, Jupyter cell inputs/outputs, cards, dropdowns, and search inputs. */
+div.highlight,
+div.literal-block-wrapper,
+div[class*="highlight-"],
+code.literal,
+.bd-content div.cell_input,
+.bd-content div.cell_output,
+.bd-content div.output,
+.bd-content div.jupyter_container .cell_input,
+.bd-content div.jupyter_container .cell_output,
+.bd-content div.jupyter_container div.highlight,
+.bd-content div.jupyter_container div.output,
+.bd-search,
+.search-button-field,
+.search-button-field:focus-visible,
+.sd-card,
+.dropdown-menu {
+    border-radius: var(--hds-border-radius) !important;
+}
+
+/* 5. HDS Alerts / Admonitions (@layer hds-components `.usa-alert`):
+   Uses flat surface fill, 0px border-radius, no drop-shadow, 2px left accent
+   border (--hds-border-width-thick), and Inter semibold heading. */
+.admonition,
+div.admonition {
+    border-radius: var(--hds-border-radius);
+    background-color: var(--pst-color-surface);
+    box-shadow: none !important;
+    border-left-width: var(--hds-border-width-thick);
+}
+
+.admonition > .admonition-title,
+div.admonition > .admonition-title {
+    font-family: var(--hds-font-family-heading);
+    font-weight: var(--hds-font-weight-semibold);
+    letter-spacing: var(--hds-letter-spacing-neg-1);
+}
+
+/* 6. HDS Side Navigation (@layer hds-components `.usa-sidenav` & `.usa-in-page-nav`):
+   Direct port of HDS side-navigation mechanics onto Sphinx's LHS (.bd-sidebar-primary)
+   and RHS "Contents" (.bd-sidebar-secondary) navigation trees:
+   - Inter font family, 12px uppercase bold section headings
+   - 1px continuous vertical guide line on the outer <ul> container
+   - Transparent link backgrounds; dashed underline on :hover
+   - Active/current item marked by a 2px vertical NASA Blue bar on the left edge
+     overlapping the 1px outer guide line (`margin-left: -1px`)
+   - Nested sublists indent link text via padding-left while keeping their 2px
+     active marker aligned on the outer 1px vertical guide line
+   - Parent items suppress their active bar when a child item is active
+     (`.usa-sidenav__item:has(.usa-sidenav__sublist .usa-current)>a.usa-current:after{display:none}`) */
+.bd-sidebar-primary,
+.bd-sidebar-secondary {
+    font-family: var(--hds-font-family-heading);
+}
+
+/* Use `nav.bd-links p.caption` (specificity 0, 3, 2) so this rule outranks
+   `pydata-sphinx-theme.css`'s `nav.bd-links p.caption` (specificity 0, 2, 2). */
+.bd-sidebar-primary nav.bd-links p.caption,
+.bd-sidebar-secondary .onthispage {
+    font-family: var(--hds-font-family-heading);
+    font-size: var(--hds-font-size-3xs);
+    font-weight: var(--hds-font-weight-bold);
+    line-height: var(--hds-line-height-6);
+    letter-spacing: var(--hds-letter-spacing-1);
+    text-transform: uppercase;
+    color: var(--pst-color-text-base);
+}
+
+/* Outer 1px vertical guide line (`.usa-sidenav` & `.usa-in-page-nav__list`) */
+.bd-sidebar-primary nav.bd-links ul.bd-sidenav,
+.bd-sidebar-secondary .page-toc > ul.nav {
+    border-left: var(--hds-border-width-thin) solid var(--pst-color-border);
+    padding-left: 0;
+}
+
+/* Nested sublists: remove extra ul indentation/borders so child <a> elements
+   remain flush with the outer 1px vertical guide line */
+.bd-sidebar-primary nav.bd-links ul.bd-sidenav ul,
+.bd-sidebar-secondary .page-toc ul ul.nav {
+    border-left: none;
+    padding-left: 0;
+}
+
+/* Default side-navigation link state (`.usa-sidenav a:not(.usa-button)`) */
+.bd-sidebar-primary nav.bd-links li > a,
+.bd-sidebar-secondary .page-toc .nav-link {
+    font-weight: var(--hds-font-weight-normal);
+    letter-spacing: var(--hds-letter-spacing-1);
+    color: var(--pst-color-text-base);
+    background-color: transparent;
+    border-left: var(--hds-border-width-thick) solid transparent;
+    margin-left: calc(-1 * var(--hds-border-width-thin));
+    padding: 2px 2px 2px 0.75rem;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+/* Nested sublist text indentation (`.usa-sidenav__sublist a:not(.usa-button)`) */
+.bd-sidebar-primary nav.bd-links li.toctree-l2 > a,
+.bd-sidebar-secondary .page-toc li.toc-h3 > .nav-link {
+    padding-left: 1.5rem;
+}
+
+.bd-sidebar-primary nav.bd-links li.toctree-l3 > a,
+.bd-sidebar-secondary .page-toc li.toc-h4 > .nav-link {
+    padding-left: 2.25rem;
+}
+
+/* Hover state: transparent fill + dashed underline (`.usa-sidenav a:hover`) */
+.bd-sidebar-primary nav.bd-links li > a:hover,
+.bd-sidebar-secondary .page-toc .nav-link:hover {
+    background-color: transparent;
+    color: var(--pst-color-heading);
+    text-decoration-line: underline;
+    text-decoration-style: dashed;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.25rem;
+}
+
+/* Active/current link state: 2px NASA Blue left bar, normal weight, no block fill
+   (`.usa-sidenav a.usa-current` & `.usa-sidenav a.usa-current:after`) */
+.bd-sidebar-primary nav.bd-links li.current > a,
+.bd-sidebar-primary nav.bd-links li > a.current,
+.bd-sidebar-primary nav.bd-links li > a.active,
+.bd-sidebar-secondary .page-toc .nav-link.active {
+    color: var(--pst-color-text-base);
+    font-weight: var(--hds-font-weight-normal);
+    background-color: transparent;
+    border-left: var(--hds-border-width-thick) solid var(--pst-color-primary);
+    box-shadow: none;
+}
+
+/* When a child page in a sublist is active, suppress the parent item's 2px bar
+   (`.usa-sidenav__item:has(.usa-sidenav__sublist .usa-current)>a.usa-current:after{display:none}`) */
+.bd-sidebar-primary nav.bd-links li.current:has(ul .current) > a {
+    border-left-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Section C: HEASARC Tutorials Theme Customizations (using HDS tokens)
+   -------------------------------------------------------------------------- */
+
+/* 1. Persistent HDS Dark-Palette Primary LHS Sidebar (.bd-sidebar-primary):
+   Applies HDS `.hds-palette-dark` tokens (`--hds-color-carbon-90` #17171b surface,
+   `--hds-color-spacesuit-white` text, `--hds-color-carbon-60` 1px guide line,
+   and `--hds-color-nasa-blue` 2px active marker) to the LHS sidebar in both
+   light and dark modes so the white-text HEASARC logo is always legible. */
+.bd-sidebar-primary {
+    background-color: var(--hds-color-carbon-90) !important;
+    color: var(--hds-color-spacesuit-white);
+    border-right: var(--hds-border-width-thin) solid var(--hds-color-carbon-70);
+}
+
+.bd-sidebar-primary .navbar-brand,
+.bd-sidebar-primary .navbar-brand .logo__title {
+    color: var(--hds-color-spacesuit-white) !important;
+}
+
+/* LHS Sidebar Search Input styled with HDS dark palette tokens */
+.bd-sidebar-primary .search-button-field {
+    background-color: var(--hds-color-carbon-80);
+    color: var(--hds-color-carbon-20);
+    border: var(--hds-border-width-thin) solid var(--hds-color-carbon-60);
+}
+
+.bd-sidebar-primary .search-button-field:hover {
+    border-color: var(--hds-color-nasa-blue);
+    color: var(--hds-color-spacesuit-white);
+}
+
+.bd-sidebar-primary .search-button__kbd-shortcut kbd {
+    background-color: var(--hds-color-carbon-70);
+    color: var(--hds-color-carbon-20);
+    border-color: var(--hds-color-carbon-60);
+}
+
+/* LHS Sidebar Section Captions (`--hds-palette-muted: #b9b9bb` in .hds-palette-dark).
+   Uses `.bd-sidebar-primary nav.bd-links p.caption` (specificity 0, 3, 2) to beat
+   `nav.bd-links p.caption` (0, 2, 2) in `pydata-sphinx-theme.css`. */
+.bd-sidebar-primary nav.bd-links p.caption {
+    color: var(--hds-color-carbon-30);
+    border-top: var(--hds-border-width-thin) solid var(--hds-color-carbon-70);
+    padding-top: var(--hds-spacing-2);
+}
+
+/* LHS Sidebar 1px vertical guide line (`--hds-palette-border: #58585b` in .hds-palette-dark) */
+.bd-sidebar-primary nav.bd-links ul.bd-sidenav {
+    border-left-color: var(--hds-color-carbon-60);
+}
+
+/* LHS Sidebar Links: white text (`--hds-palette-text: #fff` in .hds-palette-dark) */
+.bd-sidebar-primary nav.bd-links li > a {
+    color: var(--hds-color-spacesuit-white);
+}
+
+/* LHS Sidebar Hover: white text + dashed carbon-30 underline
+   (`--hds-palette-link-underline: #b9b9bb` in .hds-palette-dark) */
+.bd-sidebar-primary nav.bd-links li > a:hover {
+    color: var(--hds-color-spacesuit-white);
+    text-decoration-color: var(--hds-color-carbon-30);
+}
+
+/* LHS Sidebar Active/Current Link: white text + 2px NASA Blue left marker */
+.bd-sidebar-primary nav.bd-links li.current > a,
+.bd-sidebar-primary nav.bd-links li > a.current,
+.bd-sidebar-primary nav.bd-links li > a.active {
+    color: var(--hds-color-spacesuit-white);
+    border-left-color: var(--hds-color-nasa-blue);
+}
+
+/* Suppress parent item's 2px NASA Blue marker when a nested child page is active */
+.bd-sidebar-primary nav.bd-links li.current:has(ul .current) > a {
+    border-left-color: transparent;
+}
+
+/* LHS Sidebar Chevron Toggles & Bottom Repository/Issue Icon Links */
+.bd-sidebar-primary li.has-children > details > summary .toctree-toggle {
+    color: var(--hds-color-carbon-20);
+}
+
+.bd-sidebar-primary li.has-children > details > summary .toctree-toggle:hover {
+    color: var(--hds-color-spacesuit-white);
+}
+
+.bd-sidebar-primary .navbar-icon-links .nav-link {
+    color: var(--hds-color-carbon-20);
+}
+
+.bd-sidebar-primary .navbar-icon-links .nav-link:hover {
+    color: var(--hds-color-nasa-blue-tint);
+}
+
+/* 2. Previous / Next Footer Buttons:
+   Adapts HDS `.hds-btn--primary` (circular NASA Red icon badge with white arrow,
+   DM Mono uppercase overline subtitle, and bold Inter title with dashed hover
+   underline) without a surrounding bounding box.
+   Also applies horizontal padding to `.prev-next-footer` (`2rem` / `--hds-spacing-4`,
+   or `1rem` / `--hds-spacing-2` below 768px) to match `.bd-article` in
+   `sphinx-book-theme.css` so the lower-left Previous button aligns with the
+   article body rather than touching `.bd-sidebar-primary`. */
+.bd-main .bd-content .bd-article-container .prev-next-footer {
+    padding-left: var(--hds-spacing-4);
+    padding-right: var(--hds-spacing-4);
+}
+
+@media (max-width: 768px) {
+    .bd-main .bd-content .bd-article-container .prev-next-footer {
+        padding-left: var(--hds-spacing-2);
+        padding-right: var(--hds-spacing-2);
+    }
+}
+
+.prev-next-area a.left-prev,
+.prev-next-area a.right-next {
+    border: none;
+    padding: var(--hds-spacing-1) 0;
+    font-family: var(--hds-font-family-heading);
+    text-decoration: none !important;
+    background-image: none !important;
+    background-color: transparent;
+    color: var(--pst-color-heading);
+    align-items: center;
+    gap: var(--hds-spacing-1-5);
+}
+
+.prev-next-area a.left-prev > svg,
+.prev-next-area a.right-next > svg {
+    background-color: var(--hds-color-nasa-red);
+    color: var(--hds-color-spacesuit-white);
+    padding: 0.35rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease;
+}
+
+.prev-next-area a.left-prev:hover > svg,
+.prev-next-area a.right-next:hover > svg {
+    background-color: var(--hds-color-nasa-red-shade);
+}
+
+.prev-next-area .prev-next-subtitle {
+    font-family: var(--hds-font-family-code);
+    font-size: var(--hds-font-size-3xs);
+    letter-spacing: var(--hds-letter-spacing-2);
+    text-transform: uppercase;
+    color: var(--pst-color-text-muted);
+}
+
+.prev-next-area .prev-next-title {
+    font-family: var(--hds-font-family-heading);
+    font-weight: var(--hds-font-weight-bold);
+    letter-spacing: var(--hds-letter-spacing-neg-1);
+    color: var(--pst-color-heading);
+}
+
+.prev-next-area a.left-prev:hover .prev-next-title,
+.prev-next-area a.right-next:hover .prev-next-title {
+    text-decoration-line: underline;
+    text-decoration-style: dashed;
+    text-underline-offset: 0.25rem;
+}
+
 /* Basic table styling for readability */
 .author-table {
     border-collapse: collapse;
@@ -86,27 +602,26 @@
     margin-bottom: -1.0rem;
 }
 
-/* Styling for beta announcement banner */
-/*.beta-banner {*/
-/*    background-color: #EB9602;*/
-/*    color: #000;*/
-/*    text-align: center;*/
-/*    font-weight: bold;*/
-/*    padding: 1px;*/
-/*    }*/
-
-/* Target the theme's container directly */
+/* 3. Beta Announcement Banner (.bd-header-announcement):
+   Uses HDS International Orange (`--hds-color-international-orange`) with
+   Carbon Black text (`--hds-color-carbon-black`), and overrides
+   `pydata-sphinx-theme.css`'s default `min-height: 3rem` so the banner
+   renders as a compact strip. */
 .bd-header-announcement {
-    background-color: #EB9602 !important;
-    color: #000 !important;
+    background-color: var(--hds-color-international-orange, #EB9602) !important;
+    color: var(--hds-color-carbon-black, #000) !important;
+    font-family: var(--hds-font-family-heading);
+    font-size: var(--hds-font-size-2xs);
+    line-height: var(--hds-line-height-5);
+    min-height: 0 !important;
     border: none;
-    padding: 0 !important; /* Forces the child .beta-banner to fill the space */
+    padding: var(--hds-spacing-0-5) var(--hds-spacing-2) !important;
 }
 
-/* Style the text inside (or keep using your beta-banner class for text weight) */
 .bd-header-announcement .beta-banner {
-    font-weight: bold;
+    font-weight: var(--hds-font-weight-semibold);
     text-align: center;
-    padding: 5px 0; /* Add vertical padding here if needed */
+    margin: 0;
+    padding: 0;
     display: block;
 }
