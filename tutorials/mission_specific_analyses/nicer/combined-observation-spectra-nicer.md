@@ -6,7 +6,7 @@ authors:
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
 - name: NICER Team
-  affiliations: [NASA Goddard]
+  affiliations: ['NASA Goddard']
 date: '2026-12-09'
 execution:
   cal-files:
