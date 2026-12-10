@@ -1,4 +1,4 @@
-sphinx
-sphinx-book-theme
-sphinx-copybutton
-myst-nb
+sphinx>=9.0,<10.0
+sphinx-book-theme>=1.0,<2.0
+sphinx-copybutton>=0.5,<1.0
+myst-nb>=1.0,<2.0

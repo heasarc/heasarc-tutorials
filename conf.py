@@ -166,8 +166,9 @@ html_css_files = [
 ]
 
 # Registering custom JS files
-#  1. Adds a surface level password-unlocked screen over the website
-html_js_files = []
+#  1. hds-init.js syncs HDS data-hds-palette with PyData data-theme and sets
+#     versioned HDS asset CSS variables from hds_version.
+html_js_files = ['hds-init.js']
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.

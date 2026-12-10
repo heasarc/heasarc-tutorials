@@ -263,7 +263,7 @@ jobs:
       - run:
           name: Create the Sphinx build environment
           command: |
-            micromamba create -n build_docs -y -c conda-forge sphinx sphinx-book-theme sphinx-copybutton myst-nb
+            micromamba create -n build_docs -y -c conda-forge "sphinx>=9.0,<10.0" "sphinx-book-theme>=1.0,<2.0" "sphinx-copybutton>=0.5,<1.0" "myst-nb>=1.0,<2.0"
 
       # To ensure that the build environment can activate the HEASoft, CIAO, etc. kernels when required
       - run:

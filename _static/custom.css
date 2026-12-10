@@ -7,7 +7,8 @@
    - Section A (Tier 1 Token Bridge): Maps HDS CSS custom properties (--hds-*)
      to PyData/Sphinx-Book-Theme variables (--pst-*) for light and dark modes.
    - Section B (Tier 2 HDS Component & Prose Plumbing): Direct ports of rules
-     from @layer hds-global-styles and @layer hds-components in hds.min.css
+     from @layer hds-base (compiled from _hds-tokens.scss and
+     _hds-global-styles.scss) and @layer hds-components in hds.min.css
      onto Sphinx/MyST-NB DOM selectors.
    - Section C (HEASARC Tutorials Theme Customizations): Intentional project
      styling choices built with HDS tokens (persistent HDS-dark LHS sidebar,
@@ -20,7 +21,7 @@
 
 :root,
 html {
-    /* HDS Typography (@layer hds-tokens):
+    /* HDS Typography (@layer hds-base / _hds-tokens.scss):
        - Headings & UI: Inter (--hds-font-family-heading)
        - Body copy: Public Sans Web (--hds-font-family-body)
        - Code & metadata: DM Mono (--hds-font-family-code) */
@@ -47,7 +48,7 @@ html {
     --mystnb-scrollbar-thumb-border-radius: var(--hds-border-radius);
 }
 
-/* HDS Heading Typography (@layer hds-global-styles):
+/* HDS Heading Typography (@layer hds-base / _hds-global-styles.scss):
    Applies HDS negative letter-spacing and tight line-heights to h1-h6 */
 h1, .h1 {
     letter-spacing: var(--hds-letter-spacing-neg-3);
@@ -82,7 +83,7 @@ body {
 }
 
 /* Light Mode Palette: Maps .hds-palette-white / .hds-palette-light tokens
-   from @layer hds-tokens onto PyData Sphinx Theme light mode */
+   from @layer hds-base (_hds-tokens.scss) onto PyData Sphinx Theme light mode */
 html[data-theme="light"] {
     /* Brand & Interactive Colors */
     --pst-color-primary: var(--hds-color-nasa-blue);
@@ -118,56 +119,12 @@ html[data-theme="light"] {
     --pst-color-success: var(--hds-color-active-green);
 }
 
-/* Dark Mode Palette: Maps .hds-palette-dark tokens from @layer hds-tokens
-   onto PyData Sphinx Theme dark mode, and activates HDS's own
-   --hds-palette-* dark custom properties (which HDS scopes to
-   .hds-palette-dark / [data-hds-palette="dark"]) so native HDS rules
-   automatically switch to dark mode alongside Sphinx's html[data-theme="dark"]. */
+/* Dark Mode Palette: Maps .hds-palette-dark tokens from @layer hds-base
+   (_hds-tokens.scss) onto PyData Sphinx Theme dark mode.
+   Note: HDS's own `--hds-palette-*` dark custom properties are activated
+   natively in `hds.min.css` (`[data-hds-palette="dark"]`) via `_static/hds-init.js`,
+   which syncs `data-hds-palette` with `data-theme` on `<html>`. */
 html[data-theme="dark"] {
-    /* HDS .hds-palette-dark Custom Properties (@layer hds-tokens) */
-    --hds-palette-bg: #17171b;
-    --hds-palette-heading: #fff;
-    --hds-palette-text: #fff;
-    --hds-palette-muted: #b9b9bb;
-    --hds-palette-border: #58585b;
-    --hds-palette-link-text: #fff;
-    --hds-palette-link-underline: #b9b9bb;
-    --hds-palette-link-arrow: #959599;
-    --hds-palette-marker: #288bff;
-    --hds-palette-blockquote-icon: #fff;
-    --hds-palette-code: #288bff;
-    --hds-palette-btn-primary-bg: #f64137;
-    --hds-palette-btn-primary-bg-hover: #b60109;
-    --hds-palette-btn-secondary-bg: #1c67e3;
-    --hds-palette-btn-secondary-bg-hover: #0b3d91;
-    --hds-palette-btn-filled-text: #fff;
-    --hds-palette-btn-disabled-bg: #77777a;
-    --hds-palette-btn-disabled-stroke: #77777a;
-    --hds-palette-btn-disabled-text: #58585b;
-    --hds-palette-control-fill: #1c67e3;
-    --hds-palette-control-text: #d1d1d1;
-    --hds-palette-control-stroke: #288bff;
-    --hds-palette-control-border: #58585b;
-    --hds-palette-utility-fill: #000;
-    --hds-palette-utility-stroke: #58585b;
-    --hds-palette-utility-icon: #fff;
-    --hds-palette-utility-hover-fill: #000;
-    --hds-palette-utility-hover-stroke: #f6f6f6;
-    --hds-palette-utility-disabled-stroke: #2e2e32;
-    --hds-palette-icon: #fff;
-    --hds-palette-social-fill: #58585b;
-    --hds-palette-social-icon: #f6f6f6;
-    --hds-palette-social-hover-fill: #77777a;
-    --hds-palette-focus: #b9b9bb;
-    --hds-palette-focus-bold: #b9b9bb;
-    --hds-palette-focus-subtle: #959599;
-    --hds-palette-focus-minimal: #2e2e32;
-    --hds-palette-input-bg: #000;
-    --hds-palette-disabled: #58585b;
-    --hds-palette-disabled-bg: #17171b;
-    --hds-palette-error-indicator: #ff5c52;
-    --hds-palette-error-text: #ff5c52;
-
     /* Brand & Interactive Colors */
     --pst-color-primary: var(--hds-color-nasa-blue-tint);
     --pst-color-primary-highlight: var(--hds-color-nasa-blue);
@@ -205,11 +162,12 @@ html[data-theme="dark"] {
    Section B: Tier 2 HDS Component & Prose Plumbing
    -------------------------------------------------------------------------- */
 
-/* 1. HDS Prose & External Links (@layer hds-global-styles `a:not(:has(>img,>svg))`
+/* 1. HDS Prose & External Links (@layer hds-base `a:not(:has(>img,>svg))`
       & @layer hds-components `.usa-link--external:after`):
    - Renders a 1px repeating dotted underline by default that turns into a
      solid 1px underline on hover. Scoped to .bd-article prose links.
-   - Appends HDS's diagonal external-link arrow mask (`arrow-line-diagonal.svg`)
+   - Appends HDS's diagonal external-link arrow mask (`arrow-line-diagonal.svg`,
+     resolved dynamically via `--hds-icon-external-arrow` in `hds-init.js`)
      to Sphinx external links (`a.external`). */
 .bd-article a:not(.headerlink):not(.btn):not([class*="sd-btn"]):not(.nav-link):not(.toc-link):not(.footnote-reference):not(:has(> img, > svg)) {
     text-decoration: none;
@@ -239,8 +197,8 @@ html[data-theme="dark"] {
     margin: 0 0 0 2px;
     padding-left: 1.75ex;
     vertical-align: baseline;
-    -webkit-mask-image: url("hds-v0.10.0/assets/img/hds-icons/arrow-line-diagonal.svg"), linear-gradient(transparent, transparent);
-    mask-image: url("hds-v0.10.0/assets/img/hds-icons/arrow-line-diagonal.svg"), linear-gradient(transparent, transparent);
+    -webkit-mask-image: var(--hds-icon-external-arrow), linear-gradient(transparent, transparent);
+    mask-image: var(--hds-icon-external-arrow), linear-gradient(transparent, transparent);
     -webkit-mask-size: 0.75em;
     mask-size: 0.75em;
     -webkit-mask-position: center;
@@ -249,7 +207,7 @@ html[data-theme="dark"] {
     mask-repeat: no-repeat;
 }
 
-/* 2. HDS List Markers (@layer hds-global-styles `li::marker` & `ol li::marker`):
+/* 2. HDS List Markers (@layer hds-base `li::marker` & `ol li::marker`):
    Colors unordered and ordered list markers in NASA Blue (--hds-palette-marker)
    and renders ordered list numerals in DM Mono (--hds-font-family-code). */
 .bd-article ul > li::marker {
@@ -351,7 +309,7 @@ div.admonition > .admonition-title {
     letter-spacing: var(--hds-letter-spacing-neg-1);
 }
 
-/* 6. HDS Figure & Table Captions (@layer hds-global-styles `figcaption` &
+/* 6. HDS Figure & Table Captions (@layer hds-base `figcaption` &
       @layer hds-components `.hds-caption`):
    Applies Public Sans `0.75rem` (`--hds-font-size-3xs`), `1.35` line-height,
    `0.025em` letter-spacing, muted color (`--hds-palette-muted`), and `0.5rem`
@@ -369,7 +327,7 @@ div.admonition > .admonition-title {
     margin-block-start: var(--hds-spacing-1);
 }
 
-/* 7. HDS Horizontal Rule / Divider (@layer hds-global-styles `hr`):
+/* 7. HDS Horizontal Rule / Divider (@layer hds-base `hr`):
    Applies 1px solid `--hds-palette-border` with `2rem` (`--hds-spacing-4`)
    vertical margin and full opacity (overriding Bootstrap's `opacity: 0.25`). */
 .bd-article hr {
