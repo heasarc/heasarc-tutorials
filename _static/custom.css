@@ -98,10 +98,18 @@ html {
        `_hds-tokens.scss`):
        - `--hds-font-family-body`:    "Public Sans Web" (used for body paragraphs)
        - `--hds-font-family-heading`: "Inter"           (used for headings & UI menus)
-       - `--hds-font-family-code`:    "DM Mono"         (used for code blocks & labels) */
+       - `--hds-font-family-code`:    "DM Mono"         (HDS's "Numbers & Labels" font)
+       NOTE ON CODE FONT: HDS designed `--hds-font-family-code` ("DM Mono") for
+       short uppercase UI labels and numbers rather than multi-line programming
+       code blocks (it lacks a true bold weight, lacks Greek/math glyphs, and has
+       stylized cursive glyphs like 'f'). Therefore, we keep PyData Sphinx Theme's
+       native system programming font stack (`--pst-font-family-monospace-system`:
+       `ui-monospace, "Cascadia Code", "Source Code Pro", "Menlo", "Consolas",
+       "DejaVu Sans Mono", monospace`) for `--pst-font-family-monospace`, while
+       leaving `--hds-font-family-code` available for HDS UI labels and list numbers. */
     --pst-font-family-base: var(--hds-font-family-body);
     --pst-font-family-heading: var(--hds-font-family-heading);
-    --pst-font-family-monospace: var(--hds-font-family-code);
+    --pst-font-family-monospace: var(--pst-font-family-monospace-system);
     --pst-font-weight-heading: var(--hds-font-weight-bold);
     --pst-admonition-font-weight-heading: var(--hds-font-weight-semibold);
     --pst-sidebar-header-font-weight: var(--hds-font-weight-semibold);
@@ -160,7 +168,43 @@ h6, .h6 {
     font-weight: var(--hds-font-weight-semibold);
 }
 
-/* 5. Fix for Sticky Sidebars (`body { overflow-x: visible }`)
+/* 5. Code & Monospace Resets (`code, kbd, pre, samp` and `pre[tabindex]`)
+   WHY THIS IS NEEDED:
+   a) Character spacing (`letter-spacing: normal`):
+      In `hds.min.css` (`@layer hds-base` / `_content-rules.scss`), HDS applies
+      `letter-spacing: 0.1em` to `code, pre` to match a decorative 11px Figma label
+      style. Because `pydata-sphinx-theme.css` does not set `letter-spacing` on
+      `code` or `pre`, that `0.1em` gap leaks through onto all inline code and
+      multi-line Python code cells, stretching characters unnaturally wide.
+      Resetting `letter-spacing: normal` restores standard coding spacing.
+   b) Focus ring suppression on code blocks (`pre[tabindex]:focus-visible`):
+      Sphinx adds `tabindex="0"` to every `<pre>` code block so keyboard users can
+      scroll horizontally. HDS Core (`@layer hds-base`) attaches a 1px dashed focus
+      ring (`[tabindex]:focus-visible::before`) to every element with a `tabindex`
+      attribute, which causes a dashed box to appear around an entire code cell
+      whenever a user clicks inside it to select or copy code. Hiding `::before`
+      on focused `<pre>` elements removes that box while keeping HDS focus rings
+      on interactive controls (links, buttons, search bars, and sidebars). */
+code,
+kbd,
+pre,
+samp {
+    font-family: var(--pst-font-family-monospace);
+    letter-spacing: normal;
+}
+
+pre[tabindex]:focus-visible,
+.highlight pre:focus-visible {
+    outline: none;
+}
+
+pre[tabindex]:focus-visible::before,
+.highlight pre:focus-visible::before {
+    content: none;
+    display: none;
+}
+
+/* 6. Fix for Sticky Sidebars (`body { overflow-x: visible }`)
    WHY THIS IS NEEDED:
    `hds.min.css` bundles USWDS (`@layer uswds`), which sets `body { overflow-x: hidden }`.
    In CSS, setting `overflow-x: hidden` on `<body>` breaks `position: sticky` on
@@ -171,7 +215,7 @@ body {
     overflow-x: visible;
 }
 
-/* 6. Light Mode Color Palette (`html[data-theme="light"]`)
+/* 7. Light Mode Color Palette (`html[data-theme="light"]`)
    When the user selects Light Mode in Sphinx, `<html>` has `data-theme="light"`.
    Here we map HDS's light palette tokens (`--hds-color-*` from `@layer hds-base` /
    `_hds-tokens.scss`) onto Sphinx's `--pst-color-*` variables:
@@ -215,7 +259,7 @@ html[data-theme="light"] {
     --pst-color-success: var(--hds-color-active-green);
 }
 
-/* 7. Dark Mode Color Palette (`html[data-theme="dark"]`)
+/* 8. Dark Mode Color Palette (`html[data-theme="dark"]`)
    When the user selects Dark Mode in Sphinx, `<html>` has `data-theme="dark"`.
    At the same time, `_static/hds-init.js` automatically sets
    `data-hds-palette="dark"` on `<html>`, which turns on HDS's own internal
@@ -231,7 +275,6 @@ html[data-theme="dark"] {
     --pst-color-primary-highlight: var(--hds-color-nasa-blue);
     --pst-color-primary-bg: #06245d;
     --pst-color-secondary: var(--hds-color-nasa-red-tint);
-    --pst-color-secondary-highlight: var(--hds-color-nasa-red);
     --pst-color-secondary-highlight: var(--hds-color-nasa-red);
     --pst-color-secondary-bg: #4e111b;
     --pst-color-accent: var(--hds-color-nasa-red-tint);
