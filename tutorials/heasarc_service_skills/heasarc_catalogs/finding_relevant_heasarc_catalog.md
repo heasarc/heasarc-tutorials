@@ -48,7 +48,7 @@ image and the 'small' server with 8GB RAM/ 2 cores.
 ## Imports
 
 ```{code-cell} python
-# Loading astroquery's HEASARC submodule
+# Loading Astroquery's HEASARC submodule
 from astroquery.heasarc import Heasarc
 ```
 
