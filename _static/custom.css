@@ -287,7 +287,8 @@ html[data-theme="dark"] {
      `class="reference external"` to links pointing outside the tutorial site.
      This rule appends a small northeast diagonal arrow icon after external text
      links using a CSS mask (`var(--hds-icon-external-arrow)`, which `hds-init.js`
-     points at `arrow-line-diagonal.svg` inside the vendored HDS directory).
+     points at `arrow-line-diagonal.svg` inside the vendored HDS directory, with
+     an inline SVG data-URI fallback of the same arrow if JS is disabled).
      Using `mask-image` + `background-color: var(--hds-palette-link-arrow)` allows
      the SVG arrow color to change automatically between light and dark modes. */
 .bd-article a:not(.headerlink):not(.btn):not([class*="sd-btn"]):not(.nav-link):not(.toc-link):not(.footnote-reference):not(:has(> img, > svg)) {
@@ -318,8 +319,8 @@ html[data-theme="dark"] {
     margin: 0 0 0 2px;
     padding-left: 1.75ex;
     vertical-align: baseline;
-    -webkit-mask-image: var(--hds-icon-external-arrow), linear-gradient(transparent, transparent);
-    mask-image: var(--hds-icon-external-arrow), linear-gradient(transparent, transparent);
+    -webkit-mask-image: var(--hds-icon-external-arrow, url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-2%20-2%2024%2024%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22m3.774%2017.916%2011.14-11.14.232%207.027%202.289.076-.364-10.95-10.95-.364.076%202.29%207.028.231-11.14%2011.14z%22%2F%3E%3C%2Fsvg%3E")), linear-gradient(transparent, transparent);
+    mask-image: var(--hds-icon-external-arrow, url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-2%20-2%2024%2024%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22m3.774%2017.916%2011.14-11.14.232%207.027%202.289.076-.364-10.95-10.95-.364.076%202.29%207.028.231-11.14%2011.14z%22%2F%3E%3C%2Fsvg%3E")), linear-gradient(transparent, transparent);
     -webkit-mask-size: 0.75em;
     mask-size: 0.75em;
     -webkit-mask-position: center;
