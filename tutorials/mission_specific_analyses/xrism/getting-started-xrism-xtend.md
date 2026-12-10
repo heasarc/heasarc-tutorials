@@ -1142,7 +1142,7 @@ will do what it says on the tin and download the files. We can also specify whic
 platform to pull the observations from, and in this case we select the HEASARC AWS S3 bucket:
 
 ```{code-cell} python
-Heasarc.download_data(data_links, "aws", ROOT_DATA_DIR)
+Heasarc.download_data(data_links, host="aws", location=ROOT_DATA_DIR)
 ```
 
 ```{note}
