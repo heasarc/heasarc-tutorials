@@ -26,7 +26,8 @@
         in sync with Sphinx's light/dark toggle (`data-theme="light"` or `"dark"`)
         on the root `<html>` tag.
      2. Reads the versioned HDS stylesheet path injected by `conf.py` and defines
-        the `--hds-icon-external-arrow` CSS variable so this file never has to
+        the `--hds-icon-*` CSS variables (for example, `--hds-icon-external-arrow`,
+        `--hds-icon-download`, `--hds-icon-menu`, etc.) so this file never has to
         hardcode the HDS version number (e.g. `hds-v0.10.0`).
 
    QUICK CSS GLOSSARY (HOW TO READ THIS FILE):
@@ -586,6 +587,14 @@ div.admonition > .admonition-title {
     color: var(--pst-color-text-base);
 }
 
+/* Remove PyData Sphinx Theme's default outer left border on the right-hand
+   sidebar wrapper (`.sidebar-secondary-item` in `pydata-sphinx-theme.css`),
+   which otherwise draws a second, longer vertical line to the left of both
+   the "CONTENTS" heading and the HDS guide line on `ul.nav` below. */
+.bd-sidebar-secondary .sidebar-secondary-item {
+    border-left: none;
+}
+
 /* Outer 1px continuous vertical guide line along the left edge of the nav list */
 .bd-sidebar-primary nav.bd-links ul.bd-sidenav,
 .bd-sidebar-secondary .page-toc > ul.nav {
@@ -785,9 +794,19 @@ div.admonition > .admonition-title {
    - Remaining `.prev-next-area` rules: Style the Previous/Next links after
      HDS's primary directional button pattern (`.hds-btn--primary`) without an
      outer border box:
-     * The `<svg>` arrow icon is placed inside a circular NASA Red badge
+     * The icon element (`> :is(i, svg)`) forms the circular NASA Red badge
        (`border-radius: 9999px`, `background-color: var(--hds-color-nasa-red)`)
        that darkens to `--hds-color-nasa-red-shade` (`#b60109`) on hover.
+       Its default FontAwesome glyph is hidden (`::before { content: none }` and
+       `> * { display: none }`).
+     * A paired pseudo-element (`a.left-prev::before` / `a.right-next::after`)
+       is overlaid on the exact same `1.75rem x 1.75rem` circle using a matching
+       negative margin (`calc(-1.75rem - var(--hds-spacing-1-5))`) and renders
+       HDS's left/right chevron (`arrow-chevron-left.svg` / `arrow-chevron-right.svg`)
+       in Spacesuit White (`#fff`) via CSS `mask-image`.
+       (Why two layered boxes? Because a CSS `mask-image` masks the entire element
+       it is placed on — if applied directly to the red circle element, the mask
+       would clip away the circle and leave only a red chevron.)
      * The "PREVIOUS" / "NEXT" label (`.prev-next-subtitle`) uses HDS's monospace
        font ("DM Mono") in uppercase.
      * The page title (`.prev-next-title`) uses bold "Inter" and gains a dashed
@@ -817,11 +836,11 @@ div.admonition > .admonition-title {
     gap: var(--hds-spacing-1-5);
 }
 
-.prev-next-area a.left-prev > svg,
-.prev-next-area a.right-next > svg {
+.prev-next-area a.left-prev > :is(i, svg),
+.prev-next-area a.right-next > :is(i, svg) {
     background-color: var(--hds-color-nasa-red);
     color: var(--hds-color-spacesuit-white);
-    padding: 0.35rem;
+    padding: 0;
     width: 1.75rem;
     height: 1.75rem;
     border-radius: 9999px;
@@ -829,8 +848,49 @@ div.admonition > .admonition-title {
     transition: background-color 0.15s ease;
 }
 
-.prev-next-area a.left-prev:hover > svg,
-.prev-next-area a.right-next:hover > svg {
+.prev-next-area a.left-prev > :is(i, svg)::before,
+.prev-next-area a.right-next > :is(i, svg)::before {
+    content: none !important;
+}
+
+.prev-next-area a.left-prev > svg > *,
+.prev-next-area a.right-next > svg > * {
+    display: none !important;
+}
+
+.prev-next-area a.left-prev::before,
+.prev-next-area a.right-next::after {
+    content: "";
+    display: inline-block;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    pointer-events: none;
+    background-color: var(--hds-color-spacesuit-white);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: 55%;
+    mask-size: 55%;
+}
+
+.prev-next-area a.left-prev::before {
+    margin-right: calc(-1.75rem - var(--hds-spacing-1-5));
+    z-index: 1;
+    -webkit-mask-image: var(--hds-icon-chevron-left);
+    mask-image: var(--hds-icon-chevron-left);
+}
+
+.prev-next-area a.right-next::after {
+    margin-left: calc(-1.75rem - var(--hds-spacing-1-5));
+    z-index: 1;
+    -webkit-mask-image: var(--hds-icon-chevron-right);
+    mask-image: var(--hds-icon-chevron-right);
+}
+
+.prev-next-area a.left-prev:hover > :is(i, svg),
+.prev-next-area a.right-next:hover > :is(i, svg) {
     background-color: var(--hds-color-nasa-red-shade);
 }
 
@@ -975,4 +1035,163 @@ div.admonition > .admonition-title {
     margin: 0;
     padding: 0;
     display: block;
+}
+
+/* 6. HDS UI Icon Substitutions (`_static/hds-v{hds_version}/assets/img/hds-icons/`)
+   HDS Source: Official SVG icons from NASA HDS Core, resolved dynamically into
+   `--hds-icon-*` CSS variables by `_static/hds-init.js`.
+
+   HOW SPHINX RENDERS ICONS vs. HOW WE REPLACE THEM:
+   1. When Sphinx builds the static HTML files, each UI icon is written as a
+      FontAwesome `<i class="fa-solid fa-...">` or `<span class="fa-solid fa-...">`
+      tag, which initially displays a character from the FontAwesome webfont
+      using a `::before` pseudo-element.
+   2. When the page loads in the browser, PyData Sphinx Theme's bundled
+      `_static/scripts/fontawesome.js` script automatically replaces each `<i>`
+      or `<span>` tag in the live DOM with an inline `<svg class="svg-inline--fa fa-...">`
+      containing a `<path>` element.
+   3. Importantly, the `.fa-...` class name (e.g., `.fa-download`, `.fa-bars`,
+      `.fa-expand`) is preserved on BOTH the initial `<i>`/`<span>` tag and the
+      replaced `<svg class="svg-inline--fa">` tag.
+   4. To replace selected FontAwesome icons with NASA HDS icons cleanly at both
+      stages (without flashes or conflicts with `fontawesome.js`):
+      - `::before { content: none !important; }` hides the initial FontAwesome
+        webfont character before JavaScript runs.
+      - `> * { display: none !important; }` hides the inner `<path>` element
+        after `fontawesome.js` converts the tag into an `<svg>`.
+      - `background-color: currentColor !important;` combined with CSS `mask-image`
+        paints the HDS SVG silhouette using the parent button or heading's exact
+        text color (`currentColor`), so hover states and Light/Dark mode color
+        changes continue to work automatically.
+
+   WHICH ICONS ARE REPLACED HERE:
+   - Top-left sidebar collapse toggle (`.primary-toggle .fa-bars`)      -> `menu.svg`
+   - Top-right download dropdown button (`.dropdown-download-buttons`)  -> `download.svg`
+   - Download `.md` / `.ipynb` source item (`.btn-download-source-button`) -> `file-code.svg`
+   - Download `.pdf` item (`.btn-download-pdf-button`)                  -> `file-document.svg`
+   - Top-right fullscreen toggle (`.btn-fullscreen-button .fa-expand`)  -> `expand.svg`
+     (automatically switches to `collapse.svg` when `:fullscreen` is active)
+   - Search bar & modal icons (`.fa-magnifying-glass`)                  -> `search.svg`
+   - Left sidebar section expand/collapse chevrons (`.toctree-toggle`)  -> `arrow-chevron-down.svg`
+     (PyData's built-in `details[open]` rule automatically rotates this 180 deg)
+   - Right-hand "Contents" header & mobile toggle (`.fa-list`)          -> `list.svg`
+   - Floating "Back to top" button (`#pst-back-to-top .fa-arrow-up`)    -> `arrow-line-up.svg`
+   (Note: Previous/Next page button chevrons (`arrow-chevron-left.svg` and
+   `arrow-chevron-right.svg`) are styled in Section C.2 above, and external
+   prose link arrows (`arrow-line-diagonal.svg`) are styled in Section B.1.) */
+button.sidebar-toggle.primary-toggle .fa-bars,
+.dropdown-download-buttons > button.btn .fa-download,
+.dropdown-download-buttons .btn-download-source-button .fa-file,
+.dropdown-download-buttons .btn-download-pdf-button .fa-file-pdf,
+button.btn-fullscreen-button .fa-expand,
+.search-button-field .fa-magnifying-glass,
+.search-button__button .fa-magnifying-glass,
+form.bd-search .fa-magnifying-glass,
+.bd-sidebar-primary li.has-children > details > summary .toctree-toggle .fa-chevron-down,
+.bd-sidebar-secondary .onthispage .fa-list,
+button.sidebar-toggle.secondary-toggle .fa-list,
+#pst-back-to-top .fa-arrow-up {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    background-color: currentColor !important;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+button.sidebar-toggle.primary-toggle .fa-bars::before,
+.dropdown-download-buttons > button.btn .fa-download::before,
+.dropdown-download-buttons .btn-download-source-button .fa-file::before,
+.dropdown-download-buttons .btn-download-pdf-button .fa-file-pdf::before,
+button.btn-fullscreen-button .fa-expand::before,
+.search-button-field .fa-magnifying-glass::before,
+.search-button__button .fa-magnifying-glass::before,
+form.bd-search .fa-magnifying-glass::before,
+.bd-sidebar-primary li.has-children > details > summary .toctree-toggle .fa-chevron-down::before,
+.bd-sidebar-secondary .onthispage .fa-list::before,
+button.sidebar-toggle.secondary-toggle .fa-list::before,
+#pst-back-to-top .fa-arrow-up::before {
+    content: none !important;
+}
+
+button.sidebar-toggle.primary-toggle .fa-bars > *,
+.dropdown-download-buttons > button.btn .fa-download > *,
+.dropdown-download-buttons .btn-download-source-button .fa-file > *,
+.dropdown-download-buttons .btn-download-pdf-button .fa-file-pdf > *,
+button.btn-fullscreen-button .fa-expand > *,
+.search-button-field .fa-magnifying-glass > *,
+.search-button__button .fa-magnifying-glass > *,
+form.bd-search .fa-magnifying-glass > *,
+.bd-sidebar-primary li.has-children > details > summary .toctree-toggle .fa-chevron-down > *,
+.bd-sidebar-secondary .onthispage .fa-list > *,
+button.sidebar-toggle.secondary-toggle .fa-list > *,
+#pst-back-to-top .fa-arrow-up > * {
+    display: none !important;
+}
+
+/* Primary (left) sidebar collapse menu button (`menu.svg`) */
+button.sidebar-toggle.primary-toggle .fa-bars {
+    -webkit-mask-image: var(--hds-icon-menu);
+    mask-image: var(--hds-icon-menu);
+}
+
+/* Top-right Download dropdown button (`download.svg`) */
+.dropdown-download-buttons > button.btn .fa-download {
+    -webkit-mask-image: var(--hds-icon-download);
+    mask-image: var(--hds-icon-download);
+}
+
+/* Download dropdown items: source `.md`/`.ipynb` (`file-code.svg`) & `.pdf` (`file-document.svg`) */
+.dropdown-download-buttons .btn-download-source-button .fa-file {
+    -webkit-mask-image: var(--hds-icon-file-code);
+    mask-image: var(--hds-icon-file-code);
+}
+
+.dropdown-download-buttons .btn-download-pdf-button .fa-file-pdf {
+    -webkit-mask-image: var(--hds-icon-file-document);
+    mask-image: var(--hds-icon-file-document);
+}
+
+/* Top-right Fullscreen button: `expand.svg` normally, `collapse.svg` when in fullscreen */
+button.btn-fullscreen-button .fa-expand {
+    -webkit-mask-image: var(--hds-icon-expand);
+    mask-image: var(--hds-icon-expand);
+}
+
+:fullscreen button.btn-fullscreen-button .fa-expand,
+:-webkit-full-screen button.btn-fullscreen-button .fa-expand {
+    -webkit-mask-image: var(--hds-icon-collapse);
+    mask-image: var(--hds-icon-collapse);
+}
+
+/* Search button and search modal input icons (`search.svg`) */
+.search-button-field .fa-magnifying-glass,
+.search-button__button .fa-magnifying-glass,
+form.bd-search .fa-magnifying-glass {
+    -webkit-mask-image: var(--hds-icon-search);
+    mask-image: var(--hds-icon-search);
+}
+
+/* Left sidebar collapsible section chevron (`arrow-chevron-down.svg`) */
+.bd-sidebar-primary li.has-children > details > summary .toctree-toggle .fa-chevron-down {
+    -webkit-mask-image: var(--hds-icon-chevron-down);
+    mask-image: var(--hds-icon-chevron-down);
+}
+
+/* Right-hand "Contents" sidebar heading and mobile toggle icon (`list.svg`) */
+.bd-sidebar-secondary .onthispage .fa-list,
+button.sidebar-toggle.secondary-toggle .fa-list {
+    -webkit-mask-image: var(--hds-icon-list);
+    mask-image: var(--hds-icon-list);
+}
+
+/* Floating "Back to top" button icon (`arrow-line-up.svg`) */
+#pst-back-to-top .fa-arrow-up {
+    -webkit-mask-image: var(--hds-icon-arrow-up);
+    mask-image: var(--hds-icon-arrow-up);
 }
