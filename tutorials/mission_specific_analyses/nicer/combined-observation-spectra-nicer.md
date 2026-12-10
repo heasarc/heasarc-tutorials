@@ -325,6 +325,9 @@ def gen_nicer_xti_spectrum(
         src_name=src_name,
     )
 
+    sky_arf_out = arf_out.replace(".arf", "_sky.arf")
+    bkg_rmf_out = rmf_out.replace(".rmf", "_bkg.rmf")
+
     # This tool will output a Python file with the background model
     #  definition - we define the name of the Python file here so
     #  it is easy for us to use later.
@@ -346,7 +349,9 @@ def gen_nicer_xti_spectrum(
                 mkfile=os.path.relpath(makefilt_file),
                 phafile=sp_out,
                 arffile=arf_out,
+                skyarffile=sky_arf_out,
                 rmffile=rmf_out,
+                bkgrmffile=bkg_rmf_out,
                 bkgmodeltype=bkg_model,
                 clobber=True,
                 noprompt=True,
@@ -371,27 +376,23 @@ def gen_nicer_xti_spectrum(
         and len(os.listdir(temp_work_dir)) != 0
         and task_success
     ):
-
-        final_sp = os.path.join(out_dir, sp_out)
-        os.rename(os.path.join(temp_work_dir, sp_out), final_sp)
-
-        final_rmf = os.path.join(out_dir, rmf_out)
-        os.rename(os.path.join(temp_work_dir, rmf_out), final_rmf)
-
-        final_arf = os.path.join(out_dir, arf_out)
-        os.rename(os.path.join(temp_work_dir, arf_out), final_arf)
-
-        final_bg_script = os.path.join(out_dir, bg_script_out)
-        os.rename(os.path.join(temp_work_dir, bg_script_out), final_bg_script)
+        out_files = {
+            "spec": sp_out,
+            "rmf": rmf_out,
+            "arf": arf_out,
+            "sky_arf": sky_arf_out,
+            "bkg_rmf": bkg_rmf_out,
+            "bg_script": bg_script_out,
+        }
+        for key, fname in out_files.items():
+            src_path = os.path.join(temp_work_dir, fname)
+            if os.path.exists(src_path):
+                final_path = os.path.join(out_dir, fname)
+                os.rename(src_path, final_path)
+                prod_lookup[key] = final_path
 
         # Make sure to remove the temporary directory
         rmtree(temp_work_dir)
-
-        # Populate a dictionary with the paths to generated products
-        prod_lookup["spec"] = final_sp
-        prod_lookup["rmf"] = final_rmf
-        prod_lookup["arf"] = final_arf
-        prod_lookup["bg_script"] = final_bg_script
 
     return src_name, cur_obs_id, out, task_success, prod_lookup
 
@@ -404,25 +405,17 @@ def correct_scorpeon_script(script_path: str) -> str:
     #  erroneously point to a level above the current directory.
     script_cont = script_cont.replace("../", "")
 
-    # Not sure the import of sys is necessary
-    # script_cont = script_cont.replace("import sys", "# import sys")
+    # Work around upstream XSPECModelIO.pm bug where the guard checks
+    #  'niscorpv22_mdefine' even when SCORPEON v23 sets 'niscorpv23_mdefine = 1'
+    script_cont = re.sub(
+        r"if 'niscorpv\d+_mdefine' not in locals\(\):",
+        "if 'niscorpv22_mdefine' not in locals() "
+        "and 'niscorpv23_mdefine' not in locals():",
+        script_cont,
+    )
 
-    # Use re.escape in case the substring contains special regex characters
-    patterns = {
-        "AllData": rf"(?=({re.escape('AllData')}))",
-        "AllModels": rf"(?=({re.escape('AllModels')}))",
-    }
-
-    # re.findall returns a list of matched strings, so we extract the span indices
-    all_to_rep = [
-        f"{script_cont[match.start()-1]}{patt_name}"
-        for patt_name, cur_patt in patterns.items()
-        for match in re.finditer(cur_patt, script_cont)
-        if script_cont[match.start() - 3 : match.start()] != "xs."
-    ]
-
-    for to_rep in set(all_to_rep):
-        script_cont = script_cont.replace(to_rep, f"{to_rep[0]}xs.{to_rep[1:]}")
+    # Prefix bare AllData and AllModels references with 'xs.'
+    script_cont = re.sub(r"(?<!xs\.)\b(AllData|AllModels)\b", r"xs.\1", script_cont)
 
     return script_cont
 
@@ -483,7 +476,7 @@ def plot_fit_residual_spec(
     # Raise an error before we get started plotting if any entries are missing
     if any([en not in plot_data for en in req_ents]):
         raise KeyError(
-            f"Plot data must contain the following keys: f{', '.join(req_ents)}"
+            f"Plot data must contain the following keys: {', '.join(req_ents)}"
         )
 
     # Basic validity check on any axis limits
@@ -905,7 +898,7 @@ with mp.Pool(NUM_CORES) as p:
 nicomb_out_prods = {cur_res[0]: cur_res[4] for cur_res in nicomb_results if cur_res[3]}
 
 failed_nicomb_logs = {
-    cur_res[0]: cur_res[1] for cur_res in nicomb_results if not cur_res[2]
+    cur_res[0]: cur_res[2] for cur_res in nicomb_results if not cur_res[3]
 }
 ```
 
@@ -1003,7 +996,7 @@ for cur_src_name, cur_src_ois in rel_obsids.items():
                 cur_prods["events"],
                 cur_prods["uf_events"],
                 cur_prods["make_filter"],
-                os.path.join(OUT_PATH, cur_name, cur_oi),
+                os.path.join(OUT_PATH, cur_src_name, cur_oi),
                 nicer_back_mod,
             ]
         )
@@ -1092,25 +1085,25 @@ xs.Fit.nIterations = 500
 ### Combined spectra
 
 ```{code-cell} python
-xs.AllData.clear()
-xs.AllModels.clear()
+comb_plot_data = {}
 
-cur_sps = {}
-cur_iter = 1
 for cur_name, cur_comb_sp_prods in comb_spec_prods.items():
+    xs.AllData.clear()
+    xs.AllModels.clear()
 
     with contextlib.chdir(os.path.dirname(cur_comb_sp_prods["spec"])):
-        xs.AllData(f"{cur_iter}:{cur_iter} {cur_comb_sp_prods['spec']}")
+        xs.AllData(f"1:1 {os.path.basename(cur_comb_sp_prods['spec'])}")
 
-        cur_spec = xs.AllData(cur_iter)
-        cur_spec.response = cur_comb_sp_prods["rmf"]
-        cur_spec.response.arf = cur_comb_sp_prods["arf"]
+        cur_spec = xs.AllData(1)
+        cur_spec.response = os.path.basename(cur_comb_sp_prods["rmf"])
+        cur_spec.response.arf = os.path.basename(cur_comb_sp_prods["arf"])
 
         # This function prepares the auto-generated script for use in this notebook
-        cur_bg_script_cont = correct_scorpeon_script(cur_comb_sp_prods["bg_script"])
+        cur_bg_script_cont = correct_scorpeon_script(
+            os.path.basename(cur_comb_sp_prods["bg_script"])
+        )
 
-        #
-        nicer_bkgspect = cur_iter
+        nicer_bkgspect = 1
 
         # This executes the string 'cur_bg_script_cont' (which contains the contents
         #  of the 'corrected' version of the background-loading script produced
@@ -1120,51 +1113,44 @@ for cur_name, cur_comb_sp_prods in comb_spec_prods.items():
         #  the background models in this notebook.
         exec(cur_bg_script_cont)
 
-        cur_iter += 1
+    xs.AllData.ignore("bad")
+    xs.AllData.ignore("**-0.3 5.0-**")
 
-xs.Model("tbabs*bbody", setPars={1: 0.0522, 2: 1.1})
-# for data_group_ind in  range(2, len(comb_spec_prods)+1):
-#     xs.AllModels(data_group_ind).untie()
+    xs.Model("tbabs*bbody", setPars={1: 0.03, 2: 0.08})
 
-xs.AllData.ignore("bad")
+    xs.AllData.show()
+    xs.AllModels.show()
+
+    xs.Fit.renorm()
+    xs.Fit.perform()
+
+    xs.Plot("data resid")
+
+    cur_plot_data = {
+        "energy": np.array(xs.Plot.x(plotGroup=1, plotWindow=1)),
+        "energy_delta": np.array(xs.Plot.xErr(plotGroup=1, plotWindow=1)),
+        "rate": np.array(xs.Plot.y(plotGroup=1, plotWindow=1)),
+        "rate_err": np.array(xs.Plot.yErr(plotGroup=1, plotWindow=1)),
+        "model": np.array(xs.Plot.model(plotGroup=1, plotWindow=1)),
+        "residual": np.array(xs.Plot.y(plotGroup=1, plotWindow=2)),
+        "residual_err": np.array(xs.Plot.yErr(plotGroup=1, plotWindow=2)),
+    }
+
+    cur_plot_data["energy_step"] = np.append(
+        cur_plot_data["energy"] - cur_plot_data["energy_delta"],
+        cur_plot_data["energy"][-1] + cur_plot_data["energy_delta"][-1],
+    )
+    comb_plot_data[cur_name] = cur_plot_data
 ```
 
 ```{code-cell} python
-xs.AllData.show()
-```
-
-```{code-cell} python
-xs.AllModels.show()
-```
-
-```{code-cell} python
-xs.Fit.renorm()
-xs.Fit.perform()
-```
-
-```{code-cell} python
-xs.Plot("data resid")
-
-cur_plot_data = {
-    "energy": np.array(xs.Plot.x(plotWindow=1)),
-    "energy_delta": np.array(xs.Plot.xErr(plotWindow=1)),
-    "rate": np.array(xs.Plot.y(plotWindow=1)),
-    "rate_err": np.array(xs.Plot.yErr(plotWindow=1)),
-    "model": np.array(xs.Plot.model(plotWindow=1)),
-    "residual": np.array(xs.Plot.y(plotWindow=2)),
-    "residual_err": np.array(xs.Plot.yErr(plotWindow=2)),
-}
-
-cur_plot_data["energy_step"] = np.append(
-    cur_plot_data["energy"] - cur_plot_data["energy_delta"],
-    cur_plot_data["energy"][-1] + cur_plot_data["energy_delta"][-1],
-)
-```
-
-```{code-cell} python
-plot_fit_residual_spec(
-    cur_plot_data, inst_name="NICER-combined", mod_expr="tbabsxbbody"
-)
+for cur_name, cur_plot_data in comb_plot_data.items():
+    plot_fit_residual_spec(
+        cur_plot_data,
+        inst_name=f"NICER-combined ({cur_name})",
+        mod_expr="tbabs*bbody",
+        x_lims=(0.3, 5.0),
+    )
 ```
 
 ## About this notebook
