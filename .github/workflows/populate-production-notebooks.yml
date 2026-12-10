@@ -89,6 +89,13 @@ jobs:
           echo "Notebooks to update: $NOTEBOOKS_TO_UPDATE"
           echo "notebooks_to_update=$NOTEBOOKS_TO_UPDATE" >> $GITHUB_OUTPUT
 
+          if [[ -f "main-branch/fornax-manifest.yml" ]] && ([[ ! -f "production-notebooks/fornax-manifest.yml" ]] || ! cmp -s "main-branch/fornax-manifest.yml" "production-notebooks/fornax-manifest.yml"); then
+            echo "Fornax manifest has changed compared to production."
+            echo "manifest_changed=true" >> $GITHUB_OUTPUT
+          else
+            echo "manifest_changed=false" >> $GITHUB_OUTPUT
+          fi
+
 
       # Runs the Python script that downloads executed ipynb versions of the tutorial
       #  notebooks from CircleCI run artifacts
@@ -111,28 +118,35 @@ jobs:
 
 
       - name: Update the production-notebooks branch
-        if: success() && steps.nb_artifacts_to_fetch.outputs.notebooks_to_update != ''
+        if: success() && (steps.nb_artifacts_to_fetch.outputs.notebooks_to_update != '' || steps.nb_artifacts_to_fetch.outputs.manifest_changed == 'true')
         run: |
           # Move executed notebooks from downloaded artifacts to production branch and copy
           #  their corresponding source markdown files from main-branch so that .md and .ipynb
           #  files in production-notebooks never get out of sync when missing artifacts are skipped
-          find downloaded_artifacts -name "*.ipynb" -type f -print0 | while IFS= read -r -d '' file; do
-            # 1. Strip the leading directory to get the relative path (under tutorials/)
-            rel_path="${file#downloaded_artifacts/}"
-            md_rel_path="${rel_path%.ipynb}.md"
+          if [[ -d downloaded_artifacts ]]; then
+            find downloaded_artifacts -name "*.ipynb" -type f -print0 | while IFS= read -r -d '' file; do
+              # 1. Strip the leading directory to get the relative path (under tutorials/)
+              rel_path="${file#downloaded_artifacts/}"
+              md_rel_path="${rel_path%.ipynb}.md"
 
-            # 2. Determine the destination directory
-            dest_dir="production-notebooks/$(dirname "$rel_path")"
+              # 2. Determine the destination directory
+              dest_dir="production-notebooks/$(dirname "$rel_path")"
 
-            # 3. Create the directory, move the executed .ipynb, and copy the matching .md
-            mkdir -p "$dest_dir"
-            mv "$file" "production-notebooks/$rel_path"
-            cp "main-branch/tutorials/$md_rel_path" "production-notebooks/$md_rel_path"
-          done
+              # 3. Create the directory, move the executed .ipynb, and copy the matching .md
+              mkdir -p "$dest_dir"
+              mv "$file" "production-notebooks/$rel_path"
+              cp "main-branch/tutorials/$md_rel_path" "production-notebooks/$md_rel_path"
+            done
+          fi
+
+          # Sync fornax-manifest.yml if it differs from main-branch
+          if [[ "${{ steps.nb_artifacts_to_fetch.outputs.manifest_changed }}" == "true" ]]; then
+            cp "main-branch/fornax-manifest.yml" "production-notebooks/fornax-manifest.yml"
+          fi
 
 
       - name: Commit and push changes
-        if: success() && steps.nb_artifacts_to_fetch.outputs.notebooks_to_update != ''
+        if: success() && (steps.nb_artifacts_to_fetch.outputs.notebooks_to_update != '' || steps.nb_artifacts_to_fetch.outputs.manifest_changed == 'true')
         run: |
           cd production-notebooks
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -142,5 +156,5 @@ jobs:
             git commit -m "Update production notebooks [skip ci]"
             git push origin production-notebooks
           else
-            echo "No downloaded notebook artifacts to commit."
+            echo "No downloaded notebook artifacts or manifest updates to commit."
           fi
