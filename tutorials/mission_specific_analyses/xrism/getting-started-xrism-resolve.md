@@ -1695,7 +1695,8 @@ and discussed in the [Running the XRISM pipeline for Resolve](#running-the-xrism
 RSLMPCOR_PATH = None
 
 # Have to fetch file if HEASoft v6.36 or lower, and using a remote CALDB setup
-if HEA_VER <= Version("v6.36") and (
+# TODO RESTORE THIS CHECK TO 6.36
+if HEA_VER <= Version("v6.38") and (
     os.environ["CALDB"].startswith("https") or ".com/" in os.environ["CALDB"]
 ):
     warn(
