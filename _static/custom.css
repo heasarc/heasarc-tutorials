@@ -952,14 +952,15 @@ div.admonition > .admonition-title {
 
 /* 5. Top Beta Announcement Banner (`.bd-header-announcement`)
    Configured via `html_theme_options["announcement"]` in `conf.py`.
-   Styles the top site-wide BETA notice bar using HDS's International Orange
-   warning token (`--hds-color-international-orange`, `#EB9602`) with high-contrast
-   Carbon Black text (`--hds-color-carbon-black`, `#000`).
+   HDS Source: `@layer hds-components` (`.usa-site-alert--info`) in `hds.min.css`.
+   Styles the top site-wide BETA notice bar after HDS's Informational Site Alert
+   component using NASA Blue Shade (`--hds-color-nasa-blue-shade`, `#0b3d91`)
+   with Spacesuit White text (`--hds-color-spacesuit-white`, `#fff`).
    Note: `min-height: 0 !important` overrides `pydata-sphinx-theme.css`'s default
    `min-height: 3rem` so the banner renders as a slim horizontal strip. */
 .bd-header-announcement {
-    background-color: var(--hds-color-international-orange, #EB9602) !important;
-    color: var(--hds-color-carbon-black, #000) !important;
+    background-color: var(--hds-color-nasa-blue-shade, #0b3d91) !important;
+    color: var(--hds-color-spacesuit-white, #fff) !important;
     font-family: var(--hds-font-family-heading);
     font-size: var(--hds-font-size-2xs);
     line-height: var(--hds-line-height-5);
