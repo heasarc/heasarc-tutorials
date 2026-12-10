@@ -123,6 +123,15 @@ notebooks:
     requirements-file:
     keywords: [ ]
 
+  - path: useful_high_energy_tools/pyxspec/pyxspec-simultaneous-fitting.md
+    executed-path: useful_high_energy_tools/pyxspec/pyxspec-simultaneous-fitting.ipynb
+    title: PyXspec - simultaneous fitting
+    description: An introductory notebook demonstrating how to use PyXspec to fit a model to multiple spectra simultaneously.
+    fornax-env: heasoft
+    extra-dependencies:
+    requirements-file:
+    keywords: [ ]
+
   - path: heasarc_service_skills/heasarc_data/pyvo-data-acquisition.md
     executed-path: heasarc_service_skills/heasarc_data/pyvo-data-acquisition.ipynb
     title: Using PyVO to find and acquire HEASARC data
