@@ -2,6 +2,7 @@ name: Populate production-notebooks branch
 # This workflow was written with help from the Google Gemini generative AI tool
 permissions:
   contents: read
+  statuses: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -26,6 +27,7 @@ jobs:
   sync-production-notebooks:
     permissions:
       contents: write
+      statuses: read
     runs-on: ubuntu-latest
     steps:
       # Checks out the main branch of the HEASARC-tutorials repository
@@ -94,6 +96,7 @@ jobs:
         if: success() && steps.nb_artifacts_to_fetch.outputs.notebooks_to_update != ''
         env:
           CIRCLE_TOKEN: ${{ secrets.DAVID_CIRCLECI_APIV2_PERSONAL_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROJECT_SLUG: 'circleci/LdzbTUR6aexSM6vJCVrZk5/GRoaAeYuJNgCdifZviG612'
           NB_ARTIFACTS_TO_FETCH: ${{ steps.nb_artifacts_to_fetch.outputs.notebooks_to_update }}
           ALLOW_MISSING_ARTIFACTS: ${{ inputs.allow_missing_artifacts == true && '--allow-missing' || '' }}
@@ -102,6 +105,7 @@ jobs:
           python main-branch/.github/workflows/fetch_artifacts.py \
             --commit ${{ github.sha }} \
             --repo ${{ github.repository }} \
+            --repo-dir main-branch \
             --files "$NB_ARTIFACTS_TO_FETCH" \
             $ALLOW_MISSING_ARTIFACTS
 
