@@ -75,7 +75,7 @@
     <link rel="icon" href="../../../_static/heasarc_favicon.ico"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="HEASoftPy" href="../heasoftpy/heasoftpy_index.html" />
+    <link rel="next" title="PyXspec – simultaneous fitting" href="pyxspec-simultaneous-fitting.html" />
     <link rel="prev" title="PyXspec" href="pyxspec_index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -293,6 +293,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="pyxspec_index.html">PyXspec</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">PyXspec basics – fitting models to data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyxspec-simultaneous-fitting.html">PyXspec – simultaneous fitting</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../heasoftpy/heasoftpy_index.html">HEASoftPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -935,9 +936,9 @@ from the URLs defined in the <a class="reference internal" href="#constants">Glo
 
 <span class="c1"># -------------- Set paths and create directories --------------</span>
 <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s2">"../../../_data"</span><span class="p">):</span>
-    <span class="n">ROOT_DATA_DIR</span> <span class="o">=</span> <span class="s2">"../../../_data/PyXSPEC/EXOSAT"</span>
+    <span class="n">ROOT_DATA_DIR</span> <span class="o">=</span> <span class="s2">"../../../_data/PyXspec/EXOSAT"</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="n">ROOT_DATA_DIR</span> <span class="o">=</span> <span class="s2">"PyXSPEC/EXOSAT"</span>
+    <span class="n">ROOT_DATA_DIR</span> <span class="o">=</span> <span class="s2">"PyXspec/EXOSAT"</span>
 
 <span class="c1"># Ensure that the specified directory exists</span>
 <span class="n">ROOT_DATA_DIR</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">ROOT_DATA_DIR</span><span class="p">)</span>
@@ -992,8 +993,21 @@ file path to the optional <code class="docutils literal notranslate"><span class
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>***Warning: Unrecognized grouping for channel(s). It/they will be reset to 1.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Creating a $HOME/.xspec directory for you
+***Warning: Unrecognized grouping for channel(s). It/they will be reset to 1.
   HOWEVER NOTE: Resets only occurred for channels of bad quality
+Warning: RMF CHANTYPE keyword (UNKNOWN) is not consistent with that in spectrum (PHA)
+
+1 spectrum  in use
+ 
+Spectral Data File: s54405.pha  Spectrum 1
+Net count rate (cts/s) for Spectrum:1  3.783e+00 +/- 1.367e-01
+ Assigned to Data Group 1 and Plot Group 1
+  Noticed Channels:  1-125
+  Telescope: EXOSAT Instrument: ME  Channel Type: PHA
+  Exposure Time: 2.358e+04 sec
+ Using fit statistic: chi
+ Using Response (RMF) File            s54405.rsp for Source 1
 Warning: RMF CHANTYPE keyword (UNKNOWN) is not consistent with that in spectrum (PHA)
 
 1 spectrum  in use
@@ -1740,15 +1754,14 @@ at it, we retrieve the distribution of simulation test statistics for later use:
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>--------------------------------------------------------------------
-56.80% of realizations are &lt; best test statistic 43.82  (nosim)  (fit)
-56.80% of realizations are &lt; best test statistic 43.82  (nosim)  (fit)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>58.80% of realizations are &lt; best test statistic 43.82  (nosim)  (fit)
+--------------------------------------------------------------------
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([20.19481415, 21.60418728, 22.69566466, 22.86853877, 23.01410185,
-       23.06730747, 23.4695389 , 23.71200658, 23.97947639, 24.30396207,
-       24.30755315, 24.46632886, 24.81843016, 24.93085476, 25.01082572,
-       25.10827231, 25.13079462, 25.19584872, 25.27051859, 25.39965498])
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([20.87649831, 22.69936515, 22.76650252, 22.95659533, 23.34340686,
+       23.48259467, 23.49028234, 23.81816587, 24.57748011, 24.95207993,
+       25.24677145, 25.32104499, 25.34221597, 25.56758572, 26.03844087,
+       26.15022664, 26.18229077, 26.19865854, 26.22403726, 26.23135547])
 </pre></div>
 </div>
 </div>
@@ -1815,7 +1828,7 @@ the <code class="docutils literal notranslate"><span class="pre">goodness()</spa
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/1287b8cb499cb8d58508fc2330a81219d2085ff433b37a00875e42aa10e33745.png" src="../../../_images/1287b8cb499cb8d58508fc2330a81219d2085ff433b37a00875e42aa10e33745.png" />
+<img alt="../../../_images/de83eebdabcdcd4625315ac8496cf22c90fc6830f1c241b7504785d687f0eba6.png" src="../../../_images/de83eebdabcdcd4625315ac8496cf22c90fc6830f1c241b7504785d687f0eba6.png" />
 </div>
 </div>
 </section>
@@ -1908,6 +1921,9 @@ can check which ID goes with which parameter by passing the IDs to our model obj
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> Parameter   Confidence Range (2.706)
+     1     0.107668      1.01753    (-0.435026,0.474833)
+     2      2.03714      2.44776    (-0.198304,0.212321)
+     3   0.00953337    0.0181322    (-0.00348219,0.00511659)
      1     0.107668      1.01753    (-0.435026,0.474833)
      2      2.03714      2.44776    (-0.198304,0.212321)
      3   0.00953337    0.0181322    (-0.00348219,0.00511659)
@@ -3268,45 +3284,7 @@ Model Model Component  Parameter  Unit     Value
    2    2   bremss     kT         keV      7.00000      +/-  0.0          
    3    2   bremss     norm                1.00000      +/-  0.0          
 ________________________________________________________________________
-                                   Parameters
-Chi-Squared  |beta|/N    Lvl          1:nH          2:kT        3:norm
-104.253      23.8109      -4      0.274681       6.16489    0.00725538
-46.6749      16482.5      -5     0.0370440       5.60421    0.00785648
-43.196       5638.89      -6     0.0174320       5.64270    0.00792234
-42.3418      3588.49      -7   0.000709001       5.63933    0.00792557
-42.3159      3133.43      -8   0.000255718       5.63979    0.00792568
-42.3014      3114.97      -9   3.01951e-05       5.63935    0.00792607
-42.3005      3106.42      -5   2.06422e-06       5.63950    0.00792600
-========================================
- Variances and Principal Axes
-                 1        2        3  
- 1.8459E-08| -0.0015   0.0006   1.0000  
- 1.2720E-02|  0.9784   0.2068   0.0013  
- 6.7253E-01| -0.2068   0.9784  -0.0009  
-----------------------------------------
 
-====================================
-  Covariance Matrix
-        1           2           3   
-   4.095e-02  -1.335e-01   1.373e-04
-  -1.335e-01   6.443e-01  -5.670e-04
-   1.373e-04  -5.670e-04   5.470e-07
-------------------------------------
-
-========================================================================
-Model TBabs&lt;1&gt;*bremss&lt;2&gt; Source No.: 1   Active/On
-Model Model Component  Parameter  Unit     Value
- par  comp
-   1    1   TBabs      nH         10^22    2.06422E-06  +/-  0.202360     
-   2    2   bremss     kT         keV      5.63950      +/-  0.802684     
-   3    2   bremss     norm                7.92600E-03  +/-  7.39572E-04  
-________________________________________________________________________
-
-
-Fit statistic  : Chi-Squared                   42.30     using 45 bins.
-
-Test statistic : Chi-Squared                   42.30     using 45 bins.
- Null hypothesis probability of 4.58e-01 with 42 degrees of freedom
                                    Parameters
 Chi-Squared  |beta|/N    Lvl          1:nH          2:kT        3:norm
 104.253      23.8109      -4      0.274681       6.16489    0.00725538
@@ -3584,6 +3562,11 @@ Model Model Component  Parameter  Unit     Value
    5    3   bbody      norm                1.00000E-05  +/-  0.0          
 ________________________________________________________________________
 
+Fit statistic  : Chi-Squared                  131.03     using 45 bins.
+
+Test statistic : Chi-Squared                  131.03     using 45 bins.
+ Null hypothesis probability of 4.38e-11 with 42 degrees of freedom
+ Current data and model not fit yet.
 
 Fit statistic  : Chi-Squared                  131.03     using 45 bins.
 
@@ -3605,42 +3588,6 @@ Test statistic : Chi-Squared                  131.03     using 45 bins.
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                                   Parameters
 Chi-Squared  |beta|/N    Lvl    2:PhoIndex        3:norm        5:norm
-129.125      53902.5      -4       4.47720      0.198924   0.000244196
-90.9562      7862.97      -5       4.87191      0.318038   0.000225699
-69.2354      85206.9      -6       4.86550      0.350766   0.000229449
-69.2346      586.92       -7       4.86507      0.350441   0.000229341
-========================================
- Variances and Principal Axes
-                 2        3        5  
- 1.1861E-10| -0.0003   0.0008   1.0000  
- 7.6923E-05|  0.2988  -0.9543   0.0008  
- 2.7906E-02|  0.9543   0.2988   0.0001  
-----------------------------------------
-
-====================================
-  Covariance Matrix
-        1           2           3   
-   2.542e-02   7.935e-03   2.545e-06
-   7.935e-03   2.561e-03   7.303e-07
-   2.545e-06   7.303e-07   4.220e-10
-------------------------------------
-
-========================================================================
-Model TBabs&lt;1&gt;(powerlaw&lt;2&gt; + bbody&lt;3&gt;) Source No.: 1   Active/On
-Model Model Component  Parameter  Unit     Value
- par  comp
-   1    1   TBabs      nH         10^22    4.00000      frozen
-   2    2   powerlaw   PhoIndex            4.86507      +/-  0.159442     
-   3    2   powerlaw   norm                0.350441     +/-  5.06060E-02  
-   4    3   bbody      kT         keV      2.00000      frozen
-   5    3   bbody      norm                2.29341E-04  +/-  2.05421E-05  
-________________________________________________________________________
-
-
-Fit statistic  : Chi-Squared                   69.23     using 45 bins.
-
-Test statistic : Chi-Squared                   69.23     using 45 bins.
- Null hypothesis probability of 5.12e-03 with 42 degrees of freedom
 129.125      53902.5      -4       4.47720      0.198924   0.000244196
 90.9562      7862.97      -5       4.87191      0.318038   0.000225699
 69.2354      85206.9      -6       4.86550      0.350766   0.000229449
@@ -3939,8 +3886,6 @@ maximum value with and, finally, derive the equivalent width. That is:</p>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> Parameter   Confidence Range (2.706)
 ***Warning: Parameter pegged at hard limit: 0
      6            0  0.000151008    (-7.4591e-05,7.6417e-05)
-***Warning: Parameter pegged at hard limit: 0
-     6            0  0.000151008    (-7.4591e-05,7.6417e-05)
 </pre></div>
 </div>
 </div>
@@ -4029,11 +3974,11 @@ Additive group equiv width for Component 3:  0.782525 keV
       </div>
     </a>
     <a class="right-next"
-       href="../heasoftpy/heasoftpy_index.html"
+       href="pyxspec-simultaneous-fitting.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">HEASoftPy</p>
+        <p class="prev-next-title">PyXspec – simultaneous fitting</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
