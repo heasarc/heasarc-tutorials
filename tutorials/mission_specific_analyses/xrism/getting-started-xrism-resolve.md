@@ -177,16 +177,15 @@ def process_xrism_resolve(
                 exit_stage=2,
                 steminputs=file_stem,
                 stemoutputs=file_stem,
+                rsl_mpcorfile=(
+                    "CALDB"
+                    if rslmpcor_caldb is None
+                    else os.path.relpath(rslmpcor_caldb)
+                ),
                 clobber=True,
                 chatter=TASK_CHATTER,
                 noprompt=True,
             )
-
-            # rsl_mpcorfile=(
-            #        "NONE"
-            #        if rslmpcor_caldb is None
-            #        else os.path.relpath(rslmpcor_caldb)
-            #    ),
 
             task_success = True
 
