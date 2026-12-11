@@ -177,15 +177,17 @@ def process_xrism_resolve(
                 exit_stage=2,
                 steminputs=file_stem,
                 stemoutputs=file_stem,
-                rsl_mpcorfile=(
-                    "NONE"
-                    if rslmpcor_caldb is None
-                    else os.path.relpath(rslmpcor_caldb)
-                ),
                 clobber=True,
                 chatter=TASK_CHATTER,
                 noprompt=True,
             )
+
+            # rsl_mpcorfile=(
+            #        "NONE"
+            #        if rslmpcor_caldb is None
+            #        else os.path.relpath(rslmpcor_caldb)
+            #    ),
+
             task_success = True
 
         except hsp.HSPTaskException as err:
@@ -1696,7 +1698,7 @@ RSLMPCOR_PATH = None
 
 # Have to fetch file if HEASoft v6.36 or lower, and using a remote CALDB setup
 # TODO RESTORE THIS CHECK TO 6.36
-if HEA_VER <= Version("v6.38") and (
+if HEA_VER <= Version("v6.36") and (
     os.environ["CALDB"].startswith("https") or ".com/" in os.environ["CALDB"]
 ):
     warn(
