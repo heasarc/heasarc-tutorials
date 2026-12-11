@@ -740,6 +740,7 @@ def gen_xrism_resolve_rmf(
             sp_include_evt_grades = sp_include_evt_grades.tolist()
 
         if "PIXEL" in dtype_hdr_ens:
+            print("YAY SUP FAM")
             sp_pix_ranges = read_speco["SPECTRUM"].header[
                 dtype_hdr_ens["PIXEL"].replace("DSTYP", "DSVAL")
             ]
@@ -759,6 +760,7 @@ def gen_xrism_resolve_rmf(
             ).astype(int)
 
             sp_include_pixels = sp_include_pixels.tolist()
+            print("oooooh PIXEL pixels", sp_include_pixels)
 
     if sp_include_evt_grades is not None and include_evt_grades is not None:
         raise ValueError(
