@@ -633,111 +633,6 @@
 </section>
 <section id="imports">
 <h2>Imports<a class="headerlink" href="#imports" title="Link to this heading">#</a></h2>
-<p>This notebook uses features from an Astroquery pre-release. You will need to install
-the latest version using the command below. We will remove this once Astroquery
-v0.4.12 is officially released.</p>
-<div class="cell tag_hide-output config_scroll_outputs docutils container">
-<div class="cell_input above-output-prompt docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">pip</span> install --pre astroquery --upgrade
-</pre></div>
-</div>
-</div>
-<details class="admonition hide below-input">
-<summary aria-label="Toggle hidden content">
-<p class="collapsed admonition-title">Show code cell output</p>
-<p class="expanded admonition-title">Hide code cell output</p>
-</summary>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: astroquery in /opt/envs/heasoft/lib/python3.13/site-packages (0.4.11)
-Collecting astroquery
-  Downloading astroquery-0.4.12-py3-none-any.whl.metadata (6.9 kB)
-Requirement already satisfied: numpy&gt;=1.22 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (2.5.4)
-Requirement already satisfied: astropy&gt;=5.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (8.0.2)
-Requirement already satisfied: requests&gt;=2.26 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (2.34.2)
-Requirement already satisfied: beautifulsoup4&gt;=4.10 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (4.15.0)
-Requirement already satisfied: html5lib&gt;=0.999 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (1.1)
-Requirement already satisfied: keyring&gt;=23.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (25.7.0)
-Requirement already satisfied: pyvo&gt;=1.5 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (1.9.1)
-Requirement already satisfied: astropy-iers-data&gt;=0.2026.9.28.0.59.37 in /opt/envs/heasoft/lib/python3.13/site-packages (from astropy&gt;=5.0-&gt;astroquery) (0.2026.10.19.0.52.1)
-Requirement already satisfied: packaging&gt;=25.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from astropy&gt;=5.0-&gt;astroquery) (26.3)
-Requirement already satisfied: pyerfa&gt;=2.0.1.3 in /opt/envs/heasoft/lib/python3.13/site-packages (from astropy&gt;=5.0-&gt;astroquery) (2.0.1.5)
-Requirement already satisfied: PyYAML&gt;=6.0.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from astropy&gt;=5.0-&gt;astroquery) (6.0.3)
-Requirement already satisfied: soupsieve&gt;=1.6.1 in /opt/envs/heasoft/lib/python3.13/site-packages (from beautifulsoup4&gt;=4.10-&gt;astroquery) (3.0.4)
-Requirement already satisfied: typing-extensions&gt;=4.0.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from beautifulsoup4&gt;=4.10-&gt;astroquery) (4.16.0)
-Requirement already satisfied: six&gt;=1.9 in /opt/envs/heasoft/lib/python3.13/site-packages (from html5lib&gt;=0.999-&gt;astroquery) (1.17.0)
-Requirement already satisfied: webencodings in /opt/envs/heasoft/lib/python3.13/site-packages (from html5lib&gt;=0.999-&gt;astroquery) (0.6.1)
-Requirement already satisfied: SecretStorage&gt;=3.2 in /opt/envs/heasoft/lib/python3.13/site-packages (from keyring&gt;=23.0-&gt;astroquery) (3.5.0)
-Requirement already satisfied: jeepney&gt;=0.4.2 in /opt/envs/heasoft/lib/python3.13/site-packages (from keyring&gt;=23.0-&gt;astroquery) (0.9.0)
-Requirement already satisfied: jaraco.classes in /opt/envs/heasoft/lib/python3.13/site-packages (from keyring&gt;=23.0-&gt;astroquery) (3.4.0)
-Requirement already satisfied: jaraco.functools in /opt/envs/heasoft/lib/python3.13/site-packages (from keyring&gt;=23.0-&gt;astroquery) (4.6.0)
-Requirement already satisfied: jaraco.context in /opt/envs/heasoft/lib/python3.13/site-packages (from keyring&gt;=23.0-&gt;astroquery) (6.1.2)
-Requirement already satisfied: charset_normalizer&lt;4,&gt;=2 in /opt/envs/heasoft/lib/python3.13/site-packages (from requests&gt;=2.26-&gt;astroquery) (3.5.2)
-Requirement already satisfied: idna&lt;4,&gt;=2.5 in /opt/envs/heasoft/lib/python3.13/site-packages (from requests&gt;=2.26-&gt;astroquery) (3.20)
-Requirement already satisfied: urllib3&lt;3,&gt;=1.26 in /opt/envs/heasoft/lib/python3.13/site-packages (from requests&gt;=2.26-&gt;astroquery) (2.8.0)
-Requirement already satisfied: certifi&gt;=2023.5.7 in /opt/envs/heasoft/lib/python3.13/site-packages (from requests&gt;=2.26-&gt;astroquery) (2026.10.23)
-Requirement already satisfied: cryptography&gt;=2.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from SecretStorage&gt;=3.2-&gt;keyring&gt;=23.0-&gt;astroquery) (50.0.2)
-Requirement already satisfied: cffi&gt;=2.0.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from cryptography&gt;=2.0-&gt;SecretStorage&gt;=3.2-&gt;keyring&gt;=23.0-&gt;astroquery) (2.1.1)
-Requirement already satisfied: pycparser in /opt/envs/heasoft/lib/python3.13/site-packages (from cffi&gt;=2.0.0-&gt;cryptography&gt;=2.0-&gt;SecretStorage&gt;=3.2-&gt;keyring&gt;=23.0-&gt;astroquery) (3.12)
-Requirement already satisfied: more-itertools in /opt/envs/heasoft/lib/python3.13/site-packages (from jaraco.classes-&gt;keyring&gt;=23.0-&gt;astroquery) (11.2.1)
-Downloading astroquery-0.4.12-py3-none-any.whl (11.2 MB)
-?25l   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ <span class=" -Color -Color-Green">0.0/11.2 MB</span> <span class=" -Color -Color-Red">?</span> eta <span class=" -Color -Color-Cyan">-:--:--</span>
-   ━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ <span class=" -Color -Color-Green">2.6/11.2 MB</span> <span class=" -Color -Color-Red">23.1 MB/s</span> eta <span class=" -Color -Color-Cyan">0:00:01</span>
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ <span class=" -Color -Color-Green">11.2/11.2 MB</span> <span class=" -Color -Color-Red">59.2 MB/s</span>  <span class=" -Color -Color-Yellow">0:00:00</span>
-?25h
-Installing collected packages: astroquery
-  Attempting uninstall: astroquery
-    Found existing installation: astroquery 0.4.11
-    Uninstalling astroquery-0.4.11:
-      Successfully uninstalled astroquery-0.4.11
-Successfully installed astroquery-0.4.12
-Note: you may need to restart the kernel to use updated packages.
-Collecting astroquery
-  Downloading astroquery-0.4.12-py3-none-any.whl.metadata (6.9 kB)
-Requirement already satisfied: numpy&gt;=1.22 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (2.5.4)
-Requirement already satisfied: astropy&gt;=5.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (8.0.2)
-Requirement already satisfied: requests&gt;=2.26 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (2.34.2)
-Requirement already satisfied: beautifulsoup4&gt;=4.10 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (4.15.0)
-Requirement already satisfied: html5lib&gt;=0.999 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (1.1)
-Requirement already satisfied: keyring&gt;=23.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (25.7.0)
-Requirement already satisfied: pyvo&gt;=1.5 in /opt/envs/heasoft/lib/python3.13/site-packages (from astroquery) (1.9.1)
-Requirement already satisfied: astropy-iers-data&gt;=0.2026.9.28.0.59.37 in /opt/envs/heasoft/lib/python3.13/site-packages (from astropy&gt;=5.0-&gt;astroquery) (0.2026.10.19.0.52.1)
-Requirement already satisfied: packaging&gt;=25.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from astropy&gt;=5.0-&gt;astroquery) (26.3)
-Requirement already satisfied: pyerfa&gt;=2.0.1.3 in /opt/envs/heasoft/lib/python3.13/site-packages (from astropy&gt;=5.0-&gt;astroquery) (2.0.1.5)
-Requirement already satisfied: PyYAML&gt;=6.0.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from astropy&gt;=5.0-&gt;astroquery) (6.0.3)
-Requirement already satisfied: soupsieve&gt;=1.6.1 in /opt/envs/heasoft/lib/python3.13/site-packages (from beautifulsoup4&gt;=4.10-&gt;astroquery) (3.0.4)
-Requirement already satisfied: typing-extensions&gt;=4.0.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from beautifulsoup4&gt;=4.10-&gt;astroquery) (4.16.0)
-Requirement already satisfied: six&gt;=1.9 in /opt/envs/heasoft/lib/python3.13/site-packages (from html5lib&gt;=0.999-&gt;astroquery) (1.17.0)
-Requirement already satisfied: webencodings in /opt/envs/heasoft/lib/python3.13/site-packages (from html5lib&gt;=0.999-&gt;astroquery) (0.6.1)
-Requirement already satisfied: SecretStorage&gt;=3.2 in /opt/envs/heasoft/lib/python3.13/site-packages (from keyring&gt;=23.0-&gt;astroquery) (3.5.0)
-Requirement already satisfied: jeepney&gt;=0.4.2 in /opt/envs/heasoft/lib/python3.13/site-packages (from keyring&gt;=23.0-&gt;astroquery) (0.9.0)
-Requirement already satisfied: jaraco.classes in /opt/envs/heasoft/lib/python3.13/site-packages (from keyring&gt;=23.0-&gt;astroquery) (3.4.0)
-Requirement already satisfied: jaraco.functools in /opt/envs/heasoft/lib/python3.13/site-packages (from keyring&gt;=23.0-&gt;astroquery) (4.6.0)
-Requirement already satisfied: jaraco.context in /opt/envs/heasoft/lib/python3.13/site-packages (from keyring&gt;=23.0-&gt;astroquery) (6.1.2)
-Requirement already satisfied: charset_normalizer&lt;4,&gt;=2 in /opt/envs/heasoft/lib/python3.13/site-packages (from requests&gt;=2.26-&gt;astroquery) (3.5.2)
-Requirement already satisfied: idna&lt;4,&gt;=2.5 in /opt/envs/heasoft/lib/python3.13/site-packages (from requests&gt;=2.26-&gt;astroquery) (3.20)
-Requirement already satisfied: urllib3&lt;3,&gt;=1.26 in /opt/envs/heasoft/lib/python3.13/site-packages (from requests&gt;=2.26-&gt;astroquery) (2.8.0)
-Requirement already satisfied: certifi&gt;=2023.5.7 in /opt/envs/heasoft/lib/python3.13/site-packages (from requests&gt;=2.26-&gt;astroquery) (2026.10.23)
-Requirement already satisfied: cryptography&gt;=2.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from SecretStorage&gt;=3.2-&gt;keyring&gt;=23.0-&gt;astroquery) (50.0.2)
-Requirement already satisfied: cffi&gt;=2.0.0 in /opt/envs/heasoft/lib/python3.13/site-packages (from cryptography&gt;=2.0-&gt;SecretStorage&gt;=3.2-&gt;keyring&gt;=23.0-&gt;astroquery) (2.1.1)
-Requirement already satisfied: pycparser in /opt/envs/heasoft/lib/python3.13/site-packages (from cffi&gt;=2.0.0-&gt;cryptography&gt;=2.0-&gt;SecretStorage&gt;=3.2-&gt;keyring&gt;=23.0-&gt;astroquery) (3.12)
-Requirement already satisfied: more-itertools in /opt/envs/heasoft/lib/python3.13/site-packages (from jaraco.classes-&gt;keyring&gt;=23.0-&gt;astroquery) (11.2.1)
-Downloading astroquery-0.4.12-py3-none-any.whl (11.2 MB)
-?25l   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ <span class=" -Color -Color-Green">0.0/11.2 MB</span> <span class=" -Color -Color-Red">?</span> eta <span class=" -Color -Color-Cyan">-:--:--</span>
-   ━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ <span class=" -Color -Color-Green">2.6/11.2 MB</span> <span class=" -Color -Color-Red">23.1 MB/s</span> eta <span class=" -Color -Color-Cyan">0:00:01</span>
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ <span class=" -Color -Color-Green">11.2/11.2 MB</span> <span class=" -Color -Color-Red">59.2 MB/s</span>  <span class=" -Color -Color-Yellow">0:00:00</span>
-?25h
-Installing collected packages: astroquery
-  Attempting uninstall: astroquery
-    Found existing installation: astroquery 0.4.11
-    Uninstalling astroquery-0.4.11:
-      Successfully uninstalled astroquery-0.4.11
-Successfully installed astroquery-0.4.12
-Note: you may need to restart the kernel to use updated packages.
-</pre></div>
-</div>
-</div>
-</details>
-</div>
 <div class="cell config_scroll_outputs docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">contextlib</span>
@@ -941,7 +836,7 @@ name substituted for <code class="docutils literal notranslate"><span class="pre
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=666</i>
-<table id="table129784032746832" class="table-striped table-bordered table-condensed">
+<table id="table138116560390224" class="table-striped table-bordered table-condensed">
 <thead><tr><th>name</th><th>ra</th><th>dec</th><th>time</th><th>obsid</th><th>exposure</th><th>processing_status</th><th>processing_date</th><th>public_date</th><th>obs_type</th><th>__row</th></tr></thead>
 <thead><tr><th></th><th>deg</th><th>deg</th><th>d</th><th></th><th>s</th><th></th><th>d</th><th>d</th><th></th><th></th></tr></thead>
 <thead><tr><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>object</th><th>float64</th><th>object</th><th>float64</th><th>int32</th><th>object</th><th>object</th></tr></thead>
@@ -981,7 +876,7 @@ argument and passing an Astropy distance quantity.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=1</i>
-<table id="table129784032744528" class="table-striped table-bordered table-condensed">
+<table id="table138116560392272" class="table-striped table-bordered table-condensed">
 <thead><tr><th>name</th><th>ra</th><th>dec</th><th>time</th><th>obsid</th><th>exposure</th><th>processing_status</th><th>processing_date</th><th>public_date</th><th>obs_type</th><th>__row</th></tr></thead>
 <thead><tr><th></th><th>deg</th><th>deg</th><th>d</th><th></th><th>s</th><th></th><th>d</th><th>d</th><th></th><th></th></tr></thead>
 <thead><tr><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>object</th><th>float64</th><th>object</th><th>float64</th><th>int32</th><th>object</th><th>object</th></tr></thead>
@@ -1021,7 +916,7 @@ retrieves every column of the row whose ObsID matches the one we’re looking fo
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=1</i>
-<table id="table129789735750784" class="table-striped table-bordered table-condensed">
+<table id="table138121705850112" class="table-striped table-bordered table-condensed">
 <thead><tr><th>__row</th><th>name</th><th>ra</th><th>dec</th><th>lii</th><th>bii</th><th>time</th><th>end_time</th><th>obsid</th><th>orig_target_id</th><th>target_id</th><th>target_ra</th><th>target_dec</th><th>exposure</th><th>time_awarded</th><th>mpu0_exposure</th><th>mpu1_exposure</th><th>mpu2_exposure</th><th>mpu3_exposure</th><th>mpu4_exposure</th><th>mpu5_exposure</th><th>mpu6_exposure</th><th>num_fpm</th><th>processing_status</th><th>processing_date</th><th>public_date</th><th>processing_version</th><th>num_processed</th><th>caldb_version</th><th>software_version</th><th>prnb</th><th>abstract</th><th>subject_category</th><th>category_code</th><th>pi_lname</th><th>pi_fname</th><th>cycle</th><th>obs_type</th><th>title</th><th>coordinated</th><th>facility</th><th>galactic_nh</th><th>target_class</th><th>remarks</th><th>__x_ra_dec</th><th>__y_ra_dec</th><th>__z_ra_dec</th></tr></thead>
 <thead><tr><th></th><th></th><th>deg</th><th>deg</th><th>deg</th><th>deg</th><th>d</th><th>d</th><th></th><th></th><th></th><th>deg</th><th>deg</th><th>s</th><th>s</th><th>s</th><th>s</th><th>s</th><th>s</th><th>s</th><th>s</th><th>s</th><th></th><th></th><th>d</th><th>d</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th>1 / cm2</th><th></th><th></th><th></th><th></th><th></th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>object</th><th>int32</th><th>int32</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>object</th><th>float64</th><th>int32</th><th>object</th><th>int16</th><th>object</th><th>object</th><th>object</th><th>object</th><th>object</th><th>int16</th><th>object</th><th>object</th><th>int16</th><th>object</th><th>object</th><th>int16</th><th>object</th><th>float64</th><th>object</th><th>object</th><th>float64</th><th>float64</th><th>float64</th></tr></thead>
@@ -1043,7 +938,7 @@ as passing the query return to the <code class="docutils literal notranslate"><s
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=1</i>
-<table id="table129784027066480" class="table-striped table-bordered table-condensed">
+<table id="table138116564984432" class="table-striped table-bordered table-condensed">
 <thead><tr><th>ID</th><th>access_url</th><th>sciserver</th><th>aws</th><th>content_length</th><th>error_message</th></tr></thead>
 <thead><tr><th></th><th></th><th></th><th></th><th>byte</th><th></th></tr></thead>
 <thead><tr><th>object</th><th>object</th><th>str39</th><th>str52</th><th>int64</th><th>object</th></tr></thead>
@@ -1098,7 +993,7 @@ HEASoftPy module.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'1.5'
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'1.6'
 </pre></div>
 </div>
 </div>
@@ -1117,7 +1012,7 @@ HEASoftPy module.</p>
 ---------------------
 &gt; Return Code: 0
 &gt; Output:
-26Sep2025_V6.36
+02Sep2026_V6.37.1
 
 &gt; Parameters:
 	version   : $( )
@@ -1139,7 +1034,7 @@ the <code class="docutils literal notranslate"><span class="pre">fversion</span>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Version('6.36')&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Version('6.37.1')&gt;
 </pre></div>
 </div>
 </div>
@@ -1369,11 +1264,11 @@ Parameters defined:
 Model wabs&lt;1&gt;*bknpower&lt;2&gt; Source No.: 1   Active/On
 Model Model Component  Parameter  Unit     Value
  par  comp
-   1    1   wabs       nH         10^22    3.83366E-02  +/-  2.10505E-03  
-   2    2   bknpower   PhoIndx1            2.40229      +/-  2.67503E-02  
-   3    2   bknpower   BreakE     keV      1.31197      +/-  1.80094E-02  
-   4    2   bknpower   PhoIndx2            1.61761      +/-  9.00137E-03  
-   5    2   bknpower   norm                1.77181E-02  +/-  1.18050E-04  
+   1    1   wabs       nH         10^22    3.82832E-02  +/-  2.08635E-03  
+   2    2   bknpower   PhoIndx1            2.40136      +/-  2.65302E-02  
+   3    2   bknpower   BreakE     keV      1.31263      +/-  1.82840E-02  
+   4    2   bknpower   PhoIndx2            1.61751      +/-  8.99486E-03  
+   5    2   bknpower   norm                1.77181E-02  +/-  1.17356E-04  
 ________________________________________________________________________
 </pre></div>
 </div>
@@ -1427,7 +1322,7 @@ visualization - this offers a little more flexibility than using PyXspec directl
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/ef89cb02a44874b46600c16714b8f39b7b1f376625236e6ee2337142a26bb913.png" src="../../../_images/ef89cb02a44874b46600c16714b8f39b7b1f376625236e6ee2337142a26bb913.png" />
+<img alt="../../../_images/5fa296604f9c6bfb0370c6fd510f37a52d2918184247bd64e6c3e004e4c691a3.png" src="../../../_images/5fa296604f9c6bfb0370c6fd510f37a52d2918184247bd64e6c3e004e4c691a3.png" />
 </div>
 </div>
 </section>
@@ -1482,29 +1377,29 @@ observation to an absolute timescale.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_html"><div><i>Table length=304</i>
-<table id="table129784268939024" class="table-striped table-bordered table-condensed">
+<table id="table138116807974864" class="table-striped table-bordered table-condensed">
 <thead><tr><th>TIME</th><th>RATE</th><th>ERROR</th><th>FRACEXP</th><th>NUM_FPM_SEL</th></tr></thead>
 <thead><tr><th>float64</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th></tr></thead>
-<tr><td>243475183.0</td><td>57.980362</td><td>1.532714</td><td>0.93</td><td>46.0</td></tr>
-<tr><td>243475213.0</td><td>60.666668</td><td>1.5119492</td><td>1.0</td><td>46.0</td></tr>
+<tr><td>243475183.0</td><td>57.939846</td><td>1.5321785</td><td>0.93</td><td>46.0</td></tr>
+<tr><td>243475213.0</td><td>60.553623</td><td>1.5105399</td><td>1.0</td><td>46.0</td></tr>
 <tr><td>243475243.0</td><td>57.953625</td><td>1.477755</td><td>1.0</td><td>46.0</td></tr>
-<tr><td>243475273.0</td><td>56.710148</td><td>1.4618154</td><td>1.0</td><td>46.0</td></tr>
-<tr><td>243475303.0</td><td>55.353622</td><td>1.444226</td><td>1.0</td><td>46.0</td></tr>
-<tr><td>243475333.0</td><td>55.692753</td><td>1.4486434</td><td>1.0</td><td>46.0</td></tr>
-<tr><td>243475363.0</td><td>54.63768</td><td>1.4348557</td><td>1.0</td><td>46.0</td></tr>
-<tr><td>243475393.0</td><td>57.426086</td><td>1.4710137</td><td>1.0</td><td>46.0</td></tr>
+<tr><td>243475273.0</td><td>56.672466</td><td>1.4613297</td><td>1.0</td><td>46.0</td></tr>
+<tr><td>243475303.0</td><td>55.391304</td><td>1.4447175</td><td>1.0</td><td>46.0</td></tr>
+<tr><td>243475333.0</td><td>55.730434</td><td>1.4491333</td><td>1.0</td><td>46.0</td></tr>
+<tr><td>243475363.0</td><td>54.6</td><td>1.4343609</td><td>1.0</td><td>46.0</td></tr>
+<tr><td>243475393.0</td><td>57.313046</td><td>1.4695652</td><td>1.0</td><td>46.0</td></tr>
 <tr><td>243475423.0</td><td>57.086956</td><td>1.4666638</td><td>1.0</td><td>46.0</td></tr>
 <tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
-<tr><td>243559693.0</td><td>57.727535</td><td>1.4748696</td><td>1.0</td><td>46.0</td></tr>
+<tr><td>243559693.0</td><td>57.802902</td><td>1.4758321</td><td>1.0</td><td>46.0</td></tr>
 <tr><td>243559723.0</td><td>57.388405</td><td>1.470531</td><td>1.0</td><td>46.0</td></tr>
 <tr><td>243559753.0</td><td>54.901447</td><td>1.4383152</td><td>1.0</td><td>46.0</td></tr>
 <tr><td>243559783.0</td><td>57.275364</td><td>1.469082</td><td>1.0</td><td>46.0</td></tr>
-<tr><td>243559813.0</td><td>59.15942</td><td>1.4930491</td><td>1.0</td><td>46.0</td></tr>
+<tr><td>243559813.0</td><td>59.084057</td><td>1.4920979</td><td>1.0</td><td>46.0</td></tr>
 <tr><td>243559843.0</td><td>57.84058</td><td>1.476313</td><td>1.0</td><td>46.0</td></tr>
 <tr><td>243559873.0</td><td>57.727535</td><td>1.4748696</td><td>1.0</td><td>46.0</td></tr>
-<tr><td>243559903.0</td><td>54.826088</td><td>1.4373276</td><td>1.0</td><td>46.0</td></tr>
-<tr><td>243559933.0</td><td>58.330433</td><td>1.4825513</td><td>1.0</td><td>46.0</td></tr>
-<tr><td>243559963.0</td><td>51.594204</td><td>3.8671489</td><td>0.13</td><td>46.0</td></tr>
+<tr><td>243559903.0</td><td>54.788406</td><td>1.4368336</td><td>1.0</td><td>46.0</td></tr>
+<tr><td>243559933.0</td><td>58.36812</td><td>1.4830301</td><td>1.0</td><td>46.0</td></tr>
+<tr><td>243559963.0</td><td>51.304348</td><td>3.8562708</td><td>0.13</td><td>46.0</td></tr>
 </table></div></div></div>
 </div>
 </section>
@@ -1548,7 +1443,7 @@ survey data taken by ROSAT and eROSITA.</p>
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/c52a893506d1aa4719a597b1c055b798445f45389545cf2a0da3bf79b078d39a.png" src="../../../_images/c52a893506d1aa4719a597b1c055b798445f45389545cf2a0da3bf79b078d39a.png" />
+<img alt="../../../_images/6cbda02895c2eded0d11acca6c37c2d43929266f19b8574f0ff3a926e0d9fcb1.png" src="../../../_images/6cbda02895c2eded0d11acca6c37c2d43929266f19b8574f0ff3a926e0d9fcb1.png" />
 </div>
 </div>
 </section>
@@ -1625,7 +1520,7 @@ the figure we pass <code class="docutils literal notranslate"><span class="pre">
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="../../../_images/3b2dc884515b806522840eb54f969c56394eb799ca9004163f97d693c5032268.png" src="../../../_images/3b2dc884515b806522840eb54f969c56394eb799ca9004163f97d693c5032268.png" />
+<img alt="../../../_images/eb3cfc7bf33eb7a0a64fe7ceb9886f32b2745ba3832aadf8d4efaa79c6f6f77a.png" src="../../../_images/eb3cfc7bf33eb7a0a64fe7ceb9886f32b2745ba3832aadf8d4efaa79c6f6f77a.png" />
 </div>
 </div>
 </section>
@@ -1636,7 +1531,7 @@ the figure we pass <code class="docutils literal notranslate"><span class="pre">
 <p>Author: Mike Corcoran, HEASARC Archive Scientist</p>
 <p>Author: Abdu Zoghbi, HEASARC Staff Scientist</p>
 <p>Author: David Turner, HEASARC Staff Scientist</p>
-<p>Updated On: 2026-12-06</p>
+<p>Updated On: 2026-12-11</p>
 <section id="additional-resources">
 <h3>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h3>
 <p>Support: <a class="reference external" href="https://heasarc.gsfc.nasa.gov/cgi-bin/Feedback">NICER GOF Helpdesk</a></p>
