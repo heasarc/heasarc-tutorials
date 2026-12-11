@@ -89,9 +89,10 @@ jobs:
       - image: ghcr.io/nasa-fornax/fornax-images/fornax-hea:20261203_1302
       # This image below CURRENTLY (7th December 2026) has HEASoft 6.36
       # - image: ghcr.io/nasa-fornax/fornax-images/fornax-hea:main
-    # This sets the amount of compute that we'll use to run the on-PR builds/tests - this particular setup corresponds
-    #  to 3 CPUs and 6GB of RAM as of 7th December 2026
-    resource_class: medium+.gen2
+    # This sets the amount of compute that we'll use to run the on-PR builds/tests - medium+ corresponds
+    #  to 3 cores and 6GB of RAM as of 7th December 2026
+    # large corresponds to 4 cores and 8GB RAM as of 10th December 2026
+    resource_class: large.gen2
     # Setting up the environment variables that define the support data versions to load. Use a
     #  YAML anchor to keep the values consistent across jobs
     <<: *version-env
