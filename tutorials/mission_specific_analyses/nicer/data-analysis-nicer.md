@@ -13,7 +13,7 @@ authors:
   email: djturner@umbc.edu
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
-date: '2026-12-06'
+date: '2026-12-11'
 file_format: mystnb
 jupytext:
   text_representation:
@@ -65,19 +65,6 @@ In this tutorial, we will go through the steps of analyzing a NICER observation 
 As of 28th July 2026, this notebook takes ~7-minutes to run to completion on Fornax using the 'small' server with 8GB RAM/ 2 cores.
 
 ## Imports
-
-This notebook uses features from an Astroquery pre-release. You will need to install
-the latest version using the command below. We will remove this once Astroquery
-v0.4.12 is officially released.
-
-```{code-cell} python
----
-tags: [hide-output]
-jupyter:
-  output_hidden: true
----
-%pip install --pre astroquery --upgrade
-```
 
 ```{code-cell} python
 import contextlib
@@ -739,7 +726,7 @@ Author: Abdu Zoghbi, HEASARC Staff Scientist
 
 Author: David Turner, HEASARC Staff Scientist
 
-Updated On: 2026-12-06
+Updated On: 2026-12-11
 
 +++
 
