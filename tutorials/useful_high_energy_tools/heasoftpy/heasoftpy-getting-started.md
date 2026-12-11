@@ -8,7 +8,7 @@ authors:
   affiliations: ['University of Maryland, Baltimore County', 'HEASARC, NASA Goddard']
   orcid: 0000-0001-9658-1396
   website: https://davidt3.github.io/
-date: '2026-10-22'
+date: '2026-12-11'
 file_format: mystnb
 jupytext:
   text_representation:
@@ -63,19 +63,6 @@ This tutorial presents a walk through the main features of `heasoftpy`.
 As of 28th July 2026, this notebook takes ~20-minutes to run to completion on Fornax, using the 'small' server with 8GB RAM/ 2 cores.
 
 ## Imports
-
-This notebook uses features from an Astroquery pre-release. You will need to install
-the latest version using the command below. We will remove this once Astroquery
-v0.4.12 is officially released.
-
-```{code-cell} python
----
-tags: [hide-output]
-jupyter:
-  output_hidden: true
----
-%pip install --pre astroquery --upgrade
-```
 
 ```{code-cell} python
 import multiprocessing as mp
@@ -530,7 +517,7 @@ Author: Abdu Zoghbi, HEASARC Staff Scientist
 
 Author: David Turner, HEASARC Staff Scientist
 
-Updated On: 2026-10-22
+Updated On: 2026-12-11
 
 +++
 
