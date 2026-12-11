@@ -839,10 +839,15 @@ def gen_xrism_resolve_rmf(
                 "XRISM-Resolve pixel IDs."
             )
 
+        print(include_pixels)
+
         # Convert to a set of pixel ranges, as requested in the XRISM rslmkrmf docs
         groups = np.split(
             u := np.unique(include_pixels), np.where(np.diff(u) > 1)[0] + 1
         )
+
+        print(groups)
+
         include_pixels = ",".join(
             f"{g[0]}-{g[-1]}" if len(g) > 1 else str(g[0]) for g in groups
         )
