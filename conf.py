@@ -9,6 +9,9 @@ project = 'HEASARC Tutorials'
 copyright = '2026, HEASARC developers'
 author = 'HEASARC developers'
 version = '0.1'
+# Version of the NASA Horizon Design System (https://github.com/nasa/hds-core)
+#  vendored under _static/hds-v{hds_version}/
+hds_version = '0.10.0'
 # ----------------------------------------------------------------------------
 
 # -------------------------- General configuration ---------------------------
@@ -156,11 +159,16 @@ nb_execution_excludepatterns = BASE_EXCLUDE_PATTERNS + execution_disallow_list
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
-html_css_files = ['custom.css']
+html_css_files = [
+    f'hds-v{hds_version}/css/hds.min.css',
+    f'hds-v{hds_version}/css/hds-dataviz.min.css',
+    'custom.css',
+]
 
 # Registering custom JS files
-#  1. Adds a surface level password-unlocked screen over the website
-html_js_files = []
+#  1. hds-init.js syncs HDS data-hds-palette with PyData data-theme and sets
+#     versioned HDS asset CSS variables from hds_version.
+html_js_files = ['hds-init.js']
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
@@ -169,7 +177,6 @@ html_title = 'HEASARC Tutorial Notebooks'
 html_logo = '_static/heasarc_logo.png'
 html_favicon = '_static/heasarc_favicon.ico'
 html_theme_options = {
-    "github_url": "https://github.com/HEASARC/heasarc-tutorials",
     "repository_url": "https://github.com/HEASARC/heasarc-tutorials",
     "repository_branch": "main",
     "use_repository_button": True,
@@ -181,6 +188,7 @@ html_theme_options = {
         "text": f"v{version}",
     },
     "home_page_in_toc": False,
+    "navbar_persistent": [],
     "announcement": "<p class='beta-banner'>The HEASARC tutorials resource is in <strong>BETA</strong> and may be subject to significant changes.</p>"
 }
 

@@ -263,7 +263,7 @@ jobs:
       - run:
           name: Create the Sphinx build environment
           command: |
-            micromamba create -n build_docs -y -c conda-forge "sphinx<9" sphinx-book-theme sphinx-copybutton "myst-nb<1.4.0"
+            micromamba create -n build_docs -y -c conda-forge "sphinx>=9.0,<10.0" "sphinx-book-theme>=1.0,<2.0" "sphinx-copybutton>=0.5,<1.0" "myst-nb>=1.0,<2.0"
 
       # To ensure that the build environment can activate the HEASoft, CIAO, etc. kernels when required
       - run:
@@ -316,10 +316,9 @@ jobs:
             # This is what actually runs the build process, executing the specified notebooks, but building the
             #  entire website (notebooks not specified for execution are included as just code cells/commentary, no outputs).
             # Passed flags do the following:
-            #  "-D html_js_files=," stops the google analytics script from being included in the built HTML.
             #  "-nWT --keep-going" counts even warnings as failures, but doesn't stop the build on them.
             #  "--warning-file=" writes a file containing any warnings and errors to the artifacts directory.
-            micromamba run -n build_docs sphinx-build -b html . _build/html -D html_js_files=, -nWT --keep-going --warning-file=~/artifacts/sphinx-warn-error-log.txt -T
+            micromamba run -n build_docs sphinx-build -b html . _build/html -nWT --keep-going --warning-file=~/artifacts/sphinx-warn-error-log.txt -T
 
             # Cleans up some of the HTML, removing caption text
             sed -E -i.bak '/caption-text/{N; s/.+caption-text.+\n<ul>/<ul>/; P;D;}' _build/html/index.html
