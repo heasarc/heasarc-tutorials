@@ -7,7 +7,7 @@ authors:
   website: https://davidt3.github.io/
 - name: NICER Team
   affiliations: ['NASA Goddard']
-date: '2026-12-09'
+date: '2026-12-14'
 execution:
   cal-files:
     xmm-ccf: false
@@ -739,6 +739,24 @@ ARF_PATH_TEMP = os.path.join(
 # --------------------------------------------------------------
 ```
 
+<span style="color:red">***REMOVE THESE OF COURSE***</span>
+
+```{code-cell} python
+print(NUM_CORES)
+```
+
+```{code-cell} python
+!micromamba list
+```
+
+```{code-cell} python
+!free -h
+```
+
+```{code-cell} python
+!df -h
+```
+
 ## 1. Data identification and acquisition
 
 *To make this analysis generalized, we first dynamically locate and download the data for our chosen targets. We use the `astroquery` python module to resolve the target coordinates and cross-reference them with the NICER master catalog.*
@@ -1159,7 +1177,7 @@ Author: David Turner, HEASARC Staff Scientist
 
 Author: NICER Team
 
-Updated On: 2026-12-09
+Updated On: 2026-12-14
 
 +++
 
